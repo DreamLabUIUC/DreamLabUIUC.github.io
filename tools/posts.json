@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/ai_coding_agents_large_refactors.html",
+    "title": "Why Do AI Coding Agents Fail at Large Multi-File Refactors?",
+    "date": "2026-11-23",
+    "description": "Why do AI coding agents fail at large multi-file refactors? On the same model and files, a single editor scored 16.8% and one agent per file scored 31.0%.",
+    "topic": "Agentic AI",
+    "paper": "https://arxiv.org/abs/2610.07832"
+  },
+  {
     "path": "blogs/rephrasing_bypass_llm_guardrails.html",
     "title": "Can Rephrasing a Request Bypass LLM Safety Guardrails?",
     "date": "2026-11-20",

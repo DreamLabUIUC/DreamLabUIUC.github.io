@@ -1,0 +1,354 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Why Do AI Coding Agents Fail at Large Multi-File Refactors? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Why do AI coding agents fail at large multi-file refactors? On the same model and files, a single editor scored 16.8% and one agent per file scored 31.0%.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/ai_coding_agents_large_refactors.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Why Do AI Coding Agents Fail at Large Multi-File Refactors?">
+    <meta property="og:description" content="Why do AI coding agents fail at large multi-file refactors? On the same model and files, a single editor scored 16.8% and one agent per file scored 31.0%.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/ai_coding_agents_large_refactors.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/ai_coding_agents_large_refactors/cover.png">
+    <meta property="article:published_time" content="2026-11-23">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Why Do AI Coding Agents Fail at Large Multi-File Refactors?">
+    <meta name="twitter:description" content="Why do AI coding agents fail at large multi-file refactors? On the same model and files, a single editor scored 16.8% and one agent per file scored 31.0%.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/ai_coding_agents_large_refactors/cover.png">
+    <meta name="citation_title" content="Harness Engineering for Software Engineering via Modular Executable Dev-Primitives">
+    <meta name="citation_author" content="Jin, Haibo">
+    <meta name="citation_author" content="Li, Xinjie">
+    <meta name="citation_author" content="Kuang, Peng">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_conference_title" content="arXiv">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.07832">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Why Do AI Coding Agents Fail at Large Multi-File Refactors?",
+      "description": "Why do AI coding agents fail at large multi-file refactors? On the same model and files, a single editor scored 16.8% and one agent per file scored 31.0%.",
+      "datePublished": "2026-11-23",
+      "dateModified": "2026-11-23",
+      "url": "https://dream.ischool.illinois.edu/blogs/ai_coding_agents_large_refactors.html",
+      "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/ai_coding_agents_large_refactors.html",
+      "image": "https://dream.ischool.illinois.edu/blogs/imgs/ai_coding_agents_large_refactors/cover.png",
+      "inLanguage": "en",
+      "keywords": [
+        "AI coding agents",
+        "multi-file refactoring",
+        "codebase migration",
+        "agent harness",
+        "multi-agent systems",
+        "SWE Refactor Bench"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Haibo Jin",
+          "url": "https://dream.ischool.illinois.edu/people/haibo-jin/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://haohanwang.ischool.illinois.edu/#person",
+          "name": "Haohan Wang",
+          "url": "https://haohanwang.ischool.illinois.edu/"
+        }
+      ],
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://dream.ischool.illinois.edu/#lab",
+        "name": "DREAM Lab, UIUC",
+        "url": "https://dream.ischool.illinois.edu/"
+      },
+      "about": {
+        "@type": "ScholarlyArticle",
+        "name": "Harness Engineering for Software Engineering via Modular Executable Dev-Primitives",
+        "url": "https://arxiv.org/abs/2610.07832",
+        "datePublished": "2026",
+        "publisher": "arXiv",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Haibo Jin"
+          },
+          {
+            "@type": "Person",
+            "name": "Xinjie Li"
+          },
+          {
+            "@type": "Person",
+            "name": "Peng Kuang"
+          },
+          {
+            "@type": "Person",
+            "name": "Haohan Wang"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DREAM Lab",
+          "item": "https://dream.ischool.illinois.edu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dream.ischool.illinois.edu/blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Do AI Coding Agents Fail at Large Multi-File Refactors?",
+          "item": "https://dream.ischool.illinois.edu/blogs/ai_coding_agents_large_refactors.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do AI coding agents fail at large refactors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly because a change made in one file is not carried through to the other files that depend on it. Two independent benchmark studies, SWE-Bench ProMax (COLM 2026) and RefactorPlatform (EMNLP 2026), report this incomplete propagation as the main failure. The HERMES paper (arXiv 2610.07832) adds a controlled test: with the model and the selected files held fixed, replacing one editor with one agent per file raised the SWE Refactor Bench score from 16.8% to 31.0%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI coding agents migrate a whole codebase on their own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rarely, as of 2026. On SWE Refactor Bench, which has 20 whole-repository migrations, only 28 of 520 agent runs (5.4%) passed all three evaluation stages. The highest HERMES score on it, 41.5% with Claude Opus 5 at high effort, still leaves most of the benchmark unsolved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are multi-agent coding systems better than a single agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on how the work is divided. In the HERMES paper, one agent per activated file beat a single editor on all four benchmarks with GPT-5.6 Sol, by 3.6 to 14.2 points. In RefactorPlatform, a single agent with retrieval passed 86% of matched tasks against 66% for the sub-agent setup its authors tested, so adding agents does not help by itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a small model do the code edits if a larger model plans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Largely, yes, in this paper. With GPT-5.6 Sol choosing the files and diagnosing failures, and Qwen3-8B making the edits, HERMES stayed within 4.5 points of using GPT-5.6 Sol everywhere on all four benchmarks. On Terminal-Bench 4.0 it reached 50.6% against 51.8%, at 26.2% lower inference cost."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Why Do AI Coding Agents Fail at Large Multi-File Refactors?</h1>
+                <p>A change in one file has to reach every file that depends on it. Giving each of those files its own agent, instead of sending one editor through all of them, recovers much of what gets lost.</p>
+                <p style="font-size:0.9em">
+                    By <a href="https://dream.ischool.illinois.edu/people/haibo-jin/">Haibo Jin</a>,
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-11-23">November 23, 2026</time> &middot;
+                    About our arXiv preprint
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2610.07832" class="button">Paper</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In a controlled test in the HERMES paper (Haibo Jin, Xinjie Li, Peng Kuang and Haohan Wang, arXiv 2026), a single GPT-5.6 Sol editor scored 16.8% on the whole-repository migrations of SWE Refactor Bench, while one agent per file, working on the same selected files, scored 31.0%.</li>
+                    <li>The gap grows with the amount of cross-file coordination: in the same HERMES comparison it was 3.6 points on SWE-bench Verified, 11.2 on DevOps-Gym, 13.0 on Terminal-Bench 4.0 and 14.2 on SWE Refactor Bench.</li>
+                    <li>More compute explains only part of it: on Terminal-Bench 4.0, a single editor given about the same tokens and cost as HERMES rose from 38.8% to 45.5%, still 6.3 points below the 51.8% of HERMES (arXiv 2610.07832).</li>
+                    <li>Against the standard harness for the same model, HERMES raised GPT-5.6 Sol at medium effort from 6.5% under Codex to 31.0% on SWE Refactor Bench, at a higher cost of $24.8 against $6.0 per task (arXiv 2610.07832).</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Why do AI coding agents fail at large refactors?</h2>
+                <p>AI coding agents fail at large refactors less because they cannot write the code than because they lose track of what one change requires everywhere else. Rename a parameter, swap a framework or move a build system, and the edit has to reach callers, configuration, tests and documentation. An agent that fixes a single GitHub issue well can make the core edit correctly and still leave the repository broken.</p>
+                <p>The numbers show how far apart the two jobs are. With GPT-5.6 Sol, the mini-SWE-agent harness resolves 96.2% of SWE-bench Verified, a benchmark of individual GitHub issues. On <a href="https://arxiv.org/abs/2608.23564">SWE Refactor Bench</a>, built by another group from 20 whole-repository migrations, only 28 of 520 agent runs (5.4%) pass all three evaluation stages.</p>
+                <p>Our paper, <a href="https://arxiv.org/abs/2610.07832">Harness Engineering for Software Engineering via Modular Executable Dev-Primitives</a>, by Haibo Jin, Peng Kuang and Haohan Wang at the University of Illinois Urbana-Champaign and Xinjie Li at The Pennsylvania State University, points at where the program state lives. It is spread over source files, configurations and tests that depend on each other, and every edit changes it. One agent with one growing history has to keep rebuilding that picture. Compressing the history does not remove the need to look again. So the paper asks a different question: what if each file could answer for itself, and tell the others what it needs?</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Multi-file refactor</strong></dt>
+                    <dd>A change to the structure of a codebase that must be applied consistently across several files while keeping its behavior the same; a whole-repository migration is the largest form.</dd>
+                    <dt><strong>Incomplete propagation</strong></dt>
+                    <dd>The failure in which an agent edits some affected files correctly but does not update the call sites, configuration or tests that depend on them.</dd>
+                    <dt><strong>Agent harness</strong></dt>
+                    <dd>The program around a model that gives it tools, context, an execution loop and checks; Codex, Claude Code and mini-SWE-agent are harnesses.</dd>
+                    <dt><strong>Dev-Primitive</strong></dt>
+                    <dd>A repository file paired with a resident LLM that reads that file, edits only that file, and sends natural-language requirements to the files it affects.</dd>
+                    <dt><strong>HERMES</strong></dt>
+                    <dd>The harness that activates the Dev-Primitives a task needs, runs the result, and traces each failure back to the files responsible for it.</dd>
+                </dl>
+
+                <h2>What if every file had its own agent?</h2>
+                <p>A Dev-Primitive attaches a resident LLM to one file. It gets a local goal, reads its own code, edits it if needed, and returns messages, for example a request that another file keep its JSON encoding consistent. Messages are addressed, not broadcast: they go to the callers, callees, configurations and tests that the file's own reasoning implicates, and no central agent rewrites them on the way. A file can also take part without changing. It may only report a constraint.</p>
+                <p>A repository can hold thousands of files, so HERMES adds two mechanisms. <strong>Activation</strong> picks the files likely to matter, follows their dependencies, and wakes only those. With GPT-5.6 Sol that came to 4.7 files per task on SWE-bench Verified and 12.6 on SWE Refactor Bench, with 95.4% and 83.3% of the files in the reference set included. <strong>Diagnosis</strong> runs after the repository is executed: it traces a failure back to particular files and reactivates only those, for up to three revision rounds. Failing tests or a failed build cannot be overruled by a model's opinion, and the benchmarks' held-out tests are never shown during solving.</p>
+                <figure>
+                    <img src="imgs/ai_coding_agents_large_refactors/figure_method.png" alt="Diagram of the HERMES loop. Activate picks the files a task needs and gives each a local goal. The activated files, each with a resident LLM, edit themselves and send directed messages that follow their dependencies. Execute builds and runs the tests the task provides. Check does not let a model overrule failing tests. Diagnose traces a failure to the files responsible and reactivates only those, for up to three revision rounds." style="max-width:100%"/>
+                    <figcaption class="figure-caption">HERMES activates a few files, lets each edit itself and message the files it affects, then routes any failure back to its owners.</figcaption>
+                </figure>
+                <p>The paper's worked example is a Django issue from SWE-bench Verified (django-13512), solved with the small open model Qwen3-8B. Six files were activated, they exchanged 15 directed messages (in this case mostly confirming what the recipients already planned), and four were edited. The patch took a different route from the human developers' fix, and it passed all 35 held-out tests.</p>
+
+                <h2>Does one agent per file beat a single agent editing everything?</h2>
+                <p>This is the test that isolates the idea. The authors kept the activation step, the selected files, the execution environment, the diagnosis step, the three revision rounds and the GPT-5.6 Sol model, and changed one thing: a single editor now received all the selected files and the whole plan at once.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Benchmark</th><th>Single editor</th><th>HERMES (one Dev-Primitive per file)</th><th>Difference (points)</th></tr></thead>
+                    <tbody>
+                        <tr><td>SWE-bench Verified (GitHub issues)</td><td>93.4%</td><td>97.0%</td><td>+3.6</td></tr>
+                        <tr><td>DevOps-Gym (build, monitoring, issues, tests)</td><td>44.21%</td><td>55.41%</td><td>+11.20</td></tr>
+                        <tr><td>Terminal-Bench 4.0 (terminal tasks)</td><td>38.8%</td><td>51.8%</td><td>+13.0</td></tr>
+                        <tr><td>SWE Refactor Bench (whole-repository migration)</td><td>16.8%</td><td>31.0%</td><td>+14.2</td></tr>
+                    </tbody>
+                </table>
+                <p>Because both versions see the same files, the gap is not about finding the right code. The single editor is cheaper, using 10&ndash;14% fewer tokens, so the authors also ran a compute-matched version on Terminal-Bench 4.0 that generates several candidate revisions per round. It reached 45.5%. Extra inference therefore explains about half of that 13.0-point gap, and the division of labor is the likely source of the rest.</p>
+                <p>Removing one part at a time shows which parts a migration depends on.</p>
+                <figure>
+                    <img src="imgs/ai_coding_agents_large_refactors/figure_ablation.png" alt="Bar chart of SWE Refactor Bench composite scores with GPT-5.6 Sol at medium effort: complete HERMES 31.0 percent, without on-demand activation 28.0, without messages between files 23.5, without execution feedback 21.5, without diagnosis feedback 20.0, and a single editor instead of Dev-Primitives 16.8." style="max-width:100%"/>
+                    <figcaption class="figure-caption">Diagnosis matters most after the per-file split itself: once each file has an owner, a failing test has to be routed to the right one.</figcaption>
+                </figure>
+                <p>Messages between files cost 7.5 points to remove on SWE Refactor Bench and 2.8 on SWE-bench Verified, which is what one would expect if their job is to carry a change across files. Waking every identified file and keeping it awake does not help either: scores fall by 1.2 to 3.0 points and cost rises by 1.61 to 1.88 times.</p>
+
+                <h2>How much does the harness change the score of the same model?</h2>
+                <p>Against published or matched baselines at the same model and reasoning effort, HERMES with GPT-5.6 Sol at medium effort gained 12.4 points on average over the four benchmarks. The gain is uneven: 0.8 points on SWE-bench Verified over mini-SWE-agent, and 24.5 points on SWE Refactor Bench over Codex.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Model and effort, on SWE Refactor Bench</th><th>Baseline harness</th><th>Baseline score (cost per task)</th><th>HERMES score (cost per task)</th></tr></thead>
+                    <tbody>
+                        <tr><td>GPT-5.6 Sol, medium</td><td>Codex</td><td>6.5% ($6.0)</td><td>31.0% ($24.8)</td></tr>
+                        <tr><td>GPT-5.6 Sol, high</td><td>Codex</td><td>19.0% ($7.7)</td><td>36.5% ($39.6)</td></tr>
+                        <tr><td>GPT-5.6 Luna, medium</td><td>Codex</td><td>0.0% ($1.7)</td><td>16.0% ($4.9)</td></tr>
+                        <tr><td>Claude Sonnet 5, high</td><td>Claude Code</td><td>6.0% ($24.6)</td><td>25.5% ($34.8)</td></tr>
+                        <tr><td>Claude Opus 5, medium</td><td>Claude Code</td><td>28.5% ($38.4)</td><td>36.5% ($58.6)</td></tr>
+                        <tr><td>Claude Opus 5, high</td><td>Claude Code</td><td>34.5% ($55.7)</td><td>41.5% ($82.4)</td></tr>
+                    </tbody>
+                </table>
+                <p>Every row costs more under HERMES. One way to bring the cost down is to use a strong model only where it counts. With GPT-5.6 Sol for activation and diagnosis and Qwen3-8B for all the edits, HERMES stayed within 4.5 points of the all-Sol version on each benchmark and cost 26.2% less on Terminal-Bench 4.0 (50.6% against 51.8% resolved). Strengthening diagnosis alone helped more than strengthening activation alone. Working out why the code failed needed the bigger model more than writing the code did.</p>
+
+                <h2>What else is known about why multi-file refactors fail?</h2>
+                <p>Several groups have studied this problem. Some of their results support ours, and some pull the other way.</p>
+                <ul>
+                    <li><a href="https://arxiv.org/abs/2608.23564">SWE Refactor Bench: Can Coding Agents Complete a Long-Horizon, Whole-Repository Stack Migration?</a> (Deyao Hong, Yizhe Chi and colleagues, arXiv 2026) is the benchmark behind our main result. It audits whether the migration really happened, which catches agents that copy the old implementation to make tests pass. Its picture is of near misses: among the 340 runs that pass the audit, 58% reach 99% of the fixed checks but only 26% reach 100%.</li>
+                    <li><a href="https://arxiv.org/abs/2608.09802">SWE-Bench ProMax</a> (Yuling Shi and colleagues, COLM 2026) covers 170 refactoring tasks in seven languages, averaging 11.5 modified files. The best model resolves 41.2%. The authors name incomplete refactoring as the dominant failure: agents often find the core files but stop short of the peripheral call sites, configuration files and test fixtures. This is the failure our messages between files are meant to address.</li>
+                    <li><a href="https://arxiv.org/abs/2609.04898">RefactorPlatform</a> (Aziz Ben Amor, Drish Mali, Mann Acharya, Vijayasri Iyer and S&eacute;bastien Brati&egrave;res, EMNLP 2026 System Demonstrations) audits failed runs and attributes 50.9% of failures on RefactorBench to correct local edits whose dependent call sites were never updated. It also cautions against simply adding agents: a retrieval-augmented single agent passed 86% of matched tasks, against 66% for the sub-agent configuration they tested. There, the agent itself decides when to delegate; in HERMES, the division is fixed by file ownership. The two have not been compared directly.</li>
+                    <li><a href="https://arxiv.org/abs/2606.11976">Exploration Structure in LLM Agents for Multi-File Change Localization</a> (Akeela Darryl Fattha, Kia Ying Chua, Lingxiao Jiang and Laura Wynter, arXiv 2026) finds that, for a small model locating the files to change, a plain multi-turn loop matters more than added domain agents. Their task is finding files. Our controlled test starts after the files are found, so the two results can both hold.</li>
+                    <li><a href="https://arxiv.org/abs/2503.07832">RefactorBench</a> (Dhruv Gautam, Spandan Garg, Jinu Jang, Neel Sundaresan and Roshanak Zilouchian Moghaddam, ICLR 2025) showed early that agents solved only 22% of handcrafted multi-file tasks with base instructions, and that giving an agent an explicit representation of state improved this by 43.9%. Dev-Primitives keep that state in a different place, with the files.</li>
+                    <li><a href="https://arxiv.org/abs/2403.17927">MAGIS</a> (Wei Tao and colleagues, NeurIPS 2024) and <a href="https://arxiv.org/abs/2606.22082">CodeTeam</a> (Yifei Wang and colleagues, arXiv 2026) also split repository work among agents, by designed roles such as manager and developer in MAGIS, and by architect, CTO, developer and QA roles with file ownership set in a contract in CodeTeam. In HERMES the agents come from the repository's own files.</li>
+                </ul>
+
+                <h2>What this does not show</h2>
+                <p>This is an arXiv preprint and has not been peer reviewed. It does not show that one agent per file is always better: the controlled single-editor test was run with one model, GPT-5.6 Sol, and the compute-matched version on one benchmark.</p>
+                <p>SWE Refactor Bench has only 20 tasks, so scores move. Three HERMES runs with the default setting gave 29.5%, 32.0% and 31.5%; the other HERMES rows are single runs, and the baselines are largely taken from the public leaderboard. That leaderboard is noisy too: GPT-5.6 Sol under Codex scores 19.0 at high effort, 9.5 at xhigh, and 28.5 at max, the last at $143.5 per task. The leaderboard's best entry, Claude Opus 5 with Claude Code at xhigh, scores 47.0, above every HERMES result in the paper; HERMES was not run at that setting.</p>
+                <p>Where models are already strong, there is little left to gain: Claude Opus 5 ties its baseline on SWE-bench Verified at 97.0% and gains 1.5 points or less on Terminal-Bench 4.0. High SWE-bench Verified numbers also deserve care in general. The SWE-Bench ProMax authors cite an audit finding flawed tests in nearly 60% of the benchmark's unsolved instances, and models that can reproduce reference patches from training data.</p>
+                <p>HERMES usually costs more and can fail when activation misses a dependency or the tests say little. Files are the only granularity tested.</p>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Why do AI coding agents fail at large refactors?</h3>
+                <p>Mostly because a change made in one file is not carried through to the other files that depend on it. Two independent benchmark studies, SWE-Bench ProMax (COLM 2026) and RefactorPlatform (EMNLP 2026), report this incomplete propagation as the main failure. The HERMES paper (arXiv 2610.07832) adds a controlled test: with the model and the selected files held fixed, replacing one editor with one agent per file raised the SWE Refactor Bench score from 16.8% to 31.0%.</p>
+                <h3>Can AI coding agents migrate a whole codebase on their own?</h3>
+                <p>Rarely, as of 2026. On SWE Refactor Bench, which has 20 whole-repository migrations, only 28 of 520 agent runs (5.4%) passed all three evaluation stages. The highest HERMES score on it, 41.5% with Claude Opus 5 at high effort, still leaves most of the benchmark unsolved.</p>
+                <h3>Are multi-agent coding systems better than a single agent?</h3>
+                <p>It depends on how the work is divided. In the HERMES paper, one agent per activated file beat a single editor on all four benchmarks with GPT-5.6 Sol, by 3.6 to 14.2 points. In RefactorPlatform, a single agent with retrieval passed 86% of matched tasks against 66% for the sub-agent setup its authors tested, so adding agents does not help by itself.</p>
+                <h3>Can a small model do the code edits if a larger model plans?</h3>
+                <p>Largely, yes, in this paper. With GPT-5.6 Sol choosing the files and diagnosing failures, and Qwen3-8B making the edits, HERMES stayed within 4.5 points of using GPT-5.6 Sol everywhere on all four benchmarks. On Terminal-Bench 4.0 it reached 50.6% against 51.8%, at 26.2% lower inference cost.</p>
+
+                <h2>Citation</h2>
+<pre><code>@article{jin2026hermes,
+  title     = { Harness Engineering for Software Engineering via Modular Executable Dev-Primitives },
+  author    = { Jin, Haibo and Li, Xinjie and Kuang, Peng and Wang, Haohan },
+  journal   = { arXiv preprint arXiv:2610.07832 },
+  year      = { 2026 }
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="why_ai_agents_fail_real_world_tasks.html">Why AI agents fail at real-world tasks: the wider framework that Dev-Primitives belong to</a></li>
+                    <li><a href="agent_primitives.html">Agent Primitives: reusable building blocks for multi-agent systems</a></li>
+                    <li><a href="recursive_self_improvement_agents_forget.html">What self-evolving agents forget as they adapt</a></li>
+                    <li><a href="ai_agents_gene_expression_analysis.html">How a team of AI agents writes and revises gene expression analysis code</a></li>
+                    <li><a href="../preprints.html">All DREAM Lab preprints</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>
