@@ -23,6 +23,7 @@ Haohan Wang is an Assistant Professor in the School of Information Sciences, aff
 - [SecFid](https://dream.ischool.illinois.edu/secfid/): benchmark for security and fidelity of prompt injection defenses (ICML 2026 Spotlight)
 
 ## Blog posts
+- [Should AI Agents Use the Same Harness for Every Task?](https://dream.ischool.illinois.edu/blogs/same_harness_for_every_task.html) (2026-11-25): Should AI agents use the same harness for every task? Picking parts per task reached 72.2% on Terminal-Bench 2, against 60.0% for one fixed harness.
 - [Why Do AI Coding Agents Fail at Large Multi-File Refactors?](https://dream.ischool.illinois.edu/blogs/ai_coding_agents_large_refactors.html) (2026-11-23): Why do AI coding agents fail at large multi-file refactors? On the same model and files, a single editor scored 16.8% and one agent per file scored 31.0%.
 - [Can Rephrasing a Request Bypass LLM Safety Guardrails?](https://dream.ischool.illinois.edu/blogs/rephrasing_bypass_llm_guardrails.html) (2026-11-20): Often, yes. In our EMNLP 2025 Findings paper, declarative rewrites bypass LLM safety guardrails on GPT-4o 97.12% of the time, even with intent analysis on.
 - [Does GEO Actually Work? A Live Test on ChatGPT, Gemini, Grok](https://dream.ischool.illinois.edu/blogs/does_geo_work_live_web.html) (2026-11-18): Does GEO actually work on live AI search? In LIVE-GEO, ChatGPT, Gemini and Grok picked the same top product for only 48.8%-66.3% of 80 brands.

@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/same_harness_for_every_task.html",
+    "title": "Should AI Agents Use the Same Harness for Every Task?",
+    "date": "2026-11-25",
+    "description": "Should AI agents use the same harness for every task? Picking parts per task reached 72.2% on Terminal-Bench 2, against 60.0% for one fixed harness.",
+    "topic": "Agentic AI",
+    "paper": "https://arxiv.org/abs/2609.38912"
+  },
+  {
     "path": "blogs/ai_coding_agents_large_refactors.html",
     "title": "Why Do AI Coding Agents Fail at Large Multi-File Refactors?",
     "date": "2026-11-23",

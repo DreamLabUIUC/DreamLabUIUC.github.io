@@ -1,0 +1,364 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Should AI Agents Use the Same Harness for Every Task? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Should AI agents use the same harness for every task? Picking parts per task reached 72.2% on Terminal-Bench 2, against 60.0% for one fixed harness.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/same_harness_for_every_task.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Should AI Agents Use the Same Harness for Every Task?">
+    <meta property="og:description" content="Should AI agents use the same harness for every task? Picking parts per task reached 72.2% on Terminal-Bench 2, against 60.0% for one fixed harness.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/same_harness_for_every_task.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/same_harness_for_every_task/cover.png">
+    <meta property="article:published_time" content="2026-11-25">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Should AI Agents Use the Same Harness for Every Task?">
+    <meta name="twitter:description" content="Should AI agents use the same harness for every task? Picking parts per task reached 72.2% on Terminal-Bench 2, against 60.0% for one fixed harness.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/same_harness_for_every_task/cover.png">
+    <meta name="citation_title" content="Composing Task-specific Agent Harnesses at Test Time with Reusable Primitives">
+    <meta name="citation_author" content="Kuang, Peng">
+    <meta name="citation_author" content="Jin, Haibo">
+    <meta name="citation_author" content="Wu, Dehao">
+    <meta name="citation_author" content="Deng, Feiyang">
+    <meta name="citation_author" content="Yuan, Xiaopeng">
+    <meta name="citation_author" content="Wang, Jerry">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_conference_title" content="arXiv">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.38912">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Should AI Agents Use the Same Harness for Every Task?",
+      "description": "Should AI agents use the same harness for every task? Picking parts per task reached 72.2% on Terminal-Bench 2, against 60.0% for one fixed harness.",
+      "datePublished": "2026-11-25",
+      "dateModified": "2026-11-25",
+      "url": "https://dream.ischool.illinois.edu/blogs/same_harness_for_every_task.html",
+      "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/same_harness_for_every_task.html",
+      "image": "https://dream.ischool.illinois.edu/blogs/imgs/same_harness_for_every_task/cover.png",
+      "inLanguage": "en",
+      "keywords": [
+        "agent harness",
+        "task-specific agent harness",
+        "AI coding agents",
+        "harness engineering",
+        "SWE-bench Verified",
+        "Terminal-Bench 2"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Peng Kuang",
+          "url": "https://dream.ischool.illinois.edu/people/peng-kuang/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://haohanwang.ischool.illinois.edu/#person",
+          "name": "Haohan Wang",
+          "url": "https://haohanwang.ischool.illinois.edu/"
+        }
+      ],
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://dream.ischool.illinois.edu/#lab",
+        "name": "DREAM Lab, UIUC",
+        "url": "https://dream.ischool.illinois.edu/"
+      },
+      "about": {
+        "@type": "ScholarlyArticle",
+        "name": "Composing Task-specific Agent Harnesses at Test Time with Reusable Primitives",
+        "url": "https://arxiv.org/abs/2609.38912",
+        "datePublished": "2026",
+        "publisher": "arXiv",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Peng Kuang"
+          },
+          {
+            "@type": "Person",
+            "name": "Haibo Jin"
+          },
+          {
+            "@type": "Person",
+            "name": "Dehao Wu"
+          },
+          {
+            "@type": "Person",
+            "name": "Feiyang Deng"
+          },
+          {
+            "@type": "Person",
+            "name": "Xiaopeng Yuan"
+          },
+          {
+            "@type": "Person",
+            "name": "Jerry Wang"
+          },
+          {
+            "@type": "Person",
+            "name": "Haohan Wang"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DREAM Lab",
+          "item": "https://dream.ischool.illinois.edu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dream.ischool.illinois.edu/blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Should AI Agents Use the Same Harness for Every Task?",
+          "item": "https://dream.ischool.illinois.edu/blogs/same_harness_for_every_task.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should AI agents use the same harness for every task?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not if the tasks differ much from one another, according to the STITCH paper (arXiv 2609.38912). With GPT-5.6-Luna held fixed, choosing harness parts per task reached 72.2% Pass@1 on 45 Terminal-Bench 2 tasks, against 60.0% for the fixed Mini-SWE-agent harness and 66.7% for the best single part left on for every task. On about half of the tasks, STITCH chose to keep the plain harness."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does adding more to an agent harness make the agent better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not reliably. In the STITCH paper, three of six harness parts scored below the plain harness on SWE-bench Verified when left on for every task (71.5% to 72.5% against 73.0%), one matched it, and two scored above it. On Terminal-Bench 2, four of five scored above it and one below."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an LLM write its own harness for each task?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and systems such as JIT-Agent (arXiv 2608.25593) train a model to do so and to repair the harness when it fails. STITCH takes another route: the LLM only names existing, tested parts, and a deterministic compiler connects them. That selection cost 2.7% of one agent attempt on Terminal-Bench 2 and 4.3% on SWE-bench Verified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the harness matter more than the model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both matter, and they interact. A statistical analysis of Terminal-Bench 2.0 by Jiwoo Han and Yuekai Sun (ICML 2026 workshop) found gains from picking the best harness comparable to gains from picking the best model. In the STITCH paper, changing only how the harness was chosen moved GPT-5.6-Luna by 12.2 points on Terminal-Bench 2 and 7.5 points on SWE-bench Verified."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Should AI Agents Use the Same Harness for Every Task?</h1>
+                <p>Every mechanism in an agent harness helps some tasks and gets in the way of others. Choosing the mechanisms task by task, and often choosing none, scored higher overall than any fixed setup we tested.</p>
+                <p style="font-size:0.9em">
+                    By <a href="https://dream.ischool.illinois.edu/people/peng-kuang/">Peng Kuang</a>,
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-11-25">November 25, 2026</time> &middot;
+                    About our arXiv preprint
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2609.38912" class="button">Paper</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In the STITCH paper (Peng Kuang, Haohan Wang, and others, arXiv 2026), choosing harness parts per task raised GPT-5.6-Luna from 60.0% to 72.2% Pass@1 on 45 Terminal-Bench 2 tasks and from 73.0% to 80.5% on 100 SWE-bench Verified tasks, compared with the fixed Mini-SWE-agent harness it starts from.</li>
+                    <li>STITCH left the starting harness unchanged on 51 of 100 SWE-bench Verified tasks and 23 of 45 Terminal-Bench 2 tasks, and added exactly one part on most of the others (arXiv 2609.38912).</li>
+                    <li>Leaving one part on for every task was not reliably better: on SWE-bench Verified, three of the six parts tested scored below the plain harness (71.5% to 72.5% against 73.0%), and adding parts at random scored 73.3% (arXiv 2609.38912).</li>
+                    <li>Choosing the parts cost 2.7% of one agent attempt on Terminal-Bench 2 and 4.3% on SWE-bench Verified, which the STITCH paper estimates is 638 and 543 times cheaper than a lower bound for writing the harness code from scratch.</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Should an AI agent run the same harness for every task?</h2>
+                <p>Most AI agents use the same harness for every task: one fixed set of prompts, tools, checks and retries around the model, whether the job is a one-line bug fix or recovering a damaged database. Our results suggest they should not. With the model held fixed, choosing harness parts for each task reached 72.2% on Terminal-Bench 2, against 60.0% for the fixed harness it was built on and 66.7% for the best single part added everywhere.</p>
+                <p>The reason is simple to state. A check that replays the tests before finishing is useful when there is a test to replay. On a task without one, it is extra context and extra steps. A fixed harness has to decide once, for all tasks, whether to carry that check. Either way it loses something: the benefit on tasks that need it, or the overhead on tasks that do not.</p>
+                <p>Our paper, <a href="https://arxiv.org/abs/2609.38912">Composing Task-specific Agent Harnesses at Test Time with Reusable Primitives</a>, by Peng Kuang, Haibo Jin, Dehao Wu, Xiaopeng Yuan, Jerry Wang and Haohan Wang at the University of Illinois Urbana-Champaign and Feiyang Deng at the University of Michigan, Ann Arbor, makes this precise and then builds a system around it. The analysis uses a simplified model in which each mechanism helps inside its scope and costs something outside it. Under that model, the best fixed harness is always strictly worse than an ideal per-task choice, and a selector does not have to be perfect to beat it. Its mistakes only have to cost less than the mismatch does.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Agent harness</strong></dt>
+                    <dd>The program around a language model that builds its context, runs its actions through tools, checks results and decides when to stop; Codex CLI and Mini-SWE-agent are harnesses.</dd>
+                    <dt><strong>Task-specific harness</strong></dt>
+                    <dd>A harness assembled for one task from that task's instruction and environment, instead of one shared by all tasks.</dd>
+                    <dt><strong>Harness Primitive</strong></dt>
+                    <dd>A reusable, already implemented harness mechanism that carries an application scope (when it should help) and a composition contract (its inputs, outputs, setup and dependencies).</dd>
+                    <dt><strong>STITCH</strong></dt>
+                    <dd>The framework in our paper: an LLM composer selects Harness Primitives for a task, and a deterministic compiler connects them into a runnable harness.</dd>
+                    <dt><strong>Seed harness</strong></dt>
+                    <dd>The plain starting harness, here Mini-SWE-agent 2.4.6, which STITCH extends or leaves alone.</dd>
+                </dl>
+
+                <h2>How do you build a task-specific agent harness without writing new code?</h2>
+                <p>The obvious way to get a harness per task is to have a model write one. The paper points out a risk: if each generated mechanism can fail on its own, the chance that the whole harness runs falls exponentially with the number of mechanisms. Generation and debugging also cost tokens.</p>
+                <p>STITCH separates the two jobs. <strong>Before test time</strong>, a development agent runs the seed harness on development tasks, reads the failures, looks for deficiencies that recur, and implements a mechanism for each. A mechanism is kept only if its own tests pass and it has a positive effect on success in matched runs with and without it. <strong>At test time</strong>, the composer, which uses the same model as the agent, reads the task and the scope of each part and names the parts to use. The compiler, which involves no model, supplies the dependencies, connects everything and checks that the result is valid. If it is not, the composer gets a bounded number of corrections, and then the seed harness is used.</p>
+                <figure>
+                    <img src="imgs/same_harness_for_every_task/figure_method.png" alt="Diagram of STITCH. Before test time, failed runs of the seed harness are grouped into recurring gaps, each gap becomes an implemented and tested Harness Primitive, and the primitives form a library with a scope and contract for each. At test time, an LLM composer reads one task and names the parts whose scope fits, a compiler without an LLM connects and checks them, and the agent runs the resulting task harness. Example decisions: State Guard when source files must not be damaged, Execution Supervisor when a background service must stay up, or keeping the seed harness when nothing fits." style="max-width:100%"/>
+                    <figcaption class="figure-caption">The library is built once from failures. For each task the model only chooses; a deterministic compiler does the wiring.</figcaption>
+                </figure>
+                <p>One primitive, State Guard, shows what these parts look like. In development runs, agents kept destroying files they needed later. In one database recovery task, the agent opened the original database before saving its write-ahead log, and opening it removed the evidence needed for recovery. State Guard saves a copy and a hash of the designated files before the first action, restores them if an action changes them, and tells the agent that the action failed. It does not solve the task. It is also the wrong choice when the task is to edit those very files, and its scope says so.</p>
+
+                <h2>Does adding more to an agent harness make the agent better?</h2>
+                <p>Not reliably. The authors took each primitive and left it on for every task, together with the dependencies it needs. On Terminal-Bench 2 this usually helped. On SWE-bench Verified it mostly did not: three of six scored below the seed harness, one equaled it, and two scored above it. A composer that picked parts at random scored 73.3%, close to the seed's 73.0%. With the same library, picking by task scored 80.5%.</p>
+                <figure>
+                    <img src="imgs/same_harness_for_every_task/figure_always_on.png" alt="Two dot plots of Pass@1 with GPT-5.6-Luna. On SWE-bench Verified the seed harness scores 73.0; primitives always on score 76.0 for Environment-capability Runner, 73.5 for Change-surface Tracer, 73.0 for Domain-trace Template, 72.5 for Contract-case Explorer, 72.0 for Compatibility-envelope Gate and 71.5 for Discriminating-oracle Runner; STITCH scores 80.5. On Terminal-Bench 2 the seed scores 60.0; State Guard 66.7, Check Replay 65.6, Execution Supervisor 65.6, First-Failure Localizer 62.2, Experiment Keeper 58.9; STITCH 72.2." style="max-width:100%"/>
+                    <figcaption class="figure-caption">The same parts that add little when always on add much more when they are used only where they fit.</figcaption>
+                </figure>
+                <p>The best part also depends on the kind of task. Among the always-on parts, Contract-case Explorer did best on SymPy and Environment-capability Runner on Django. In Terminal-Bench 2, State Guard led on medium tasks and Execution Supervisor on hard ones.</p>
+                <p>The choice STITCH made most often was to add nothing. Its instructions tell the composer to apply each part's criteria literally and fall back to the seed harness when none fully qualifies, and that happened on about half of the tasks in both benchmarks.</p>
+                <figure>
+                    <img src="imgs/same_harness_for_every_task/figure_selection.png" alt="Counts of tasks by number of primitives the composer selected. SWE-bench Verified, 100 tasks: none on 51, one on 39, two on 7, three on 1, four on 2. Terminal-Bench 2, 45 tasks: none on 23, one on 22." style="max-width:100%"/>
+                    <figcaption class="figure-caption">Selection is sparse. Only 10 of the 145 tasks received more than one part, all of them in SWE-bench Verified.</figcaption>
+                </figure>
+
+                <h2>How much does a task-specific harness help, compared with Codex CLI and others?</h2>
+                <p>All rows below use GPT-5.6-Luna at medium reasoning effort, with two attempts per task. Pass@1 is the share of successful attempts; Pass&sup2; is the share of tasks solved in both attempts, a measure of consistency.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Harness</th><th>SWE-bench Verified Pass@1</th><th>SWE-bench Verified Pass&sup2;</th><th>Terminal-Bench 2 Pass@1</th><th>Terminal-Bench 2 Pass&sup2;</th></tr></thead>
+                    <tbody>
+                        <tr><td>Mini-SWE-agent (seed harness)</td><td>73.0%</td><td>68.0%</td><td>60.0%</td><td>51.1%</td></tr>
+                        <tr><td>Codex CLI</td><td>79.0%</td><td>75.0%</td><td>56.7%</td><td>46.7%</td></tr>
+                        <tr><td>MetaHarness (optimized, fixed)</td><td>73.5%</td><td>68.0%</td><td>55.6%</td><td>44.4%</td></tr>
+                        <tr><td>MemoHarness (adapts text per task)</td><td>70.5%</td><td>64.0%</td><td>53.3%</td><td>40.0%</td></tr>
+                        <tr><td>Best single primitive, always on</td><td>76.0%</td><td>73.0%</td><td>66.7%</td><td>57.8%</td></tr>
+                        <tr><td>Random choice of primitives</td><td>73.3%</td><td>68.6%</td><td>63.5%</td><td>55.2%</td></tr>
+                        <tr><td><strong>STITCH (chosen per task)</strong></td><td><strong>80.5%</strong></td><td><strong>76.0%</strong></td><td><strong>72.2%</strong></td><td><strong>66.7%</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>The parts carried over to models that were not used to build them, with their scopes adjusted on development tasks and their code unchanged. Averaged over GPT-5.6-Terra, DeepSeek-V4-Flash and Claude-4.5-Haiku on SWE-bench Verified, the seed harness scored 75.2%, Codex CLI 78.5% and STITCH 84.0%. They also carried over between kinds of work: a library built only on SWE-bench tasks took Terminal-Bench 2 from 60.0% to 71.1%, close to the 72.2% of the library built for it.</p>
+                <p>The overhead of choosing is small, 4.3% of the token cost of one attempt on SWE-bench Verified and 2.7% on Terminal-Bench 2. For comparison, the paper estimates what it would take an ideal coding agent to simply emit the full harness code, with no reasoning or debugging: 23.35 and 17.23 attempts' worth.</p>
+
+                <h2>What do other studies say about fixed and task-specific harnesses?</h2>
+                <p>Whether a harness helps appears to depend on the model and the task in several independent studies. How to act on that is where the approaches differ.</p>
+                <ul>
+                    <li><a href="https://arxiv.org/abs/2609.32459">Beyond the Model: Demystifying Harness Effects in Software Engineering Agents</a> (Haichuan Hu, Quanjun Zhang and colleagues, arXiv 2026) tests harness components across ten open-weight models. Structured tools and task-specific subagents gave the most stable improvements, while context compression and general subagents could hurt repository generation. Our always-on results point the same way with a different set of parts.</li>
+                    <li><a href="https://arxiv.org/abs/2609.11987">Harness or Model? Isolating the Harness Effect in Agentic Coding</a> (Mohsen Arjmandi, arXiv 2026) finds no average advantage for either of two harnesses on Claude Opus 4.8, and the average hides a split: the native harness trails by 9.0 points on repository tasks and leads by 23.7 on contest tasks. The author notes that the split was chosen after seeing the data and needs replication.</li>
+                    <li><a href="https://icml.cc/virtual/2026/68323">How good is your harness?</a> (Jiwoo Han and Yuekai Sun, ICML 2026 workshop) separates model and harness effects statistically on Terminal-Bench 2.0. Picking the best harness helps about as much as picking the best model, and some harnesses suit some models better than others.</li>
+                    <li><a href="https://arxiv.org/abs/2608.25593">JIT-Agent</a> (Guibin Zhang and colleagues, arXiv 2026) trains a model to write and repair a harness for each task. This is more flexible than choosing from a library, since it can invent mechanisms no library holds, and it reports gains of up to 20.2 points for GLM-5.2. We analyze the cost and reliability of generation in general; we did not run JIT-Agent, so this post cannot say which works better.</li>
+                    <li><a href="https://arxiv.org/abs/2603.28052">Meta-Harness</a> (Yoonho Lee and colleagues, arXiv 2026) searches over harness code and keeps one improved harness, and <a href="https://arxiv.org/abs/2607.14159">MemoHarness</a> (Yue Huang and colleagues, arXiv 2026) adapts a learned harness to each case using retrieved experience. Both report gains over their baselines in their own papers. Under our setup, with one seed harness and development tasks kept separate from the test tasks, neither beat the seed on Terminal-Bench 2. The models, baselines and task splits differ, so the two sets of results are not a direct contradiction.</li>
+                    <li><a href="https://arxiv.org/abs/2607.12227">Rethinking the Evaluation of Harness Evolution for Agents</a> (Yike Wang and colleagues, arXiv 2026) is the caution to keep in mind. On Terminal-Bench 2.1, automatically evolved harnesses did not beat simple test-time scaling at a matched budget, and gains mostly vanished on held-out tasks. Our evaluation uses held-out tasks. It does not include a baseline that spends the same budget on extra attempts.</li>
+                </ul>
+
+                <h2>What this does not show</h2>
+                <p>This is an arXiv preprint and has not been peer reviewed, and the samples are small: 100 SWE-bench Verified tasks and 45 Terminal-Bench 2 tasks, two attempts each, with no confidence intervals reported. The 12.2-point gain on Terminal-Bench 2 is 11 attempts out of 90. The 1.5-point lead over Codex CLI on SWE-bench Verified is 3 attempts out of 200, too few to separate the two.</p>
+                <p>STITCH does not lead everywhere. Codex CLI scored higher on the SWE-bench repositories other than Django and SymPy (85.3% against 83.8%) and with GPT-5.6-Terra (88.0% against 86.5%). On the hard Terminal-Bench 2 tasks, Execution Supervisor left always on matched STITCH at 46.2% Pass@1 and solved more tasks in at least one of two attempts.</p>
+                <p>The 638-times figure compares selection with an estimated lower bound for writing a complete harness, not with a generation system that was run. It also leaves out the one-time cost of building the library. The theory ignores interactions between parts and assumes that compiled harnesses run, and it does not show that composition beats code generation with repair. Both benchmarks are coding and terminal work, so other kinds of agents remain untested.</p>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Should AI agents use the same harness for every task?</h3>
+                <p>Not if the tasks differ much from one another, according to the STITCH paper (arXiv 2609.38912). With GPT-5.6-Luna held fixed, choosing harness parts per task reached 72.2% Pass@1 on 45 Terminal-Bench 2 tasks, against 60.0% for the fixed Mini-SWE-agent harness and 66.7% for the best single part left on for every task. On about half of the tasks, STITCH chose to keep the plain harness.</p>
+                <h3>Does adding more to an agent harness make the agent better?</h3>
+                <p>Not reliably. In the STITCH paper, three of six harness parts scored below the plain harness on SWE-bench Verified when left on for every task (71.5% to 72.5% against 73.0%), one matched it, and two scored above it. On Terminal-Bench 2, four of five scored above it and one below.</p>
+                <h3>Can an LLM write its own harness for each task?</h3>
+                <p>Yes, and systems such as JIT-Agent (arXiv 2608.25593) train a model to do so and to repair the harness when it fails. STITCH takes another route: the LLM only names existing, tested parts, and a deterministic compiler connects them. That selection cost 2.7% of one agent attempt on Terminal-Bench 2 and 4.3% on SWE-bench Verified.</p>
+                <h3>Does the harness matter more than the model?</h3>
+                <p>Both matter, and they interact. A statistical analysis of Terminal-Bench 2.0 by Jiwoo Han and Yuekai Sun (ICML 2026 workshop) found gains from picking the best harness comparable to gains from picking the best model. In the STITCH paper, changing only how the harness was chosen moved GPT-5.6-Luna by 12.2 points on Terminal-Bench 2 and 7.5 points on SWE-bench Verified.</p>
+
+                <h2>Citation</h2>
+<pre><code>@article{kuang2026stitch,
+  title     = { Composing Task-specific Agent Harnesses at Test Time with Reusable Primitives },
+  author    = { Kuang, Peng and Jin, Haibo and Wu, Dehao and Deng, Feiyang and Yuan, Xiaopeng and Wang, Jerry and Wang, Haohan },
+  journal   = { arXiv preprint arXiv:2609.38912 },
+  year      = { 2026 }
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="why_ai_agents_fail_real_world_tasks.html">Why AI agents fail at real-world tasks: the wider framework that Harness Primitives belong to</a></li>
+                    <li><a href="ai_coding_agents_large_refactors.html">Why AI coding agents fail at large multi-file refactors, and what one agent per file changes</a></li>
+                    <li><a href="ai_theorem_prover_proof_method_selection.html">Choosing a method by its stated scope, in formal theorem proving</a></li>
+                    <li><a href="agent_primitives.html">Agent Primitives: reusable building blocks for multi-agent systems</a></li>
+                    <li><a href="../preprints.html">All DREAM Lab preprints</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>
