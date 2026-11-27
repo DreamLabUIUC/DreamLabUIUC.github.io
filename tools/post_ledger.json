@@ -4,6 +4,18 @@
   "_phase_doc": "1 = clearing the 2026 backlog (Mon+Wed new, Fri early). Set to 2 permanently the first time no unhandled 2026+ work remains; never set back to 1 (Wed newest, Mon+Fri early).",
   "entries": [
     {
+      "title": "Towards Adversarially Robust Dataset Distillation by Curvature Regularization",
+      "arxiv": "2403.10045",
+      "year": 2025,
+      "status": "published",
+      "slug": "adversarially_robust_dataset_distillation",
+      "draft_date": "2026-11-27",
+      "kind": "early",
+      "primary_query": "can dataset distillation produce adversarially robust models",
+      "published": true,
+      "publish_date": "2026-11-27"
+    },
+    {
       "title": "Composing Task-specific Agent Harnesses at Test Time with Reusable Primitives",
       "arxiv": "2609.38912",
       "year": 2026,

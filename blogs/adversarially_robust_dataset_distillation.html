@@ -1,0 +1,528 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Can Dataset Distillation Produce Adversarially Robust Models? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Can dataset distillation produce adversarially robust models? In our AAAI 2025 paper, GUARD lifted PGD accuracy on ImageNette from 4.76% to 23.87%.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Can Dataset Distillation Produce Adversarially Robust Models?">
+    <meta property="og:description" content="Can dataset distillation produce adversarially robust models? In our AAAI 2025 paper, GUARD lifted PGD accuracy on ImageNette from 4.76% to 23.87%.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/adversarially_robust_dataset_distillation/cover.png">
+    <meta property="article:published_time" content="2026-11-27">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Can Dataset Distillation Produce Adversarially Robust Models?">
+    <meta name="twitter:description" content="Can dataset distillation produce adversarially robust models? In our AAAI 2025 paper, GUARD lifted PGD accuracy on ImageNette from 4.76% to 23.87%.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/adversarially_robust_dataset_distillation/cover.png">
+    <meta name="citation_title" content="Towards Adversarially Robust Dataset Distillation by Curvature Regularization">
+    <meta name="citation_author" content="Xue, Eric">
+    <meta name="citation_author" content="Li, Yijiang">
+    <meta name="citation_author" content="Liu, Haoyang">
+    <meta name="citation_author" content="Wang, Peiran">
+    <meta name="citation_author" content="Shen, Yifan">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2025">
+    <meta name="citation_conference_title" content="Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2025)">
+    <meta name="citation_volume" content="39">
+    <meta name="citation_issue" content="9">
+    <meta name="citation_firstpage" content="9041">
+    <meta name="citation_lastpage" content="9049">
+    <meta name="citation_doi" content="10.1609/aaai.v39i9.32978">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2403.10045">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Can Dataset Distillation Produce Adversarially Robust Models?",
+      "description": "Can dataset distillation produce adversarially robust models? In our AAAI 2025 paper, GUARD lifted PGD accuracy on ImageNette from 4.76% to 23.87%.",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "url": "https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html",
+      "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html",
+      "image": "https://dream.ischool.illinois.edu/blogs/imgs/adversarially_robust_dataset_distillation/cover.png",
+      "inLanguage": "en",
+      "keywords": [
+        "dataset distillation",
+        "adversarial robustness",
+        "robust dataset distillation",
+        "curvature regularization",
+        "adversarial training",
+        "SRe2L",
+        "ImageNet"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Eric Xue"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://haohanwang.ischool.illinois.edu/#person",
+          "name": "Haohan Wang",
+          "url": "https://haohanwang.ischool.illinois.edu/"
+        }
+      ],
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://dream.ischool.illinois.edu/#lab",
+        "name": "DREAM Lab, UIUC",
+        "url": "https://dream.ischool.illinois.edu/"
+      },
+      "about": {
+        "@type": "ScholarlyArticle",
+        "name": "Towards Adversarially Robust Dataset Distillation by Curvature Regularization",
+        "url": "https://arxiv.org/abs/2403.10045",
+        "sameAs": "https://doi.org/10.1609/aaai.v39i9.32978",
+        "datePublished": "2025",
+        "publisher": "AAAI 2025",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Eric Xue"
+          },
+          {
+            "@type": "Person",
+            "name": "Yijiang Li"
+          },
+          {
+            "@type": "Person",
+            "name": "Haoyang Liu"
+          },
+          {
+            "@type": "Person",
+            "name": "Peiran Wang"
+          },
+          {
+            "@type": "Person",
+            "name": "Yifan Shen"
+          },
+          {
+            "@type": "Person",
+            "name": "Haohan Wang"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DREAM Lab",
+          "item": "https://dream.ischool.illinois.edu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dream.ischool.illinois.edu/blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Can Dataset Distillation Produce Adversarially Robust Models?",
+          "item": "https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are models trained on distilled datasets robust to adversarial attacks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not reliably; it depends on the distillation method. In the AAAI 2025 paper by Xue, Li, Liu, Wang, Shen and Wang, a ResNet18 trained on SRe2L-distilled ImageNette (10 images per class) kept only 4.76% accuracy under a PGD-100 attack at epsilon 1/255, and an ImageNet-1K model kept 0.55%. Benchmarks such as DD-RobustBench find that robustness varies widely across distillation methods and dataset sizes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why not just add adversarial training to dataset distillation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because in the paper's tests it hurt more than it helped. Distilling SRe2L from an adversarially trained teacher, even with a weak 1/255 PGD attack, dropped clean ImageNette accuracy at 10 images per class from 42.42% to 12.81%, and it slowed each distillation iteration by about 50x on an A100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is GUARD in dataset distillation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GUARD (Geometric Regularization for Adversarially Robust Dataset) is a method from the AAAI 2025 paper Towards Adversarially Robust Dataset Distillation by Curvature Regularization. It adds a penalty on the curvature of the loss around real images while training the teacher model that dataset distillation copies from, so the tiny synthetic dataset it produces trains more robust models with ordinary training."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does robust dataset distillation cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With GUARD, the paper reports a slowdown of about 2.4x to 4.6x per iteration relative to plain SRe2L, against about 35x to 53x for embedding adversarial training (Table 7, ImageNette on A100 and RTX 4090 GPUs). The regularizer needs only one extra forward pass per training step."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Can Dataset Distillation Produce Adversarially Robust Models?</h1>
+                <p>A tiny synthetic training set can carry robustness, not just accuracy, if the model it is distilled from has a flat loss surface around real images.</p>
+                <p style="font-size:0.9em">
+                    By Eric Xue,
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-11-27">November 27, 2026</time> &middot;
+                    About our AAAI 2025 paper
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2403.10045" class="button">Paper</a></li>
+                    <li><a href="https://github.com/yumozi/GUARD" class="button alt">Code</a></li>
+                </ul>
+            </header>
+
+            <p>Dataset distillation shrinks a large training set into a few synthetic images per class, so that a model
+                trained on them comes close to one trained on the full data. Methods are judged almost only on clean
+                accuracy, which leaves a practical question open: <strong>can dataset distillation produce adversarially
+                robust models</strong>, or does a model trained on distilled data fall to tiny, deliberate input changes?
+                Our paper <em>Towards Adversarially Robust Dataset Distillation by Curvature Regularization</em>, by Eric
+                Xue, Yijiang Li, Haoyang Liu, Peiran Wang, Yifan Shen and Haohan Wang (University of Toronto, UC San Diego
+                and University of Illinois Urbana-Champaign), published at AAAI 2025, shows that it can, partly. Plain
+                distilled data gave a ResNet18 4.76% accuracy on ImageNette under a PGD attack; data distilled with our
+                method, GUARD, gave 23.87%, and clean accuracy rose too.</p>
+
+            <figure>
+                <img src="imgs/adversarially_robust_dataset_distillation/cover.png" alt="Grouped bar chart of ImageNette accuracy for a ResNet18 trained on 10 distilled images per class. SRe2L baseline versus GUARD: clean 42.42 vs 57.93, PGD-100 4.76 vs 23.87, AutoAttack 4.99 vs 19.69, Square 22.77 vs 44.07 percent" style="max-width:100%"/>
+                <figcaption class="figure-caption">ResNet18 trained on 10 distilled images per class of ImageNette, attacked at &epsilon; = 1/255 (data: Table 2 of arXiv:2403.10045).</figcaption>
+            </figure>
+
+            <!-- Answer-first summary. -->
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In the AAAI 2025 paper <em>Towards Adversarially Robust Dataset Distillation by Curvature
+                        Regularization</em> (Xue, Li, Liu, Wang, Shen and Wang), a ResNet18 trained on 10 distilled
+                        images per class of ImageNette scored 23.87% under a PGD-100 attack with GUARD, against 4.76% with
+                        the SRe2L method it builds on, while clean accuracy rose from 42.42% to 57.93%.</li>
+                    <li>With 50 distilled images per class of ImageNette, GUARD raised AutoAttack accuracy from 12.91% to
+                        42.47% and kept clean accuracy level (80.86% vs 80.15%), according to Table 2 of the AAAI 2025
+                        paper.</li>
+                    <li>Simply distilling from an adversarially trained model backfired: with SRe2L on ImageNette at 10
+                        images per class, clean accuracy fell from 42.42% to 12.81%, and robust accuracy stayed near 10%
+                        (AAAI 2025 paper, Table 1).</li>
+                    <li>GUARD's curvature regularizer slowed each distillation iteration by about 4x relative to plain
+                        SRe2L on an NVIDIA A100, while embedding adversarial training slowed it by about 50x (Table 7).</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Are models trained on distilled datasets robust to adversarial attacks?</h2>
+                <p>Dataset distillation was introduced in 2018 with a striking demonstration: 10 synthetic MNIST images,
+                    one per class, could train a network to close to its usual accuracy. Since then the field has scaled
+                    to ImageNet, and the scoreboard has stayed the same: test accuracy of a model trained on the small
+                    set. If distilled datasets are to replace full ones for cheap training, architecture search or
+                    privacy-preserving data sharing, the models they produce also need to behave sensibly under
+                    attack.</p>
+                <p>The paper's own baseline shows the problem. A ResNet18 trained on ImageNet-1K data distilled by SRe2L
+                    (10 images per class) reached 21.30% clean accuracy but only 0.55% under a 100-step PGD attack and
+                    0.34% under AutoAttack, at a perturbation budget of just 1/255 per pixel. On Tiny ImageNet at 50
+                    images per class, the same baseline went from 56.42% clean to 0.27% under PGD. An independent
+                    benchmark, DD-RobustBench, likewise reports relatively low robustness for SRe2L-distilled ImageNet-1K
+                    data (see the comparison section below).</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Dataset distillation (dataset condensation)</strong></dt>
+                    <dd>Synthesizing a small set of training examples so that a model trained on them performs close to a
+                        model trained on the original, much larger dataset.</dd>
+                    <dt><strong>Images per class (IPC)</strong></dt>
+                    <dd>The usual measure of a distilled dataset's size: 10 IPC on ImageNet-1K means 10,000 synthetic
+                        images in total.</dd>
+                    <dt><strong>Adversarial robustness</strong></dt>
+                    <dd>A model's accuracy on inputs that an attacker has changed slightly, within a fixed budget
+                        &epsilon;, to cause mistakes.</dd>
+                    <dt><strong>PGD and AutoAttack</strong></dt>
+                    <dd>PGD (projected gradient descent) is a standard iterative white-box attack; AutoAttack is a
+                        parameter-free ensemble of four attacks widely used to evaluate defenses.</dd>
+                    <dt><strong>Adversarial training</strong></dt>
+                    <dd>Training on attacked versions of the training inputs, which is the standard defense but costs an
+                        inner attack loop at every step.</dd>
+                    <dt><strong>Loss curvature</strong></dt>
+                    <dd>How sharply the loss bends as the input moves; low curvature means the loss changes nearly
+                        linearly, so a small perturbation cannot cause a large jump in loss.</dd>
+                    <dt><strong>SRe2L</strong></dt>
+                    <dd>Squeeze, Recover and Relabel, a dataset distillation method that trains a model on real data,
+                        synthesizes images from it, and relabels them with soft labels; GUARD is built on top of it.</dd>
+                </dl>
+
+                <h2>Why doesn't adversarial training work for dataset distillation?</h2>
+                <p>The obvious recipe is to make the model that the distilled data is copied from robust, by training it
+                    adversarially. Most distillation methods compare against a model trained on real data, so the change
+                    is easy to make. The paper tried this with SRe2L on ImageNette, using only a weak PGD attack
+                    (&epsilon; = 1/255) during adversarial training. The result was worse on almost every count:</p>
+                <table class="comparison-table">
+                    <thead>
+                    <tr><th>ImageNette, 10 IPC</th><th>Clean</th><th>PGD-100</th><th>AutoAttack</th><th>Square</th><th>MIM</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>SRe2L</td><td>42.42</td><td>4.76</td><td>4.99</td><td>22.77</td><td>4.76</td></tr>
+                    <tr><td>SRe2L + adversarial training</td><td>12.81</td><td>9.93</td><td>9.96</td><td>11.46</td><td>9.96</td></tr>
+                    <tr><td><strong>GUARD</strong></td><td><strong>57.93</strong></td><td><strong>23.87</strong></td><td><strong>19.69</strong></td><td><strong>44.07</strong></td><td><strong>21.80</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>Accuracy (%) of a ResNet18, from Table 1 of the paper. ImageNette has 10 classes, so 10% is chance
+                    level. Adversarial training collapsed clean accuracy to near chance and gave inconsistent robustness
+                    gains. The authors' explanation is that adversarial perturbations can change what an image shows,
+                    and that this damage is magnified when the whole dataset is squeezed into a handful of images whose
+                    distribution is already far from the original. Robust distillation, written out directly, is also a
+                    three-level optimization problem (an attack inside model training inside dataset synthesis), which
+                    is expensive to solve.</p>
+
+                <h2>How does curvature regularization make distilled data robust?</h2>
+                <p>The paper takes a geometric route instead. Using a second-order Taylor expansion of the loss, it bounds
+                    the adversarial loss of a model trained on distilled data by three terms: the ordinary loss, the
+                    size of the loss gradient, and the largest eigenvalue of the loss Hessian around real images, which
+                    measures curvature. Distillation methods already keep the first term small, and for a well-trained
+                    model near a minimum the gradient term is small too, so the bound is driven mostly by curvature.
+                    The analysis also shows that the bound for real data and for distilled data differ only by a
+                    constant that depends on how well the distilled set matches the real one.</p>
+                <p>GUARD (Geometric Regularization for Adversarially Robust Dataset) turns this into a cheap penalty.
+                    Computing Hessian eigenvalues is expensive, so it uses an approximation from earlier work on curvature
+                    regularization: move each real image a small step h along its normalized gradient direction and
+                    penalize how much the loss changes. This costs one extra forward pass per step. In the SRe2L
+                    implementation the penalty is added only to the first, &ldquo;squeeze&rdquo; step, where a model is
+                    trained on real data; the synthetic images and soft labels are then recovered from that flatter
+                    model as usual (h = 3 and &lambda; = 100 in the paper's ImageNet experiments). The model trained on
+                    the final distilled set uses ordinary training, with no attacks.</p>
+                <figure>
+                    <img src="imgs/adversarially_robust_dataset_distillation/figure1.png" alt="Diagram of the GUARD pipeline: the real dataset trains a teacher in the squeeze step with a curvature penalty, the recover step synthesizes images from the teacher, the relabel step adds soft labels, producing a tiny robust dataset of 1 to 100 images per class on which a student is trained normally without adversarial training. The penalty is the change in loss when a real image is moved a small step along its normalized gradient." style="max-width:100%"/>
+                    <figcaption class="figure-caption">GUARD changes only the squeeze step of SRe2L (Methods section of arXiv:2403.10045).</figcaption>
+                </figure>
+                <p>The paper's appendix plots the sorted Hessian eigenvalues at real images for a model trained on
+                    standard distilled data and one trained on GUARD data; the GUARD curve is flatter, which is the
+                    intended effect.</p>
+
+                <h2>How robust are the models trained on GUARD's distilled data?</h2>
+                <p>All numbers below are top-1 accuracy (%) of a ResNet18 trained on the distilled data and evaluated on
+                    the original validation set, with attacks at &epsilon; = 1/255 (Table 2 of the paper). MTT and TESLA
+                    use the ConvNet architecture from their own papers.</p>
+                <table class="comparison-table">
+                    <thead>
+                    <tr><th>Dataset, IPC</th><th>Method</th><th>Clean</th><th>PGD-100</th><th>AutoAttack</th><th>Square</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td rowspan="4">ImageNette, 10</td><td><strong>GUARD</strong></td><td>57.93</td><td>23.87</td><td>19.69</td><td>44.07</td></tr>
+                    <tr><td>SRe2L</td><td>42.42</td><td>4.76</td><td>4.99</td><td>22.77</td></tr>
+                    <tr><td>MTT</td><td>58.43</td><td>39.85</td><td>33.72</td><td>34.79</td></tr>
+                    <tr><td>TESLA</td><td>36.84</td><td>28.10</td><td>24.48</td><td>24.61</td></tr>
+                    <tr><td rowspan="4">ImageNette, 50</td><td><strong>GUARD</strong></td><td>80.86</td><td>41.42</td><td>42.47</td><td>72.81</td></tr>
+                    <tr><td>SRe2L</td><td>80.15</td><td>12.30</td><td>12.91</td><td>61.50</td></tr>
+                    <tr><td>MTT</td><td>59.69</td><td>41.13</td><td>35.46</td><td>36.72</td></tr>
+                    <tr><td>TESLA</td><td>36.21</td><td>28.72</td><td>27.21</td><td>25.34</td></tr>
+                    <tr><td rowspan="2">ImageNette, 100</td><td><strong>GUARD</strong></td><td>83.39</td><td>57.50</td><td>64.84</td><td>77.68</td></tr>
+                    <tr><td>SRe2L</td><td>85.83</td><td>31.65</td><td>17.93</td><td>19.18</td></tr>
+                    <tr><td rowspan="2">Tiny ImageNet, 50</td><td><strong>GUARD</strong></td><td>55.61</td><td>15.63</td><td>13.84</td><td>36.93</td></tr>
+                    <tr><td>SRe2L</td><td>56.42</td><td>0.27</td><td>0.16</td><td>15.50</td></tr>
+                    <tr><td rowspan="2">ImageNet-1K, 10</td><td><strong>GUARD</strong></td><td>27.25</td><td>5.25</td><td>3.33</td><td>17.88</td></tr>
+                    <tr><td>SRe2L</td><td>21.30</td><td>0.55</td><td>0.34</td><td>18.02</td></tr>
+                    <tr><td rowspan="2">ImageNet-1K, 50</td><td><strong>GUARD</strong></td><td>39.89</td><td>9.77</td><td>7.03</td><td>28.39</td></tr>
+                    <tr><td>SRe2L</td><td>46.80</td><td>0.59</td><td>0.47</td><td>32.40</td></tr>
+                    </tbody>
+                </table>
+                <p>Against its own baseline, GUARD raised accuracy under every white-box attack in every setting in the
+                    table. The picture against other distillation methods is more mixed: at 10 images per class on
+                    ImageNette, models trained on MTT data were more robust under PGD and AutoAttack, and at 50 images per
+                    class GUARD and MTT were close under PGD (41.42 vs 41.13) while GUARD was far ahead on clean accuracy
+                    (80.86 vs 59.69). On ImageNet-1K at 50 images per class, GUARD cost 6.9 points of clean accuracy.</p>
+                <p>Two further checks support the curvature idea specifically. Penalizing the gradient size instead of
+                    the curvature, at five different strengths, was always weaker than GUARD on ImageNette (Table 3).
+                    And adding the same regularizer to two other distillation methods on CIFAR-10, the early
+                    gradient-matching method DC and the large-scale method CDA, raised both clean and robust accuracy in
+                    most settings; for CDA at 10 images per class, PGD accuracy went from 14.60% to 24.33% and clean
+                    accuracy from 20.55% to 30.65% (Table 5).</p>
+
+                <h2>How much does robust dataset distillation cost?</h2>
+                <p>Embedding adversarial training needs an attack loop inside every distillation step. GUARD needs one
+                    extra forward pass. The paper measured the slowdown each one adds to SRe2L per iteration on ImageNette
+                    at three image sizes and two GPUs (Table 7):</p>
+                <table class="comparison-table">
+                    <thead>
+                    <tr><th>Slowdown vs SRe2L</th><th>A100, 160 px</th><th>A100, 320 px</th><th>A100, original</th><th>RTX 4090, 160 px</th><th>RTX 4090, 320 px</th><th>RTX 4090, original</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td><strong>GUARD</strong></td><td>4.63x</td><td>3.96x</td><td>4.54x</td><td>2.37x</td><td>3.26x</td><td>2.81x</td></tr>
+                    <tr><td>Adversarial training</td><td>49.83x</td><td>49.96x</td><td>53.40x</td><td>35.14x</td><td>53.22x</td><td>41.23x</td></tr>
+                    </tbody>
+                </table>
+                <figure>
+                    <img src="imgs/adversarially_robust_dataset_distillation/figure2.png" alt="Horizontal bar chart of per-iteration slowdown relative to plain SRe2L on an NVIDIA A100: GUARD 4.63x, 3.96x and 4.54x at 160 px, 320 px and original image size, versus 49.83x, 49.96x and 53.40x for embedded adversarial training" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Per-iteration slowdown on an NVIDIA A100 (data: Table 7 of arXiv:2403.10045).</figcaption>
+                </figure>
+                <p>Peak GPU memory was also lower with GUARD than with embedded adversarial training in the paper's
+                    measurement (3,851 MiB vs 4,211 MiB at batch size 32, Table 4). Distillation is a one-off cost: once
+                    the robust distilled set exists, every model trained on it uses ordinary training.</p>
+
+                <h2>How does this compare with other work on robust dataset distillation?</h2>
+                <ul>
+                    <li><strong>Where the field started.</strong> <a href="https://arxiv.org/abs/1811.10959">Dataset
+                        Distillation</a> by Tongzhou Wang, Jun-Yan Zhu, Antonio Torralba and Alexei A. Efros (arXiv 2018)
+                        compressed 60,000 MNIST training images into 10 synthetic ones with close to the original
+                        performance, for a fixed network initialization. It framed the problem that robust distillation
+                        now extends.</li>
+                    <li><strong>The method GUARD builds on.</strong> <a href="https://arxiv.org/abs/2306.13092">Squeeze,
+                        Recover and Relabel (SRe2L)</a> by Zeyuan Yin, Eric Xing and Zhiqiang Shen (NeurIPS 2023) made
+                        distillation practical at ImageNet scale, reporting 60.8% ImageNet-1K accuracy at 50 images per
+                        class with a recovery budget of 4K iterations. Its decoupled design, with a separate squeeze step,
+                        is what lets GUARD change only the model being distilled from.</li>
+                    <li><strong>Measuring robustness of distilled data.</strong> <a href="https://arxiv.org/abs/2403.13322">DD-RobustBench:
+                        An Adversarial Robustness Benchmark for Dataset Distillation</a> by Yifan Wu, Jiawei Du, Ping Liu,
+                        Yuewei Lin, Wei Xu and Wenqing Cheng (arXiv 2024) evaluated many distillation methods under PGD,
+                        AutoAttack and other attacks. It found that distilled datasets often give more robust models than
+                        the original datasets, with robustness tending to decline as images per class increase, and
+                        relatively low robustness for SRe2L on ImageNet-1K. That last point agrees with the baseline
+                        numbers in our paper. The benchmark asks how robust existing distilled data is; GUARD asks how to
+                        make it more robust.</li>
+                    <li><strong>A second benchmark.</strong> <a href="https://arxiv.org/abs/2411.09265">BEARD:
+                        Benchmarking the Adversarial Robustness for Dataset Distillation</a> by Zheng Zhou, Wenquan Feng,
+                        Shuchang Lyu, Guangliang Cheng, Xiaowei Huang and Qi Zhao (arXiv 2024) frames the evaluation as an
+                        adversarial game, with metrics such as a Robustness Ratio, across CIFAR-10/100 and Tiny ImageNet
+                        and several IPC settings, and keeps a public leaderboard. GUARD is not among the methods it
+                        evaluates, so the two cannot be compared directly from these papers.</li>
+                    <li><strong>Adversarial training, done inside trajectory matching.</strong> <a href="https://arxiv.org/abs/2503.12069">Robust
+                        Dataset Distillation by Matching Adversarial Trajectories</a> (MAT) by Wei Lai, Tianyu Ding,
+                        Dongdong Ren, Lei Wang, Jing Huo, Yang Gao and Wenbin Li (arXiv 2025) adds adversarial samples
+                        while generating the expert training trajectories that trajectory-matching distillation copies,
+                        and reports that models trained normally on its data gain robustness. This differs from the
+                        negative result in our Table 1, which used SRe2L rather than trajectory matching; the two papers
+                        do not test each other's setting, so it remains open which route works better where.</li>
+                    <li><strong>The curvature idea itself.</strong> <a href="https://arxiv.org/abs/1811.09716">Robustness
+                        via curvature regularization, and vice versa</a> (CURE) by Seyed-Mohsen Moosavi-Dezfooli, Alhussein
+                        Fawzi, Jonathan Uesato and Pascal Frossard (CVPR 2019) showed that adversarial training mainly
+                        lowers the curvature of the loss with respect to inputs, and that penalizing curvature directly
+                        gives robustness on par with adversarial training. GUARD carries this observation over to dataset
+                        distillation, with a bound that links curvature at real images to the robustness of models
+                        trained on synthetic ones.</li>
+                </ul>
+
+                <h2>What this does not show</h2>
+                <ul>
+                    <li><strong>Small attack budget.</strong> All attacks except CW use &epsilon; = 1/255, smaller than
+                        the budgets common in ImageNet robustness benchmarks. Robust accuracy also stays far below clean
+                        accuracy, especially on ImageNet-1K (5.25% under PGD at 10 images per class). This is a step
+                        toward robust distilled data, not a replacement for adversarial training on full data.</li>
+                    <li><strong>Not the most robust method in every setting.</strong> MTT and TESLA, which use a different
+                        ConvNet architecture, were more robust than GUARD under PGD and AutoAttack at 10 images per class
+                        on ImageNette, and at 1 image per class on Tiny ImageNet (appendix Table 6).</li>
+                    <li><strong>Clean accuracy can drop.</strong> On ImageNet-1K at 50 images per class GUARD scored 39.89%
+                        clean against 46.80% for SRe2L, and Square-attack accuracy was also lower (28.39% vs 32.40%).</li>
+                    <li><strong>Strong theoretical assumptions.</strong> The bound assumes a convex loss and a feature map
+                        with a linear relation, and drops the gradient term; the authors note these assumptions are
+                        strong and support them empirically rather than prove they hold for deep networks.</li>
+                    <li><strong>Limited scope.</strong> The main experiments use ResNet18 on ImageNette, Tiny ImageNet and
+                        ImageNet-1K, built on SRe2L; the transfer experiments with DC and CDA are on CIFAR-10. Other
+                        architectures, data types and threat models are not tested.</li>
+                </ul>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Are models trained on distilled datasets robust to adversarial attacks?</h3>
+                <p>Not reliably; it depends on the distillation method. In the AAAI 2025 paper by Xue, Li, Liu, Wang, Shen and Wang, a ResNet18 trained on SRe2L-distilled ImageNette (10 images per class) kept only 4.76% accuracy under a PGD-100 attack at epsilon 1/255, and an ImageNet-1K model kept 0.55%. Benchmarks such as DD-RobustBench find that robustness varies widely across distillation methods and dataset sizes.</p>
+                <h3>Why not just add adversarial training to dataset distillation?</h3>
+                <p>Because in the paper&#x27;s tests it hurt more than it helped. Distilling SRe2L from an adversarially trained teacher, even with a weak 1/255 PGD attack, dropped clean ImageNette accuracy at 10 images per class from 42.42% to 12.81%, and it slowed each distillation iteration by about 50x on an A100.</p>
+                <h3>What is GUARD in dataset distillation?</h3>
+                <p>GUARD (Geometric Regularization for Adversarially Robust Dataset) is a method from the AAAI 2025 paper Towards Adversarially Robust Dataset Distillation by Curvature Regularization. It adds a penalty on the curvature of the loss around real images while training the teacher model that dataset distillation copies from, so the tiny synthetic dataset it produces trains more robust models with ordinary training.</p>
+                <h3>How much does robust dataset distillation cost?</h3>
+                <p>With GUARD, the paper reports a slowdown of about 2.4x to 4.6x per iteration relative to plain SRe2L, against about 35x to 53x for embedding adversarial training (Table 7, ImageNette on A100 and RTX 4090 GPUs). The regularizer needs only one extra forward pass per training step.</p>
+
+                <h2>Citation</h2>
+<pre><code>@inproceedings{xue2025guard,
+  title     = {Towards Adversarially Robust Dataset Distillation by Curvature Regularization},
+  author    = {Xue, Eric and Li, Yijiang and Liu, Haoyang and Wang, Peiran and Shen, Yifan and Wang, Haohan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {39},
+  number    = {9},
+  pages     = {9041--9049},
+  year      = {2025},
+  doi       = {10.1609/aaai.v39i9.32978}
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="../publications.html#tagML_Xue-AAAI25">The AAAI 2025 paper on adversarially robust dataset distillation in our publication list</a></li>
+                    <li><a href="../publications.html#tagML_Liu-ICCV25">Dataset Distillation via the Wasserstein Metric (ICCV 2025), our distribution-matching approach to dataset distillation</a></li>
+                    <li><a href="distill_robustness_from_clip.html">Can knowledge distillation transfer robustness from CLIP? Distilling a model, rather than a dataset, for out-of-distribution robustness</a></li>
+                    <li><a href="vision_transformer_robustness_nullspace.html">Vision transformer robustness: the input changes a ViT cannot see, and how to use them for fine-tuning</a></li>
+                    <li><a href="https://haohanwang.ischool.illinois.edu/blog/unified-trustworthy-ai.html">A unified view of trustworthy AI, an essay by Haohan Wang</a></li>
+                </ul>
+            </section>
+            </article>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>

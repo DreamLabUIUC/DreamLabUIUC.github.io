@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/adversarially_robust_dataset_distillation.html",
+    "title": "Can Dataset Distillation Produce Adversarially Robust Models?",
+    "date": "2026-11-27",
+    "description": "Can dataset distillation produce adversarially robust models? In our AAAI 2025 paper, GUARD lifted PGD accuracy on ImageNette from 4.76% to 23.87%.",
+    "topic": "Trustworthy ML",
+    "paper": "https://arxiv.org/abs/2403.10045"
+  },
+  {
     "path": "blogs/same_harness_for_every_task.html",
     "title": "Should AI Agents Use the Same Harness for Every Task?",
     "date": "2026-11-25",

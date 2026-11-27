@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 25 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 27 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Can Dataset Distillation Produce Adversarially Robust Models?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html</guid>
+    <pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+    <category>Trustworthy ML</category>
+    <description>Can dataset distillation produce adversarially robust models? In our AAAI 2025 paper, GUARD lifted PGD accuracy on ImageNette from 4.76% to 23.87%.</description>
+  </item>
   <item>
     <title>Should AI Agents Use the Same Harness for Every Task?</title>
     <link>https://dream.ischool.illinois.edu/blogs/same_harness_for_every_task.html</link>
