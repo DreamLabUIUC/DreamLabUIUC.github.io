@@ -4,6 +4,18 @@
   "_phase_doc": "1 = clearing the 2026 backlog (Mon+Wed new, Fri early). Set to 2 permanently the first time no unhandled 2026+ work remains; never set back to 1 (Wed newest, Mon+Fri early).",
   "entries": [
     {
+      "title": "ANTMAN: Adaptive Need Tracking for Multi-Agent Navigation in Large Information Spaces",
+      "arxiv": "2609.33326",
+      "year": 2026,
+      "status": "published",
+      "slug": "do_multi_agent_systems_need_more_agents",
+      "draft_date": "2026-11-30",
+      "kind": "new",
+      "primary_query": "do long-context multi-agent systems need more agents",
+      "published": false,
+      "publish_date": "2026-11-30"
+    },
+    {
       "title": "Towards Adversarially Robust Dataset Distillation by Curvature Regularization",
       "arxiv": "2403.10045",
       "year": 2025,

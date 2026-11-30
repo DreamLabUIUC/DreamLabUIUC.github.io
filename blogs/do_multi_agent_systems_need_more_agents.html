@@ -1,0 +1,303 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Do Long-Context Multi-Agent Systems Need More Agents? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Do long-context multi-agent systems need more agents? With 16x more context, ANTMAN's active agents grew 1.23x, against over 15x for LongAgent and CoA.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Do Long-Context Multi-Agent Systems Need More Agents?">
+    <meta property="og:description" content="Do long-context multi-agent systems need more agents? With 16x more context, ANTMAN's active agents grew 1.23x, against over 15x for LongAgent and CoA.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/do_multi_agent_systems_need_more_agents/cover.png">
+    <meta property="article:published_time" content="2026-11-30">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Do Long-Context Multi-Agent Systems Need More Agents?">
+    <meta name="twitter:description" content="Do long-context multi-agent systems need more agents? With 16x more context, ANTMAN's active agents grew 1.23x, against over 15x for LongAgent and CoA.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/do_multi_agent_systems_need_more_agents/cover.png">
+    <meta name="citation_title" content="ANTMAN: Adaptive Need Tracking for Multi-Agent Navigation in Large Information Spaces">
+    <meta name="citation_author" content="Wang, Jerry">
+    <meta name="citation_author" content="Jin, Haibo">
+    <meta name="citation_author" content="Yuan, Xiaopeng">
+    <meta name="citation_author" content="Kuang, Peng">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_conference_title" content="arXiv">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.33326">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Do Long-Context Multi-Agent Systems Need More Agents?",
+          "description": "Do long-context multi-agent systems need more agents? With 16x more context, ANTMAN's active agents grew 1.23x, against over 15x for LongAgent and CoA.",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-11-30",
+          "url": "https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html",
+          "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html",
+          "image": "https://dream.ischool.illinois.edu/blogs/imgs/do_multi_agent_systems_need_more_agents/cover.png",
+          "inLanguage": "en",
+          "keywords": ["long-context multi-agent systems", "multi-agent LLM", "information-seeking agents", "long-context question answering", "Need Graph", "LongAgent", "Chain of Agents", "lost in the middle"],
+          "author": [
+            {"@type": "Person", "name": "Jerry Wang"},
+            {"@type": "Person", "name": "Haibo Jin", "url": "https://dream.ischool.illinois.edu/people/haibo-jin/"},
+            {"@type": "Person", "name": "Xiaopeng Yuan", "url": "https://dream.ischool.illinois.edu/people/xiaopeng-yuan/"},
+            {"@type": "Person", "name": "Peng Kuang", "url": "https://dream.ischool.illinois.edu/people/peng-kuang/"},
+            {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang", "url": "https://haohanwang.ischool.illinois.edu/"}
+          ],
+          "publisher": {"@type": "ResearchOrganization", "@id": "https://dream.ischool.illinois.edu/#lab", "name": "DREAM Lab, UIUC", "url": "https://dream.ischool.illinois.edu/"},
+          "about": {
+            "@type": "ScholarlyArticle",
+            "name": "ANTMAN: Adaptive Need Tracking for Multi-Agent Navigation in Large Information Spaces",
+            "url": "https://arxiv.org/abs/2609.33326",
+            "datePublished": "2026",
+            "publisher": "arXiv"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "DREAM Lab", "item": "https://dream.ischool.illinois.edu/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://dream.ischool.illinois.edu/blogs.html"},
+            {"@type": "ListItem", "position": 3, "name": "Do Long-Context Multi-Agent Systems Need More Agents?", "item": "https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {"@type": "Question", "name": "How many agents does a multi-agent system need for a long document?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what the question requires more than on how long the document is. In the ANTMAN paper (arXiv 2609.33326), the same ten questions were asked over 32K to 512K tokens of text, and ANTMAN used about 2.6 to 3.2 active workers per question at every length. Systems that assign one agent per chunk, such as LongAgent, grew from 19 to about 290."}},
+            {"@type": "Question", "name": "Why does the cost of multi-agent LLM systems grow with context length?", "acceptedAnswer": {"@type": "Answer", "text": "In chunk-based designs, every chunk gets a worker, so a longer input means more workers, more model calls and higher cost even when the question is the same. In the ANTMAN paper, a 16x longer context raised model calls 12.81x for LongAgent and 11.30x for Chain of Agents, against 1.21x for ANTMAN."}},
+            {"@type": "Question", "name": "Can multi-agent search fix the lost-in-the-middle problem?", "acceptedAnswer": {"@type": "Answer", "text": "It can reduce it in some settings. In the ANTMAN paper, GPT-4.1 reading the full context scored 0.181 F1 lower when the evidence was in the middle than at the ends, while ANTMAN showed no middle penalty (+0.015) on the same questions from 32K to 128K tokens. This was measured on 10 synthetic multi-needle questions, so it is a small test."}},
+            {"@type": "Question", "name": "Can small models do the work in a multi-agent search system?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. When ANTMAN kept GPT-4.1 as the coordinator and used Qwen3-8B for every other component, it kept 89.2% of full ANTMAN's score on RepoProbe, 93.5% on SWE-QA-Pro and 98.3% on GAIA-Text-103. Most of the GAIA loss came from the hardest Level 3 questions."}}
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Do Long-Context Multi-Agent Systems Need More Agents?</h1>
+                <p>Splitting a long input into chunks and giving each chunk an agent makes the team grow with the text. Activating agents only for what the question still needs kept the team almost the same size across a 16-fold increase in context.</p>
+                <p style="font-size:0.9em">
+                    By Jerry Wang,
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-11-30">November 30, 2026</time> &middot;
+                    About our arXiv preprint
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2609.33326" class="button">Paper</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In the ANTMAN paper (Jerry Wang, Haohan Wang, and others, University of Illinois Urbana-Champaign, arXiv 2026), growing the searchable context 16-fold, from 32K to 512K tokens, raised ANTMAN's active workers per question only 1.23x (2.57 to 3.17), against 15.29x for LongAgent and 15.33x for Chain of Agents.</li>
+                    <li>At 512K tokens, ANTMAN used 33.1 model calls and $0.53 per question for 0.840 F1, while LongAgent used 292.5 calls and $1.40 for 0.754 F1, and Chain of Agents 80.2 calls and $1.30 for 0.746 F1 (all with GPT-4.1, arXiv 2609.33326).</li>
+                    <li>ANTMAN's coordination still grows when the question demands more: at a fixed 512K context, raising the required evidence from 1 to 16 pieces raised active workers from 5.0 to 8.0 and model calls from 35.5 to 86.2, with every answer correct.</li>
+                    <li>Replacing ANTMAN's explicit Need Graph with free-form adaptive replanning cut F1 at 512K from 84.03 to 64.01 (23.82%) and GAIA accuracy from 60.0% to 50.0%, with a similar number of workers activated (arXiv 2609.33326).</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Do long-context multi-agent systems need more agents as the input grows?</h2>
+                <p>A common way to build long-context multi-agent systems is to cut the input into chunks and give each chunk to its own agent. That keeps each agent's context short, but it ties the size of the team to the length of the text. Give the system 16 times more text and it uses about 16 times more agents, even when the question has not changed. Our answer is that this coupling is not necessary: in our experiments, a system that activates agents according to what the question still needs used about three workers per question at 32K tokens and about three at 512K.</p>
+                <p>The question matters because the cost of a multi-agent system is mostly the cost of its model calls. If every extra chunk brings an extra agent, a longer document becomes proportionally more expensive whether or not the extra text is relevant. In practice, most of what an agent could search, such as a large code repository, a document collection or the open web, has nothing to do with the question at hand.</p>
+                <p>Our paper, <a href="https://arxiv.org/abs/2609.33326">ANTMAN: Adaptive Need Tracking for Multi-Agent Navigation in Large Information Spaces</a>, by Jerry Wang, <a href="https://dream.ischool.illinois.edu/people/haibo-jin/">Haibo Jin</a>, <a href="https://dream.ischool.illinois.edu/people/xiaopeng-yuan/">Xiaopeng Yuan</a>, <a href="https://dream.ischool.illinois.edu/people/peng-kuang/">Peng Kuang</a> and <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> at the University of Illinois Urbana-Champaign, builds the coordination around a different unit: the pieces of information the question still lacks. It borrows an old idea from information science. Marcia Bates's 1989 "berrypicking" model described how a human searcher's understanding of the question changes as they find things, so the search itself changes direction. ANTMAN gives a team of LLM agents an explicit record of that changing state.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Long-context multi-agent system</strong></dt>
+                    <dd>A setup in which several LLM agents share the work of reading or searching an input too large for one model call to handle well.</dd>
+                    <dt><strong>Partition-driven coordination</strong></dt>
+                    <dd>Assigning one agent to each fixed chunk or document of the input, so the number of agents follows the size of the input.</dd>
+                    <dt><strong>Information need</strong></dt>
+                    <dd>One piece of information the system must still find to answer the question, such as "which company acquired X" before "where is that company based".</dd>
+                    <dt><strong>Need Graph</strong></dt>
+                    <dd>ANTMAN's running record of the open and resolved information needs, their dependencies, the evidence found for each, past attempts and progress.</dd>
+                    <dt><strong>Active coordination</strong></dt>
+                    <dd>The average number of distinct worker agents that actually take part in answering one question.</dd>
+                    <dt><strong>Lost in the middle</strong></dt>
+                    <dd>The tendency of language models to use information at the start or end of a long input better than information in the middle (Liu et al., TACL 2024).</dd>
+                </dl>
+
+                <h2>How can a multi-agent system decide how many agents to use?</h2>
+                <p>ANTMAN separates what could be searched from what is being searched. It works in three parts.</p>
+                <p><strong>A fixed map of the space.</strong> The input, whether a long text, a repository or a web environment, is split once into territories. Each territory gets a WorkerCard, a short description of what it covers. This map does not change during a question, and a bigger input gives more territories. The territories are only the candidates.</p>
+                <p><strong>A Need Graph.</strong> For each question, a coordinator model writes down the information needs and how they depend on one another. As evidence comes in, a need can be marked resolved, kept open, rewritten into a narrower need, or joined by a new need that the evidence revealed.</p>
+                <p><strong>A coordination loop.</strong> The coordinator picks an open need, shortlists territories by matching the need against WorkerCards with ordinary retrieval (no model involved), and sends the need to one worker. That worker searches only its own territory and reports what it found, what is still uncertain, and how far it got. The report updates the graph. If a need stops making progress, ANTMAN rewrites it, routes it to another territory, or falls back to a different way of answering it. When the needs are resolved, the evidence attached to them is used to write the answer.</p>
+                <figure>
+                    <img src="imgs/do_multi_agent_systems_need_more_agents/figure_method.png" alt="Diagram of ANTMAN in three panels. Panel 1, map of the space: an illustrative grid of territories, each with a WorkerCard, of which only a few are highlighted as active; more text means more territories, but they stay idle until needed. Panel 2, Need Graph: a question node branches into need A, marked resolved, and need B, still open, from which a new need C has been added after evidence came in. Panel 3, coordination loop: pick an open need, route it to one fitting worker, the worker searches its territory, the report updates the graph, and the loop repeats; if stuck, the need is reframed, rerouted or handled by a fallback. A footer states that active agents are bounded by realized needs times routing attempts per need, and by the number of territories." style="max-width:100%"/>
+                    <figcaption class="figure-caption">The map of territories grows with the input; the number of workers that actually run is set by the Need Graph.</figcaption>
+                </figure>
+                <p>Because every worker activation answers one routing decision for one need, the number of distinct workers in a question can be no larger than the number of needs that came up times the maximum routing attempts per need, and no larger than the number of territories. The paper proves this bound in its appendix. Its point is that the number of territories enters only as a ceiling. If a question needs the same few things, adding more text adds more idle territories, not more work.</p>
+
+                <h2>How fast does the number of agents grow with context length?</h2>
+                <p>To test this, the authors took the multi-needle setting of Needle-in-a-Haystack PLUS, introduced with LongAgent, and asked 10 questions with the evidence placed early, in the middle, or late, inside contexts of 32K, 64K, 128K and 512K tokens. The evidence stayed the same and only the filler around it grew. ANTMAN, LongAgent and Chain of Agents (CoA) all used GPT-4.1.</p>
+                <figure>
+                    <img src="imgs/do_multi_agent_systems_need_more_agents/figure_scaling.png" alt="Log-scale line chart of active agents per question against searchable context of 32K, 64K, 128K and 512K tokens. LongAgent rises from 19 to 290.5, Chain of Agents from 5.1 to 78.2, and ANTMAN stays nearly flat from 2.57 to 3.17." style="max-width:100%"/>
+                    <figcaption class="figure-caption">The two chunk-based systems add agents in step with the input. ANTMAN stays at about three.</figcaption>
+                </figure>
+                <table class="comparison-table">
+                    <thead><tr><th>Method</th><th>Context</th><th>Active workers</th><th>Model calls / question</th><th>Cost / question</th><th>F1</th></tr></thead>
+                    <tbody>
+                        <tr><td>LongAgent</td><td>32K</td><td>19.00</td><td>22.83</td><td>$0.098</td><td>0.731</td></tr>
+                        <tr><td>LongAgent</td><td>512K</td><td>290.50</td><td>292.50</td><td>$1.397</td><td>0.754</td></tr>
+                        <tr><td>Chain of Agents</td><td>32K</td><td>5.10</td><td>7.10</td><td>$0.081</td><td>0.750</td></tr>
+                        <tr><td>Chain of Agents</td><td>512K</td><td>78.20</td><td>80.23</td><td>$1.303</td><td>0.746</td></tr>
+                        <tr><td>ANTMAN</td><td>32K</td><td>2.57</td><td>27.47</td><td>$0.077</td><td>0.775</td></tr>
+                        <tr><td><strong>ANTMAN</strong></td><td><strong>512K</strong></td><td><strong>3.17</strong></td><td><strong>33.10</strong></td><td><strong>$0.533</strong></td><td><strong>0.840</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>From 32K to 512K, active workers grew 15.29x for LongAgent, 15.33x for CoA and 1.23x for ANTMAN. Model calls grew 12.81x, 11.30x and 1.21x. Cost grew 14.22x, 16.11x and 6.90x. ANTMAN's cost still rises substantially, because each worker reads and retrieves over larger territories; the claim is about how many agents take part, not that all computation stays flat. Answer quality did not drop as the context grew.</p>
+                <p>The reverse test matters just as much. With the context fixed at 512K, the authors raised the amount of evidence a question needed from 1 to 4 to 16 pieces. Active workers went from 5.0 to 4.3 to 8.0, model calls from 35.5 to 43.6 to 86.2, and cost from $0.107 to $0.293 per question, while ANTMAN recovered all required evidence and answered every question correctly. The small dip at 4 pieces came from exploration: with only one piece needed, 4.1 of the 5.0 worker activations found nothing relevant. Coordination followed the demand of the question rather than the size of the space.</p>
+
+                <h2>Does a smaller team give worse answers?</h2>
+                <p>Not in these tests. On standard multi-document question answering (30 questions each from HotpotQA, 2WikiMultiHopQA and MuSiQue, all with GPT-4.1), ANTMAN had the highest average: 0.711 exact match and 0.814 F1, against 0.700 and 0.799 for S2G-RAG, 0.567 and 0.743 for CoA, and 0.433 and 0.616 for LongAgent. S2G-RAG was ahead on 2WikiMultiHopQA.</p>
+                <p>The larger test is navigation of real structured spaces: RepoProbe-Python (108 questions over eight large Python repositories), an 80-question subset of SWE-QA-Pro, and GAIA-Text-103, the text-only part of the GAIA assistant benchmark, where all methods used the same web search and Python tools.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Method</th><th>RepoProbe-Python</th><th>SWE-QA-Pro</th><th>GAIA-Text-103</th></tr></thead>
+                    <tbody>
+                        <tr><td>Direct answer, no search</td><td>31.08</td><td>55.74</td><td>20.4</td></tr>
+                        <tr><td>Iterative sparse retrieval</td><td>33.15</td><td>60.90</td><td>45.6</td></tr>
+                        <tr><td>ReAct</td><td>25.86</td><td>64.92</td><td>34.0</td></tr>
+                        <tr><td>OWL (multi-agent tool use)</td><td>&ndash;</td><td>&ndash;</td><td>40.8</td></tr>
+                        <tr><td>ReAct + RepoGraph</td><td>25.71</td><td>67.38</td><td>&ndash;</td></tr>
+                        <tr><td>SWE-QA-Pro Agent (built for this benchmark)</td><td>&ndash;</td><td>77.58</td><td>&ndash;</td></tr>
+                        <tr><td>ANTMAN-H (Qwen3-8B workers)</td><td>34.10</td><td>74.60</td><td>57.3</td></tr>
+                        <tr><td><strong>ANTMAN</strong></td><td><strong>38.21</strong></td><td><strong>79.78</strong></td><td><strong>58.3</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>Scores are on a 0-100 scale. Against the strongest baseline not built for the benchmark, ANTMAN was 15.3% higher on RepoProbe-Python, 18.4% on SWE-QA-Pro and 27.9% on GAIA-Text-103 in relative terms. On RepoProbe, the paper checks that this is not just more effort: S2G-RAG used a similar number of model calls (37.12 against 38.13) and tool calls (24.00 against 26.81) and scored 22.87 against 38.21.</p>
+                <p>The ANTMAN-H row keeps GPT-4.1 as the coordinator and uses the 8-billion-parameter Qwen3-8B for every other component. It kept 89.2%, 93.5% and 98.3% of full ANTMAN's score on the three benchmarks, losing most on the hardest GAIA questions (Level 3: 25.0 against 41.7).</p>
+
+                <h2>Is it the Need Graph, or just adaptive planning?</h2>
+                <p>Many agent systems replan as they go, so the authors tested whether an explicit list of open needs adds anything beyond that. A "graph-free adaptive" version saw the same question, WorkerCards, evidence and history, and could pick workers and change direction freely, but kept no structured record of what was still unresolved. All versions had the same budget of 100 model calls per question.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Variant</th><th>512K controlled (F1)</th><th>SWE-QA-Pro (40 questions)</th><th>GAIA (40 questions, accuracy)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Static plan, never revised</td><td>40.32</td><td>68.58</td><td>50.00</td></tr>
+                        <tr><td>Graph-free adaptive replanning</td><td>64.01</td><td>78.88</td><td>50.00</td></tr>
+                        <tr><td>Without need revision</td><td>74.44</td><td>75.32</td><td>42.50</td></tr>
+                        <tr><td>Without adaptive rerouting</td><td>82.20</td><td>72.13</td><td>60.00</td></tr>
+                        <tr><td>Without recovery</td><td>60.12</td><td>76.52</td><td>52.50</td></tr>
+                        <tr><td><strong>Full ANTMAN</strong></td><td><strong>84.03</strong></td><td><strong>81.43</strong></td><td><strong>60.00</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>At 512K, the graph-free version activated about as many workers as full ANTMAN (3.20 against 3.17) but scored 20 F1 points lower, so the gain is not from engaging more agents. Different parts mattered in different places: recovery mattered most in the long-context test, rerouting in repository navigation, and rerouting had no effect on GAIA, where there is only one territory.</p>
+
+                <h2>Can multi-agent search avoid the lost-in-the-middle problem?</h2>
+                <p>Using the same paired questions from 32K to 128K, GPT-4.1 reading the whole context showed the classic lost-in-the-middle pattern: its average F1 with the evidence in the middle was 0.181 lower than the mean of the early and late placements (at 32K, 0.590 in the middle against 0.911 early). ANTMAN had no middle penalty (+0.015). Because each worker searches a narrow territory for one need, where the evidence sits in the overall input matters less.</p>
+
+                <h2>How does this compare with other long-context multi-agent systems?</h2>
+                <p>ANTMAN builds on several lines of work, and its comparisons are with systems that solve related but not identical problems.</p>
+                <ul>
+                    <li><a href="https://arxiv.org/abs/2402.11550">LongAgent</a> (Jun Zhao, Can Zu and colleagues at Fudan University, EMNLP 2024) showed that a leader directing a team of 7B-model members, each holding one chunk, could answer questions over 128K-token documents, and added inter-member communication to resolve conflicting answers caused by hallucination. It is the origin of the Needle-in-a-Haystack PLUS test used here. Its design deliberately keeps chunk size fixed, so the team grows with the input; ANTMAN's results show what that costs at 512K.</li>
+                    <li><a href="https://arxiv.org/abs/2406.02818">Chain of Agents</a> (Yusen Zhang, Ruoxi Sun and colleagues at Penn State and Google, NeurIPS 2024) has workers read segments in sequence and pass notes forward to a manager, which mitigates long-context focus problems and reported gains of up to 10% over RAG, full-context and multi-agent baselines. It reads the whole input by design, which is a strength for tasks such as summarization where everything is relevant. ANTMAN targets search, where most of the input is not.</li>
+                    <li><a href="https://arxiv.org/abs/2604.23783">S2G-RAG</a> (Minghan Li, Junjie Zou and colleagues at Soochow University, ACL 2026) is the closest single-agent idea: a trained judge decides whether the evidence so far is sufficient and, if not, writes structured "gap items" that become the next retrieval query. ANTMAN uses a similar notion of open needs but uses it to decide which workers run as well as what to retrieve. S2G-RAG was the strongest baseline on standard multi-hop QA and led ANTMAN on 2WikiMultiHopQA.</li>
+                    <li><a href="https://arxiv.org/abs/2603.08329">SPD-RAG</a> (Yagiz Can Akay and colleagues, arXiv 2026) assigns one agent per document with a coordinator that dispatches tasks to relevant agents, and reports reaching 58.1 on the LOONG benchmark against 68.0 for a full-context baseline at 38% of its API cost. It shows that per-document agents can be cheaper than reading everything at once; ANTMAN asks whether the number of agents has to follow the number of documents at all. We did not compare the two directly.</li>
+                    <li><a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a> (Yubin Kim, Ken Gu and colleagues, Google Research and collaborators, arXiv 2025) ran controlled tests over 260 configurations and found that whether multi-agent coordination helps depends on the task: from +80.8% on decomposable financial reasoning to -70.0% on sequential planning, relative to a single agent. That fits ANTMAN's premise that the amount of coordination should be set by the task, not fixed in advance.</li>
+                    <li><a href="https://arxiv.org/abs/2406.07155">Scaling Large Language Model-based Multi-Agent Collaboration</a> (Chen Qian and colleagues at Tsinghua University, 2024) found that for collaborative reasoning, performance can keep improving as agents are added, following a logistic curve, with over a thousand agents. That is a different setting: there, more agents add more perspectives on one problem. In search over a large space, ANTMAN's results suggest extra agents mostly add cost when the question has not changed.</li>
+                    <li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> (Nelson F. Liu, Percy Liang and colleagues, TACL 2024) documented that models use information at the ends of a long input better than in the middle. ANTMAN's position test reproduces that pattern for GPT-4.1 and shows one way a multi-agent design can sidestep it.</li>
+                </ul>
+
+                <h2>What this does not show</h2>
+                <p>This is an arXiv preprint that has not been peer reviewed, and no code was linked at the time of writing. The test sets are small: the context-scaling result rests on 10 questions at three positions per length, the multi-document QA on 30 questions per benchmark, and the ablations on 40-question subsets, with no confidence intervals reported. With 40 GAIA questions, the 10-point gap in the ablation is four questions.</p>
+                <p>The scaling test is synthetic. The question stays fixed while filler is added, which isolates the effect of size but is easier than real collections, where more documents can also mean more relevant evidence. ANTMAN is not cheaper at every size: at 32K it made more model calls than CoA (27.47 against 7.10) at about the same cost, and its cost grew 6.90x from 32K to 512K because retrieval and reading still scale with the input. The bound on active workers depends on the number of needs staying small, which the paper argues for but cannot guarantee for every question.</p>
+                <p>The coordinator is GPT-4.1 throughout, including in ANTMAN-H, so it is open how well the approach works with a weaker or open-weight coordinator. Comparisons were run in the authors' own harness, and some baselines, such as OWL on GAIA, were evaluated only where they fit, so the numbers may differ from those in the baselines' own papers.</p>
+
+                <h2>Frequently asked questions</h2>
+                <h3>How many agents does a multi-agent system need for a long document?</h3>
+                <p>It depends on what the question requires more than on how long the document is. In the ANTMAN paper (arXiv 2609.33326), the same ten questions were asked over 32K to 512K tokens of text, and ANTMAN used about 2.6 to 3.2 active workers per question at every length. Systems that assign one agent per chunk, such as LongAgent, grew from 19 to about 290.</p>
+                <h3>Why does the cost of multi-agent LLM systems grow with context length?</h3>
+                <p>In chunk-based designs, every chunk gets a worker, so a longer input means more workers, more model calls and higher cost even when the question is the same. In the ANTMAN paper, a 16x longer context raised model calls 12.81x for LongAgent and 11.30x for Chain of Agents, against 1.21x for ANTMAN.</p>
+                <h3>Can multi-agent search fix the lost-in-the-middle problem?</h3>
+                <p>It can reduce it in some settings. In the ANTMAN paper, GPT-4.1 reading the full context scored 0.181 F1 lower when the evidence was in the middle than at the ends, while ANTMAN showed no middle penalty (+0.015) on the same questions from 32K to 128K tokens. This was measured on 10 synthetic multi-needle questions, so it is a small test.</p>
+                <h3>Can small models do the work in a multi-agent search system?</h3>
+                <p>Partly. When ANTMAN kept GPT-4.1 as the coordinator and used Qwen3-8B for every other component, it kept 89.2% of full ANTMAN's score on RepoProbe, 93.5% on SWE-QA-Pro and 98.3% on GAIA-Text-103. Most of the GAIA loss came from the hardest Level 3 questions.</p>
+
+                <h2>Citation</h2>
+<pre><code>@article{wang2026antman,
+  title     = { ANTMAN: Adaptive Need Tracking for Multi-Agent Navigation in Large Information Spaces },
+  author    = { Wang, Jerry and Jin, Haibo and Yuan, Xiaopeng and Kuang, Peng and Wang, Haohan },
+  journal   = { arXiv preprint arXiv:2609.33326 },
+  year      = { 2026 }
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="agent_primitives.html">Agent Primitives: reusable latent building blocks for multi-agent systems</a></li>
+                    <li><a href="same_harness_for_every_task.html">Should AI agents use the same harness for every task? Choosing agent parts per task</a></li>
+                    <li><a href="why_ai_agents_fail_real_world_tasks.html">Why AI agents fail at real-world tasks, and how reusable primitives close the last mile</a></li>
+                    <li><a href="rag_that_learns_over_time.html">RAG that learns over time: source-specific competence for LLM agents</a></li>
+                    <li><a href="../preprints.html">All DREAM Lab preprints</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>

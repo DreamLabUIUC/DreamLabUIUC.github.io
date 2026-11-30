@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 27 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Do Long-Context Multi-Agent Systems Need More Agents?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html</guid>
+    <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
+    <category>LLM agents</category>
+    <description>Do long-context multi-agent systems need more agents? With 16x more context, ANTMAN's active agents grew 1.23x, against over 15x for LongAgent and CoA.</description>
+  </item>
   <item>
     <title>Can Dataset Distillation Produce Adversarially Robust Models?</title>
     <link>https://dream.ischool.illinois.edu/blogs/adversarially_robust_dataset_distillation.html</link>
