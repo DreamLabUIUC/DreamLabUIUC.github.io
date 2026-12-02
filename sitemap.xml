@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://dream.ischool.illinois.edu/publications.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://dream.ischool.illinois.edu/blogs.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -64,6 +64,11 @@
     <loc>https://dream.ischool.illinois.edu/contact.html</loc>
     <lastmod>2026-10-26</lastmod>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html</loc>

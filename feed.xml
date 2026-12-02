@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html</guid>
+    <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Medical imaging</category>
+    <description>Can a 2D model diagnose Alzheimer's from 3D brain MRI? ADAPT (MICCAI 2026) reached 92.4% ADNI test accuracy with 9.7M parameters and 46.3 GFLOPs.</description>
+  </item>
   <item>
     <title>Do Long-Context Multi-Agent Systems Need More Agents?</title>
     <link>https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html</link>

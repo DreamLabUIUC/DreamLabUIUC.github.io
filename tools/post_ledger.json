@@ -412,6 +412,20 @@
       "primary_query": "does GEO actually work",
       "published": false,
       "publish_date": "2026-11-18"
+    },
+    {
+      "title": "ADAPT: Adaptive Profiling Transformers for Efficient Alzheimer's Disease Diagnosis",
+      "arxiv": "2401.06349",
+      "year": 2026,
+      "status": "published",
+      "slug": "can_2d_model_diagnose_alzheimers_mri",
+      "draft_date": "2026-12-02",
+      "kind": "new",
+      "primary_query": "can a 2D model diagnose Alzheimer's from 3D brain MRI (2D vs 3D deep learning for Alzheimer's MRI)",
+      "published": true,
+      "venue": "MICCAI 2026",
+      "doi": "10.1007/978-3-032-38098-2_6",
+      "publish_date": "2026-12-02"
     }
   ]
 }

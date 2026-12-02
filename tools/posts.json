@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/can_2d_model_diagnose_alzheimers_mri.html",
+    "title": "Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?",
+    "date": "2026-12-02",
+    "description": "Can a 2D model diagnose Alzheimer's from 3D brain MRI? ADAPT (MICCAI 2026) reached 92.4% ADNI test accuracy with 9.7M parameters and 46.3 GFLOPs.",
+    "topic": "Medical imaging",
+    "paper": "https://doi.org/10.1007/978-3-032-38098-2_6"
+  },
+  {
     "path": "blogs/do_multi_agent_systems_need_more_agents.html",
     "title": "Do Long-Context Multi-Agent Systems Need More Agents?",
     "date": "2026-11-30",

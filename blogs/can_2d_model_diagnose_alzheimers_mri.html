@@ -1,0 +1,337 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Can a 2D model diagnose Alzheimer's from 3D brain MRI? ADAPT (MICCAI 2026) reached 92.4% ADNI test accuracy with 9.7M parameters and 46.3 GFLOPs.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?">
+    <meta property="og:description" content="Can a 2D model diagnose Alzheimer's from 3D brain MRI? ADAPT (MICCAI 2026) reached 92.4% ADNI test accuracy with 9.7M parameters and 46.3 GFLOPs.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/can_2d_model_diagnose_alzheimers_mri/cover.png">
+    <meta property="article:published_time" content="2026-12-02">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?">
+    <meta name="twitter:description" content="Can a 2D model diagnose Alzheimer's from 3D brain MRI? ADAPT (MICCAI 2026) reached 92.4% ADNI test accuracy with 9.7M parameters and 46.3 GFLOPs.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/can_2d_model_diagnose_alzheimers_mri/cover.png">
+    <meta name="citation_title" content="ADAPT: Adaptive Profiling Transformers for Efficient Alzheimer's Disease Diagnosis">
+    <meta name="citation_author" content="Wang, Yifeng">
+    <meta name="citation_author" content="Chen, Ke">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026/09/25">
+    <meta name="citation_conference_title" content="Medical Image Computing and Computer Assisted Intervention (MICCAI 2026)">
+    <meta name="citation_inbook_title" content="Medical Image Computing and Computer Assisted Intervention – MICCAI 2026">
+    <meta name="citation_series_title" content="Lecture Notes in Computer Science">
+    <meta name="citation_firstpage" content="56">
+    <meta name="citation_lastpage" content="66">
+    <meta name="citation_doi" content="10.1007/978-3-032-38098-2_6">
+    <meta name="citation_arxiv_id" content="2401.06349">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2401.06349">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?",
+          "description": "Can a 2D model diagnose Alzheimer's from 3D brain MRI? ADAPT (MICCAI 2026) reached 92.4% ADNI test accuracy with 9.7M parameters and 46.3 GFLOPs.",
+          "datePublished": "2026-12-02",
+          "dateModified": "2026-12-02",
+          "url": "https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html",
+          "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html",
+          "image": "https://dream.ischool.illinois.edu/blogs/imgs/can_2d_model_diagnose_alzheimers_mri/cover.png",
+          "inLanguage": "en",
+          "keywords": ["Alzheimer's disease MRI diagnosis", "2D vs 3D deep learning", "vision transformer", "brain MRI classification", "ADNI", "AIBL", "MIRIAD", "OASIS", "medical image analysis"],
+          "author": [
+            {"@type": "Person", "name": "Yifeng Wang"},
+            {"@type": "Person", "name": "Ke Chen"},
+            {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang", "url": "https://haohanwang.ischool.illinois.edu/"}
+          ],
+          "publisher": {"@type": "ResearchOrganization", "@id": "https://dream.ischool.illinois.edu/#lab", "name": "DREAM Lab, UIUC", "url": "https://dream.ischool.illinois.edu/"},
+          "about": [
+            {
+              "@type": "ScholarlyArticle",
+              "name": "ADAPT: Adaptive Profiling Transformers for Efficient Alzheimer's Disease Diagnosis",
+              "url": "https://doi.org/10.1007/978-3-032-38098-2_6",
+              "sameAs": "https://arxiv.org/abs/2401.06349",
+              "author": [
+                {"@type": "Person", "name": "Yifeng Wang"},
+                {"@type": "Person", "name": "Ke Chen"},
+                {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang"}
+              ],
+              "datePublished": "2026",
+              "publisher": "MICCAI 2026 (Lecture Notes in Computer Science, Springer)"
+            },
+            {"@type": "MedicalCondition", "name": "Alzheimer's disease", "alternateName": "AD", "code": {"@type": "MedicalCode", "code": "G30", "codingSystem": "ICD-10"}, "sameAs": "https://en.wikipedia.org/wiki/Alzheimer%27s_disease"}
+          ],
+          "mentions": [
+            {"@type": "MedicalTest", "name": "Structural magnetic resonance imaging of the brain", "alternateName": "T1-weighted MRI", "sameAs": "https://en.wikipedia.org/wiki/Magnetic_resonance_imaging_of_the_brain"},
+            {"@type": "MedicalCondition", "name": "Mild cognitive impairment", "alternateName": "MCI", "sameAs": "https://en.wikipedia.org/wiki/Mild_cognitive_impairment"},
+            {"@type": "Dataset", "name": "Alzheimer's Disease Neuroimaging Initiative (ADNI)", "url": "https://adni.loni.usc.edu/"}
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "DREAM Lab", "item": "https://dream.ischool.illinois.edu/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://dream.ischool.illinois.edu/blogs.html"},
+            {"@type": "ListItem", "position": 3, "name": "Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?", "item": "https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {"@type": "Question", "name": "Is a 2D or a 3D deep learning model better for Alzheimer's MRI classification?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how the 2D model uses the slices. Earlier controlled comparisons, such as Wen et al. (Medical Image Analysis, 2020), found single-view 2D slice CNNs weaker than 3D CNNs. ADAPT (MICCAI 2026) combines 2D slices from three views with attention across slices and views, and in its own comparison it scored higher than 16 3D CNN and transformer baselines while using the fewest parameters and the least compute."}},
+            {"@type": "Question", "name": "Can AI detect Alzheimer's disease from an MRI scan?", "acceptedAnswer": {"@type": "Answer", "text": "Research models can separate scans of people diagnosed with Alzheimer's disease from scans of cognitively normal people with high accuracy on research datasets; ADAPT reached 92.4% on a held-out ADNI test set. These are research results, not a diagnosis: no model in this post is a cleared clinical tool, and diagnosis is made by clinicians using several kinds of evidence."}},
+            {"@type": "Question", "name": "Do Alzheimer's MRI models work on scans from other hospitals or studies?", "acceptedAnswer": {"@type": "Answer", "text": "Often less well, which is why ADAPT was tested on three datasets it never saw in training. Trained only on ADNI, it scored 91.0% on AIBL, 90.3% on MIRIAD and 81.7% on OASIS. On OASIS, where 78% of scans are cognitively normal, the gain over always answering 'normal' is small, so accuracy alone overstates performance there."}},
+            {"@type": "Question", "name": "Which MRI view matters most for Alzheimer's diagnosis by AI?", "acceptedAnswer": {"@type": "Answer", "text": "In ADAPT, the model shifted its slice budget toward the coronal and axial views, ending with 19 coronal, 19 axial and 10 sagittal slices out of 48. The authors suggest these views show more of the cortex and ventricle differences between Alzheimer's and normal brains; this is one model's learned preference, not a clinical rule."}}
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?</h1>
+                <p>Reading 48 well-chosen 2D slices from three directions, and letting them attend to each other, matched or beat full 3D networks in our tests at a fraction of the compute.</p>
+                <p style="font-size:0.9em">
+                    By Yifeng Wang, Ke Chen, and
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> &middot;
+                    <time datetime="2026-12-02">December 2, 2026</time> &middot;
+                    About our MICCAI 2026 paper
+                </p>
+                <ul class="actions">
+                    <li><a href="https://doi.org/10.1007/978-3-032-38098-2_6" class="button">Paper (MICCAI)</a></li>
+                    <li><a href="https://arxiv.org/abs/2401.06349" class="button alt">arXiv version</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>ADAPT, a 2D transformer from the University of Illinois Urbana-Champaign (Yifeng Wang, Ke Chen and Haohan Wang, MICCAI 2026), separated Alzheimer's disease from cognitively normal brain MRI with 92.4% accuracy on a held-out ADNI test set, against 84.3% for the strongest of 16 baselines (MedicalNet-10).</li>
+                    <li>ADAPT used 9.7 million parameters and 46.3 GFLOPs per scan, the fewest of all 17 models compared; MedicalNet-10 used 17.7 million parameters and 225.7 GFLOPs, about 4.9 times the compute.</li>
+                    <li>Trained only on ADNI, ADAPT scored 91.0% on AIBL, 90.3% on MIRIAD and 81.7% on OASIS, three datasets from other studies, ahead of every baseline on each (best baselines: 85.6%, 84.7% and 80.9%).</li>
+                    <li>Removing the cross-attention from ADAPT's fusion stages, which combine information across slices and views, dropped ADNI test accuracy from 92.4% to 62.7%, the largest single loss in the paper's ablations.</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Can a 2D model diagnose Alzheimer's from 3D brain MRI?</h2>
+                <p>Yes, if it looks at the brain from more than one direction and lets the slices inform each other. Structural MRI of the brain is a 3D volume, so the obvious way to diagnose Alzheimer's from 3D brain MRI with deep learning is a 3D network. Those networks are large and slow to train, and the datasets for them are small. Cheaper 2D models that look at single slices have usually done worse. In our MICCAI 2026 paper, a 2D transformer called ADAPT reached 92.4% accuracy on held-out ADNI scans with about a fifth of the compute of the best 3D baseline in the comparison.</p>
+                <p>The paper is <a href="https://doi.org/10.1007/978-3-032-38098-2_6">ADAPT: Adaptive Profiling Transformers for Efficient Alzheimer's Disease Diagnosis</a> by Yifeng Wang, Ke Chen and <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> at the University of Illinois Urbana-Champaign, published in the proceedings of Medical Image Computing and Computer Assisted Intervention (MICCAI) 2026. An earlier version is on arXiv as <a href="https://arxiv.org/abs/2401.06349">ADAPT: Alzheimer's Diagnosis through Adaptive Profiling Transformers (arXiv 2401.06349)</a>. The numbers in this post come from that arXiv version (v2, February 2024); the published chapter may differ in details.</p>
+                <p>The starting point is how radiologists read MRI. They do not weigh every direction equally: they scroll through slices in the views where the atrophy pattern they are looking for shows best. ADAPT turns that habit into a model design.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Structural (T1-weighted) MRI</strong></dt>
+                    <dd>A brain scan that shows anatomy, including the shrinkage (atrophy) of brain tissue that accompanies Alzheimer's disease.</dd>
+                    <dt><strong>Sagittal, coronal and axial views</strong></dt>
+                    <dd>The three ways to cut a brain volume into 2D slices: side to side, front to back, and top to bottom.</dd>
+                    <dt><strong>2D versus 3D model</strong></dt>
+                    <dd>A 3D model processes the whole volume with 3D operations; a 2D model processes flat slices, which costs much less memory and computation.</dd>
+                    <dt><strong>Vision transformer (ViT)</strong></dt>
+                    <dd>An image model that cuts images into patches and uses attention to let every patch take information from every other patch.</dd>
+                    <dt><strong>Out-of-domain test</strong></dt>
+                    <dd>Testing a model on data collected by different studies, scanners or sites than its training data, which is closer to real use.</dd>
+                    <dt><strong>GFLOPs</strong></dt>
+                    <dd>Billions of floating-point operations a model needs to process one input; a standard measure of compute cost.</dd>
+                    <dt><strong>Mild cognitive impairment (MCI)</strong></dt>
+                    <dd>A stage of measurable memory or thinking problems that do not yet meet the criteria for dementia; some people with MCI go on to develop Alzheimer's disease.</dd>
+                </dl>
+
+                <h2>How does ADAPT turn a 3D MRI into 2D slices without losing the 3D picture?</h2>
+                <p>ADAPT cuts each preprocessed scan (resized to 224 &times; 224 &times; 224 voxels) along all three views and keeps 48 slices in total, starting with 16 evenly spaced slices per view near the center of the brain. Each slice is split into patches as in a standard vision transformer. A "guide" patch embedding adds a coarse summary of the whole volume to each slice sequence, so the model keeps a sense of where each slice sits in 3D.</p>
+                <p>Four stacks of attention layers then combine the slices step by step:</p>
+                <ol>
+                    <li><strong>Shared self-attention</strong> across all slices from all three views (one layer, same weights for every view).</li>
+                    <li><strong>View-specific self-attention</strong>, which focuses on slices from the same view and picks up local tissue detail such as the hippocampus and cortex (one layer).</li>
+                    <li><strong>Within-view fusion</strong>, which merges information across the slices of one view (two layers).</li>
+                    <li><strong>Across-view fusion</strong>, which merges the three views into one decision: Alzheimer's or normal (two layers).</li>
+                </ol>
+                <p>The fusion steps use what the paper calls fusion attention: instead of only exchanging each slice's summary token, it adds together the patch embeddings from different slices or views, so each embedding keeps its own summary while taking in detail from the others.</p>
+                <figure>
+                    <img src="imgs/can_2d_model_diagnose_alzheimers_mri/figure_method.png" alt="Diagram of ADAPT. A 3D T1 MRI volume of 224 by 224 by 224 voxels is cut into 2D slices from three views: 10 sagittal, 19 coronal and 19 axial slices, 48 in total, with the split chosen during training. The slices pass through four attention stages: shared self-attention over all slices and views (1 layer), per-view self-attention (1 layer), within-view fusion (2 layers) and across-view fusion (2 layers), ending in a decision of Alzheimer's disease or normal. A footer lists two training extras: an adaptive slice budget that gives more of the 48 slices to views with higher attention, and morphology augmentation that enlarges atrophy for images labeled AD and shrinks it for images labeled normal." style="max-width:100%"/>
+                    <figcaption class="figure-caption">ADAPT reads 48 slices from three views and combines them in four attention stages. The 10/19/19 split is the one the best model settled on.</figcaption>
+                </figure>
+                <p>Two training ideas sit on top of the architecture:</p>
+                <ul>
+                    <li><strong>An adaptive slice budget.</strong> During training, ADAPT measures how much attention each view receives and moves slices toward the views that matter more, while keeping the total at 48 and, with some probability, resetting the split so the model does not stick with its first choice. The best model ended with 10 sagittal, 19 coronal and 19 axial slices.</li>
+                    <li><strong>Morphology augmentation.</strong> Alzheimer's disease shrinks brain tissue and enlarges the fluid-filled spaces, such as the ventricles. ADAPT creates extra training images by morphologically enlarging these "holes" in AD and MCI scans, labeled AD, and shrinking them in normal and MCI scans, labeled normal. Each MCI scan is therefore used twice. The test sets contain only AD and normal scans.</li>
+                </ul>
+
+                <h2>How accurate is ADAPT compared with 3D models?</h2>
+                <p>The model was trained on the Alzheimer's Disease Neuroimaging Initiative (ADNI): 3,891 T1-weighted MRI scans (1,216 normal, 1,110 AD, 1,565 MCI), with a held-out ADNI test set of 266 normal and 145 AD scans. It was then tested, without retraining, on three datasets from other studies: the Australian Imaging, Biomarker and Lifestyle Flagship Study of Ageing (AIBL; 363 normal, 50 AD), Minimal Interval Resonance Imaging in Alzheimer's Disease (MIRIAD; 177 normal, 346 AD) and the Open Access Series of Imaging Studies (OASIS; 1,692 normal, 465 AD). All scans went through the same preprocessing: bias-field correction, registration to a standard brain template, and an automated quality check.</p>
+                <figure>
+                    <img src="imgs/can_2d_model_diagnose_alzheimers_mri/cover.png" alt="Grouped bar chart of accuracy for Alzheimer's disease versus normal on four test sets, with the axis starting at 60%. ADAPT versus the strongest 3D baseline on each set: ADNI test 92.4 versus 84.3, AIBL 91.0 versus 85.6, MIRIAD 90.3 versus 84.7, OASIS 81.7 versus 80.9. ADAPT uses 9.7 million parameters and 46.3 GFLOPs." style="max-width:100%"/>
+                    <figcaption class="figure-caption">ADAPT against the strongest of the 16 baselines on each test set. The gap is large on ADNI, AIBL and MIRIAD and small on OASIS.</figcaption>
+                </figure>
+                <table class="comparison-table">
+                    <thead><tr><th>Model</th><th>Parameters</th><th>GFLOPs</th><th>ADNI test</th><th>AIBL</th><th>MIRIAD</th><th>OASIS</th></tr></thead>
+                    <tbody>
+                        <tr><td>MedicalNet-10 (3D ResNet, pretrained)</td><td>17.7M</td><td>225.7</td><td>84.3%</td><td>85.6%</td><td>84.7%</td><td>79.3%</td></tr>
+                        <tr><td>MedicalNet-18</td><td>36.5M</td><td>492.6</td><td>79.3%</td><td>82.0%</td><td>80.0%</td><td>80.9%</td></tr>
+                        <tr><td>Knowledge4D (domain-knowledge ResNet)</td><td>33.2M</td><td>633.9</td><td>72.8%</td><td>84.5%</td><td>65.8%</td><td>78.4%</td></tr>
+                        <tr><td>3D DenseNet-121</td><td>11.2M</td><td>260.5</td><td>67.5%</td><td>81.6%</td><td>40.8%</td><td>77.2%</td></tr>
+                        <tr><td>Uni4Eye (3D transformer)</td><td>340.3M</td><td>78.4</td><td>64.6%</td><td>69.7%</td><td>64.7%</td><td>68.8%</td></tr>
+                        <tr><td>FCNlinksCNN (Qiu et al., 2020)</td><td>310.5M</td><td>375.6</td><td>61.4%</td><td>70.8%</td><td>37.0%</td><td>69.1%</td></tr>
+                        <tr><td>COVID-ViT (3D transformer)</td><td>78.2M</td><td>448.6</td><td>57.3%</td><td>64.4%</td><td>66.2%</td><td>71.5%</td></tr>
+                        <tr><td><strong>ADAPT (2D slices, three views)</strong></td><td><strong>9.7M</strong></td><td><strong>46.3</strong></td><td><strong>92.4%</strong></td><td><strong>91.0%</strong></td><td><strong>90.3%</strong></td><td><strong>81.7%</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>Accuracy for AD versus cognitively normal; selected rows from Table 1 of arXiv 2401.06349. The full table also includes MedicalNet-34/50/101/152, 3D ResNet-34/50/101, 3D DenseNet-201 and I3D, none of which beat the best baseline shown on any test set. All baselines were trained and tested in the authors' pipeline, so their numbers can differ from those in their original papers.</p>
+                <figure>
+                    <img src="imgs/can_2d_model_diagnose_alzheimers_mri/figure_efficiency.png" alt="Scatter plot of ADNI test accuracy against GFLOPs per scan on a log scale for 17 models. ADAPT sits alone at the top left with 92.4% accuracy at 46.3 GFLOPs and 9.7 million parameters. MedicalNet-10 is next at 84.3% and 225.7 GFLOPs, MedicalNet-18 at 79.3% and 492.6, and Knowledge4D at 72.8% and 633.9. Uni4Eye uses 78.4 GFLOPs at 64.6%. MedicalNet-152 is at the bottom right with 38.1% at 1,604.8 GFLOPs." style="max-width:100%"/>
+                    <figcaption class="figure-caption">In this comparison, more compute did not buy more accuracy: the deeper MedicalNet variants did worse than the shallow ones on this data.</figcaption>
+                </figure>
+
+                <h2>Which parts of ADAPT matter most?</h2>
+                <p>The paper removes one component at a time and retrains. On the ADNI test set:</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Variant</th><th>ADNI test</th><th>AIBL</th><th>MIRIAD</th><th>OASIS</th></tr></thead>
+                    <tbody>
+                        <tr><td>No cross-attention in the fusion stages</td><td>62.7%</td><td>81.0%</td><td>71.0%</td><td>67.5%</td></tr>
+                        <tr><td>Without important (center) slice sampling</td><td>71.2%</td><td>75.7%</td><td>76.7%</td><td>78.7%</td></tr>
+                        <tr><td>Without morphology augmentation</td><td>73.8%</td><td>88.9%</td><td>82.8%</td><td>79.2%</td></tr>
+                        <tr><td>Without the guide patch embedding</td><td>80.0%</td><td>86.3%</td><td>86.9%</td><td>81.3%</td></tr>
+                        <tr><td>Without the adaptive slice budget</td><td>85.5%</td><td>88.3%</td><td>90.2%</td><td>80.7%</td></tr>
+                        <tr><td><strong>Full ADAPT</strong></td><td><strong>92.4%</strong></td><td><strong>91.0%</strong></td><td><strong>90.3%</strong></td><td><strong>81.7%</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>Selected rows from Tables 3 and 4 of arXiv 2401.06349. Combining slices well is the core of the method: without cross-attention, ADNI accuracy falls by about 30 points. Simpler ways of combining them also did worse on the ADNI test set: exchanging only the summary tokens gave 84.8%, and concatenating all embeddings gave 78.3%. Which slices are used matters too: taking slices near the brain's center, rather than across the whole volume, was worth about 21 points on ADNI. Morphology augmentation, the step that encodes what Alzheimer's atrophy looks like, was worth about 19 points on ADNI but less on the external sets.</p>
+
+                <h2>Which MRI view matters most for Alzheimer's diagnosis by AI?</h2>
+                <p>Given the freedom to reallocate its 48 slices, the best ADAPT model moved slices away from the sagittal view, ending at 10 sagittal, 19 coronal and 19 axial. The authors' reading is that the coronal and axial views show more of the cortex and ventricle differences between Alzheimer's and normal brains. Attention maps from the trained model concentrate on the hippocampus, cortex, ventricles and frontal lobe, regions known to change in Alzheimer's disease (Frisoni et al., Nature Reviews Neurology, 2010). This is what one model learned on these data, not a clinical guideline; attention maps show where a model looks, not proof of why it decides.</p>
+
+                <h2>How does this compare with other research on 2D and 3D Alzheimer's MRI models?</h2>
+                <p>ADAPT sits in a long line of work on deep learning for Alzheimer's MRI, much of which has been careful about what high accuracy numbers mean.</p>
+                <ul>
+                    <li><a href="https://doi.org/10.1016/j.media.2020.101694">Convolutional Neural Networks for Classification of Alzheimer's Disease: Overview and Reproducible Evaluation</a> (Junhao Wen, Elina Thibeau-Sutre, Ninon Burgos, Olivier Colliot and colleagues, Paris Brain Institute, Medical Image Analysis 2020) reviewed more than 30 CNN papers and found that more than half may have suffered from data leakage. In their own rigorous comparison, the 3D approaches performed similarly to each other and a 2D single-slice approach was lower; none of the CNNs beat a support vector machine on voxel features, and models generalized poorly to datasets with different inclusion criteria. ADAPT follows their preprocessing protocol. Its result does not contradict their 2D finding so much as change the 2D design: three views and attention across slices, instead of independent single slices.</li>
+                    <li><a href="https://arxiv.org/abs/1904.07950">A Comprehensive Study of Alzheimer's Disease Classification Using Convolutional Neural Networks</a> (Ziqiang Guan, Ritesh Kumar, Yi Ren Fung, Yeahuay Wu and Madalina Fiterau, University of Massachusetts Amherst, arXiv 2019) trained many CNNs on the full ADNI set and found that 3D models gave about a 1% improvement over 2D at a much higher compute cost, and that preprocessing mattered far more: Clinica outputs raised accuracy from 63% to 89% compared with FreeSurfer images. That fits ADAPT's premise that most of the 3D cost buys little.</li>
+                    <li><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html">M3T: Three-Dimensional Medical Image Classifier Using Multi-Plane and Multi-Slice Transformer</a> (Jinseong Jang and Dosik Hwang, Yonsei University, CVPR 2022) is the closest earlier design: it also reads axial, coronal and sagittal slices with a transformer, but feeds them through 3D and 2D CNNs first, and it used the same idea of testing on AIBL and OASIS after training on ADNI. ADAPT differs in being a pure transformer and in choosing how many slices each view gets. Our paper did not include M3T in its comparison table, so the two cannot be ranked from these results.</li>
+                    <li><a href="https://doi.org/10.1093/brain/awaa137">Development and validation of an interpretable deep learning framework for Alzheimer's disease classification</a> (Shangran Qiu, Vijaya B. Kolachalama and colleagues, Boston University, Brain 2020) built a fully convolutional network that produces high-resolution maps of disease risk and compared its predictions with neurologists and with neuropathology. Its emphasis on interpretability and clinical comparison is something ADAPT does not attempt. ADAPT used its model (FCNlinksCNN) as a baseline, retrained in our pipeline, where it scored 61.4% on ADNI; that number should not be read as the original paper's performance.</li>
+                    <li><a href="https://doi.org/10.2196/62647">Detection of Alzheimer Disease in Neuroimages Using Vision Transformers: Systematic Review and Meta-Analysis</a> (Vivens Mubonanyikuzo, Hongjie Yan, Temitope Emmanuel Komolafe, Liang Zhou, Tao Wu and Nizhuan Wang, Journal of Medical Internet Research 2025) pooled 11 studies using vision transformers on MRI and PET and estimated a sensitivity of 0.925, a specificity of 0.957 and an area under the curve of 0.924 for AD versus healthy controls. ADAPT's in-domain accuracy is in the same range. The meta-analysis reports sensitivity and specificity, which ADAPT's paper does not.</li>
+                </ul>
+                <p>Our lab's follow-up, <a href="https://arxiv.org/abs/2409.07584">DS-ViT: Dual-Stream Vision Transformer for Cross-Task Distillation in Alzheimer's Early Diagnosis</a> (Ke Chen, Yifeng Wang, Yufei Zhou and Haohan Wang, arXiv 2024), uses ADAPT as its starting point and adds knowledge from a brain segmentation model, aimed at small training sets and earlier diagnosis.</p>
+
+                <h2>What this does not show</h2>
+                <p><strong>Accuracy alone, on unbalanced test sets.</strong> The paper reports accuracy, not sensitivity, specificity or area under the curve. Several test sets are dominated by one class: 87.9% of AIBL scans and 78.4% of OASIS scans are cognitively normal, so a model that always answered "normal" would score 87.9% and 78.4% there. ADAPT's 91.0% on AIBL and 81.7% on OASIS are above those floors, but by a few points, not by the margins the raw numbers suggest. On ADNI (64.7% normal) and MIRIAD (66.2% AD), the margin over the majority class is much larger. Several baselines score below the majority-class rate on some sets, which suggests they were not well suited to this setup rather than that the task is easy for ADAPT.</p>
+                <p><strong>How the ADNI data were split.</strong> ADNI contains several scans per participant, and the paper describes its training and test split in terms of images. It does not state whether all scans from one person were kept on the same side of the split, the kind of leakage Wen et al. warned about. The three external test sets are not affected by this.</p>
+                <p><strong>A narrow task.</strong> The model separates Alzheimer's disease from cognitively normal brains. It does not distinguish Alzheimer's from other dementias, and it was not tested on MCI or on predicting who will progress. MCI scans were used in training only after morphology augmentation relabeled them as AD or normal, which is a modeling assumption, not a clinical one.</p>
+                <p><strong>Single runs, research data.</strong> Results are reported without repeated runs or confidence intervals; the best model was selected by ADNI validation accuracy. All four datasets are research cohorts with standardized imaging and careful preprocessing. Performance on routine clinical scans, other scanners and more diverse populations was not tested, and no code was linked in the paper.</p>
+                <p><strong>Which version.</strong> The numbers here come from the arXiv version (v2, February 2024). The peer-reviewed MICCAI 2026 chapter may report updated experiments.</p>
+
+                <h2>A note for patients and families</h2>
+                <p>This is a research study about how computers can read brain MRI more efficiently. It is not a diagnostic test you can ask for, and it does not replace a clinical evaluation. Alzheimer's disease is diagnosed by clinicians using a person's history, cognitive testing, and, where needed, imaging and other biomarker tests. If you are worried about memory or thinking changes in yourself or a family member, talk with a doctor; the <a href="https://www.alz.org/">Alzheimer's Association</a> and the <a href="https://www.nia.nih.gov/health/alzheimers-and-dementia">U.S. National Institute on Aging</a> have plain-language guides on getting evaluated.</p>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Is a 2D or a 3D deep learning model better for Alzheimer's MRI classification?</h3>
+                <p>It depends on how the 2D model uses the slices. Earlier controlled comparisons, such as Wen et al. (Medical Image Analysis, 2020), found single-view 2D slice CNNs weaker than 3D CNNs. ADAPT (MICCAI 2026) combines 2D slices from three views with attention across slices and views, and in its own comparison it scored higher than 16 3D CNN and transformer baselines while using the fewest parameters and the least compute.</p>
+                <h3>Can AI detect Alzheimer's disease from an MRI scan?</h3>
+                <p>Research models can separate scans of people diagnosed with Alzheimer's disease from scans of cognitively normal people with high accuracy on research datasets; ADAPT reached 92.4% on a held-out ADNI test set. These are research results, not a diagnosis: no model in this post is a cleared clinical tool, and diagnosis is made by clinicians using several kinds of evidence.</p>
+                <h3>Do Alzheimer's MRI models work on scans from other hospitals or studies?</h3>
+                <p>Often less well, which is why ADAPT was tested on three datasets it never saw in training. Trained only on ADNI, it scored 91.0% on AIBL, 90.3% on MIRIAD and 81.7% on OASIS. On OASIS, where 78% of scans are cognitively normal, the gain over always answering 'normal' is small, so accuracy alone overstates performance there.</p>
+                <h3>Which MRI view matters most for Alzheimer's diagnosis by AI?</h3>
+                <p>In ADAPT, the model shifted its slice budget toward the coronal and axial views, ending with 19 coronal, 19 axial and 10 sagittal slices out of 48. The authors suggest these views show more of the cortex and ventricle differences between Alzheimer's and normal brains; this is one model's learned preference, not a clinical rule.</p>
+
+                <h2>References</h2>
+                <ol>
+                    <li>Wang Y, Chen K, Wang H. ADAPT: Adaptive Profiling Transformers for Efficient Alzheimer's Disease Diagnosis. In: Medical Image Computing and Computer Assisted Intervention &ndash; MICCAI 2026. Lecture Notes in Computer Science, Springer; 2026:56&ndash;66. <a href="https://doi.org/10.1007/978-3-032-38098-2_6">doi:10.1007/978-3-032-38098-2_6</a>. arXiv version: <a href="https://arxiv.org/abs/2401.06349">arXiv:2401.06349</a>.</li>
+                    <li>Wen J, Thibeau-Sutre E, Diaz-Melo M, et al. Convolutional neural networks for classification of Alzheimer's disease: Overview and reproducible evaluation. Medical Image Analysis. 2020;63:101694. <a href="https://doi.org/10.1016/j.media.2020.101694">doi:10.1016/j.media.2020.101694</a></li>
+                    <li>Guan Z, Kumar R, Fung YR, Wu Y, Fiterau M. A Comprehensive Study of Alzheimer's Disease Classification Using Convolutional Neural Networks. arXiv. 2019. <a href="https://arxiv.org/abs/1904.07950">arXiv:1904.07950</a></li>
+                    <li>Jang J, Hwang D. M3T: Three-Dimensional Medical Image Classifier Using Multi-Plane and Multi-Slice Transformer. CVPR 2022:20718&ndash;20729. <a href="https://doi.org/10.1109/CVPR52688.2022.02006">doi:10.1109/CVPR52688.2022.02006</a></li>
+                    <li>Qiu S, Joshi PS, Miller MI, et al. Development and validation of an interpretable deep learning framework for Alzheimer's disease classification. Brain. 2020;143(6):1920&ndash;1933. <a href="https://doi.org/10.1093/brain/awaa137">doi:10.1093/brain/awaa137</a></li>
+                    <li>Mubonanyikuzo V, Yan H, Komolafe TE, Zhou L, Wu T, Wang N. Detection of Alzheimer Disease in Neuroimages Using Vision Transformers: Systematic Review and Meta-Analysis. Journal of Medical Internet Research. 2025;27:e62647. <a href="https://doi.org/10.2196/62647">doi:10.2196/62647</a></li>
+                    <li>Frisoni GB, Fox NC, Jack CR Jr, Scheltens P, Thompson PM. The clinical use of structural MRI in Alzheimer disease. Nature Reviews Neurology. 2010;6(2):67&ndash;77. <a href="https://doi.org/10.1038/nrneurol.2009.215">doi:10.1038/nrneurol.2009.215</a></li>
+                    <li>Chen K, Wang Y, Zhou Y, Wang H. DS-ViT: Dual-Stream Vision Transformer for Cross-Task Distillation in Alzheimer's Early Diagnosis. arXiv. 2024. <a href="https://arxiv.org/abs/2409.07584">arXiv:2409.07584</a></li>
+                </ol>
+
+                <h2>Citation</h2>
+<pre><code>@inproceedings{wang2026adapt,
+  title     = { ADAPT: Adaptive Profiling Transformers for Efficient Alzheimer's Disease Diagnosis },
+  author    = { Wang, Yifeng and Chen, Ke and Wang, Haohan },
+  booktitle = { Medical Image Computing and Computer Assisted Intervention (MICCAI) },
+  series    = { Lecture Notes in Computer Science },
+  pages     = { 56--66 },
+  publisher = { Springer },
+  year      = { 2026 },
+  doi       = { 10.1007/978-3-032-38098-2_6 }
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="genetic_subtypes_alzheimers_disease.html">Are there genetic subtypes of Alzheimer's disease? Patient-specific genetic signatures in ADNI</a></li>
+                    <li><a href="what_is_personalized_regression.html">What is personalized regression? Estimating patient-specific genetic effects in Alzheimer's disease</a></li>
+                    <li><a href="vision_transformer_robustness_nullspace.html">Are vision transformers robust? Nullspace-augmented fine-tuning</a></li>
+                    <li><a href="https://haohanwang.ischool.illinois.edu/blog/alzheimers-same-diagnosis-different-patients.html">Why Alzheimer's patients with the same diagnosis differ, an essay by Haohan Wang</a></li>
+                    <li><a href="../publications.html">All DREAM Lab publications</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>
