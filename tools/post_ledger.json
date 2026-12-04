@@ -4,6 +4,18 @@
   "_phase_doc": "1 = clearing the 2026 backlog (Mon+Wed new, Fri early). Set to 2 permanently the first time no unhandled 2026+ work remains; never set back to 1 (Wed newest, Mon+Fri early).",
   "entries": [
     {
+      "title": "Foundation Model-oriented Robustness: Robust Image Model Evaluation with Pretrained Models",
+      "arxiv": "2308.10632",
+      "year": 2024,
+      "status": "published",
+      "slug": "do_models_overfit_robustness_benchmarks",
+      "draft_date": "2026-12-04",
+      "kind": "early",
+      "primary_query": "do image models overfit robustness benchmarks like ImageNet-C",
+      "published": true,
+      "publish_date": "2026-12-04"
+    },
+    {
       "title": "ANTMAN: Adaptive Need Tracking for Multi-Agent Navigation in Large Information Spaces",
       "arxiv": "2609.33326",
       "year": 2026,

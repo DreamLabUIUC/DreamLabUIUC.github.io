@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/do_models_overfit_robustness_benchmarks.html",
+    "title": "Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?",
+    "date": "2026-12-04",
+    "description": "Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.",
+    "topic": "Robustness",
+    "paper": "https://arxiv.org/abs/2308.10632"
+  },
+  {
     "path": "blogs/can_2d_model_diagnose_alzheimers_mri.html",
     "title": "Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?",
     "date": "2026-12-02",

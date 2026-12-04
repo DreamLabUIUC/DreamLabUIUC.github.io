@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html</guid>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Robustness</category>
+    <description>Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.</description>
+  </item>
   <item>
     <title>Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?</title>
     <link>https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html</link>

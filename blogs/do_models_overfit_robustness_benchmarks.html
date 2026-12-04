@@ -1,0 +1,428 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Do Image Models Overfit Robustness Benchmarks Like ImageNet-C? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?">
+    <meta property="og:description" content="Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/do_models_overfit_robustness_benchmarks/cover.png">
+    <meta property="article:published_time" content="2026-12-04">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?">
+    <meta name="twitter:description" content="Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/do_models_overfit_robustness_benchmarks/cover.png">
+    <meta name="citation_title" content="Foundation Model-oriented Robustness: Robust Image Model Evaluation with Pretrained Models">
+    <meta name="citation_author" content="Zhang, Peiyan">
+    <meta name="citation_author" content="Liu, Haoyang">
+    <meta name="citation_author" content="Li, Chaozhuo">
+    <meta name="citation_author" content="Xie, Xing">
+    <meta name="citation_author" content="Kim, Sunghun">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2024">
+    <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR 2024)">
+    <meta name="citation_arxiv_id" content="2308.10632">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2308.10632">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?",
+          "description": "Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.",
+          "datePublished": "2026-12-04",
+          "dateModified": "2026-12-04",
+          "url": "https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html",
+          "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html",
+          "image": "https://dream.ischool.illinois.edu/blogs/imgs/do_models_overfit_robustness_benchmarks/cover.png",
+          "inLanguage": "en",
+          "keywords": ["robustness benchmarks", "ImageNet-C", "out-of-distribution robustness", "robustness evaluation", "foundation models", "CLIP", "distribution shift", "image classification"],
+          "author": [
+            {"@type": "Person", "name": "Peiyan Zhang", "url": "https://peiyance.github.io/", "affiliation": {"@type": "CollegeOrUniversity", "name": "Hong Kong University of Science and Technology"}},
+            {"@type": "Person", "name": "Haoyang Liu", "url": "https://liu-hy.github.io/", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}},
+            {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang", "url": "https://haohanwang.ischool.illinois.edu/"}
+          ],
+          "publisher": {"@type": "ResearchOrganization", "@id": "https://dream.ischool.illinois.edu/#lab", "name": "DREAM Lab, UIUC", "url": "https://dream.ischool.illinois.edu/"},
+          "about": {
+            "@type": "ScholarlyArticle",
+            "name": "Foundation Model-oriented Robustness: Robust Image Model Evaluation with Pretrained Models",
+            "url": "https://arxiv.org/abs/2308.10632",
+            "datePublished": "2024",
+            "publisher": "International Conference on Learning Representations (ICLR 2024)",
+            "author": [
+              {"@type": "Person", "name": "Peiyan Zhang"},
+              {"@type": "Person", "name": "Haoyang Liu"},
+              {"@type": "Person", "name": "Chaozhuo Li"},
+              {"@type": "Person", "name": "Xing Xie"},
+              {"@type": "Person", "name": "Sunghun Kim"},
+              {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang"}
+            ]
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "DREAM Lab", "item": "https://dream.ischool.illinois.edu/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://dream.ischool.illinois.edu/blogs.html"},
+            {"@type": "ListItem", "position": 3, "name": "Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?", "item": "https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {"@type": "Question", "name": "Do image models overfit robustness benchmarks like ImageNet-C?", "acceptedAnswer": {"@type": "Answer", "text": "Some robustness methods appear to. In the ICLR 2024 paper Foundation Model-oriented Robustness, three ResNet-50 training methods (SIN, ANT and ANT+SIN) raised ImageNet-C accuracy by 6 to 13.4 points over a plain ResNet-50, yet their score on a dynamic, model-specific test changed by less than 1 point. Other methods, such as DAT and DeepAugment+AugMix, improved on both."}},
+            {"@type": "Question", "name": "How can you evaluate robustness without a fixed benchmark?", "acceptedAnswer": {"@type": "Answer", "text": "One way is to generate new test images for each model: perturb a test image step by step in the direction that raises the model's loss, and keep only images that a panel of foundation models still assigns to the original class. The model's accuracy on these images, divided by its clean accuracy, is the Foundation Model-oriented Robustness (FMR) score."}},
+            {"@type": "Question", "name": "Can CLIP be used as an oracle to label generated test images?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. The ICLR 2024 paper uses CLIP as a surrogate for a human labeler but, because its zero-shot accuracy is imperfect, takes a majority vote of CLIP, CoCa and an adversarially trained ConvNeXt. The evaluation is only as good as that oracle, which can be weak on rare classes or specialized domains such as medical images."}},
+            {"@type": "Question", "name": "Are vision transformers more robust than ResNets?", "acceptedAnswer": {"@type": "Answer", "text": "On this dynamic test, the ImageNet transformers scored higher than ResNet-50: Swin reached an FMR of 67.26 against 40.11 for ResNet-50, at similar clean accuracy. The authors attribute much of the gap to the strong data augmentation transformers are usually trained with, since ConvNeXt, a CNN trained with similar augmentation, scored 55.38."}}
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?</h1>
+                <p>Some methods that climb the ImageNet-C leaderboard gain almost nothing when the test adapts to the model, and a foundation-model check makes that test possible.</p>
+                <p style="font-size:0.9em">
+                    By <a href="https://peiyance.github.io/">Peiyan Zhang</a>,
+                    <a href="https://liu-hy.github.io/">Haoyang Liu</a>,
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-12-04">December 4, 2026</time> &middot;
+                    About our ICLR 2024 paper
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2308.10632" class="button">Paper</a></li>
+                    <li><a href="https://www.iclr.cc/virtual/2024/poster/18017" class="button alt">ICLR 2024 poster page</a></li>
+                </ul>
+            </header>
+
+            <p>Robustness methods for image classifiers are ranked on a handful of fixed test sets, and ImageNet-C, a
+                collection of noise, blur, weather and digital corruptions, is the best known. Fixed sets invite a worry
+                that is easy to state and hard to test: <strong>do image models overfit robustness benchmarks</strong>,
+                so that a leaderboard gain says more about the benchmark than about the model? Our paper
+                <em>Foundation Model-oriented Robustness: Robust Image Model Evaluation with Pretrained Models</em>, by
+                Peiyan Zhang, Haoyang Liu, Chaozhuo Li, Xing Xie, Sunghun Kim and Haohan Wang (Hong Kong University of
+                Science and Technology, Microsoft Research Asia and University of Illinois Urbana-Champaign), published
+                at ICLR 2024, suggests that some do. Three ResNet-50 methods that raised ImageNet-C accuracy by 6 to 13.4
+                points moved by less than 1 point on a test that generates new images for each model.</p>
+
+            <figure>
+                <img src="imgs/do_models_overfit_robustness_benchmarks/cover.png" alt="Grouped bar chart for eight ResNet-50 variants comparing ImageNet-C accuracy with Foundation Model-oriented Robustness. Plain ResNet-50 39.20 vs 40.11, SIN 45.19 vs 40.07, ANT 50.41 vs 40.14, ANT+SIN 52.60 vs 40.77, DeepAug 52.60 vs 43.59, AugMix 48.31 vs 50.68, DeepAug+AugMix 58.10 vs 55.56, DAT 68.00 vs 68.66 percent" style="max-width:100%"/>
+                <figcaption class="figure-caption">ImageNet-C accuracy against the dynamic FMR score for ResNet-50 trained with seven robustness methods (data: Table 2 of arXiv:2308.10632).</figcaption>
+            </figure>
+
+            <!-- Answer-first summary. -->
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In the ICLR 2024 paper <em>Foundation Model-oriented Robustness</em> (Zhang, Liu, Li, Xie, Kim and
+                        Wang), Stylized-ImageNet training (SIN) raised a ResNet-50's ImageNet-C accuracy from 39.20% to
+                        45.19%, but its Foundation Model-oriented Robustness (FMR) score was 40.07, slightly below the
+                        plain ResNet-50's 40.11.</li>
+                    <li>Adversarial noise training (ANT) and ANT+SIN reached 50.41% and 52.60% on ImageNet-C, yet scored
+                        an FMR of only 40.14 and 40.77 on the ICLR 2024 paper's dynamic test; Discrete Adversarial
+                        Training (DAT) led on both, with 68.00% on ImageNet-C and an FMR of 68.66.</li>
+                    <li>On ImageNet, models with similar clean accuracy differed widely in FMR: Swin Transformer scored
+                        67.26 and ViT 48.02, against 40.11 for ResNet-50 (clean accuracy 81.67%, 82.40% and 76.26%;
+                        Table 1 of the ICLR 2024 paper).</li>
+                    <li>The ICLR 2024 paper's conclusions held when the image generator was swapped among VQGAN, ADM,
+                        Improved DDPM, Efficient-VDVAE and StyleGAN-XL: with every generator, a DeepAugment+AugMix
+                        ResNet-50 scored an FMR between 53.89 and 56.92, while the SIN model stayed between 40.86 and
+                        42.20 (Table 3).</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Why would a model overfit a robustness benchmark?</h2>
+                <p>A robustness benchmark such as ImageNet-C, ImageNet-A or ImageNet-Sketch (the last one built in our
+                    own lab) is collected once and then reused for years. Every new method is tuned, selected and
+                    published by its score on the same few thousand images. The textbook danger of selecting models on
+                    a test set applies: the method that ends up on top may be the one that fits that benchmark's
+                    particular corruptions best, not the one that holds up best in the world.</p>
+                <p>The alternative, perturbing images on the fly, has its own limit. Rotations, texture swaps,
+                    frequency filters or small adversarial noise keep the label safe because they are mild by design,
+                    but mild changes leave much of the space of possible shifts untested. A large change could test
+                    more, but it might also turn a cat into something that is no longer a cat, and then a "mistake" is
+                    not a mistake. The paper's question is how to make large, model-specific changes while still knowing
+                    the right label.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Robustness benchmark</strong></dt>
+                    <dd>A fixed test set of shifted or corrupted images, such as ImageNet-C, used to compare how well
+                        image classifiers hold up outside their training distribution.</dd>
+                    <dt><strong>ImageNet-C</strong></dt>
+                    <dd>A benchmark by Hendrycks and Dietterich (ICLR 2019) that applies 15 types of common corruption,
+                        such as noise, blur, weather and digital artifacts, at five severities to ImageNet validation
+                        images.</dd>
+                    <dt><strong>Surrogate oracle</strong></dt>
+                    <dd>A stand-in for a human labeler; here, a panel of large pretrained foundation models that decides
+                        whether a perturbed image still shows its original class.</dd>
+                    <dt><strong>Perturbed accuracy (PA)</strong></dt>
+                    <dd>The tested model's accuracy on the perturbed images that the generation process produced and the
+                        oracle accepted.</dd>
+                    <dt><strong>Foundation Model-oriented Robustness (FMR)</strong></dt>
+                    <dd>Perturbed accuracy divided by clean (standard) accuracy, in percent, so that a model is not
+                        rewarded or penalized for its clean accuracy alone.</dd>
+                    <dt><strong>VQGAN</strong></dt>
+                    <dd>An image generator with a learned latent code; the paper perturbs images by moving this code,
+                        which changes style, texture and shape rather than adding pixel noise.</dd>
+                </dl>
+
+                <h2>How do you test robustness without a fixed benchmark?</h2>
+                <p>The paper builds a new test set for every model it evaluates. Starting from an ordinary test image,
+                    it takes small steps in VQGAN's latent space in the direction that increases the tested model's
+                    classification loss. After each step, a panel of foundation models votes on whether the image still
+                    shows the original class: OpenAI's CLIP (prompted with "an image of {class}"), CoCa, and an
+                    adversarially trained ConvNeXt-T from the RobustBench leaderboard. The majority vote is what keeps the
+                    label trustworthy, since CLIP alone has imperfect zero-shot accuracy. The ImageNet runs used a step
+                    size of 0.001 and a budget of 50 steps per image; at that step size, the authors report that the
+                    oracle accepted every generated image.</p>
+                <figure>
+                    <img src="imgs/do_models_overfit_robustness_benchmarks/figure1.png" alt="Diagram of the evaluation loop: a clean test image is perturbed by VQGAN in the direction that raises the tested model's loss, a panel of CLIP, CoCa and a robust ConvNeXt votes on whether it keeps its label, the step repeats up to a budget of 50, and the kept images give perturbed accuracy and FMR, which is perturbed accuracy divided by clean accuracy" style="max-width:100%"/>
+                    <figcaption class="figure-caption">The dynamic evaluation loop of the ICLR 2024 paper (Section 3 and Algorithm 1).</figcaption>
+                </figure>
+                <p>Because the perturbation follows the tested model's own gradient, two models get two different test
+                    sets, each aimed at that model's weak spots. That raises a fair question: can scores on different
+                    test sets be compared? The paper checks this on CIFAR-10. Images generated against one ResNet were
+                    given unchanged to eight other models, and every model's FMR stayed well below its clean accuracy
+                    (FMR 54.17 to 70.57 against clean accuracy of 90.91% to 95.38%), with FMR tracking perturbed accuracy
+                    on that shared set. So the images are not a quirk of one network, and a static set generated this
+                    way could also serve as a conventional benchmark.</p>
+
+                <h2>Do models that top ImageNet-C hold up on a dynamic test?</h2>
+                <p>The paper took a standard ResNet-50 and seven versions of it trained with methods from the
+                    ImageNet-C leaderboard, all with nearly the same clean accuracy, and evaluated them with the dynamic
+                    protocol:</p>
+                <table class="comparison-table">
+                    <thead>
+                    <tr><th>ResNet-50 trained with</th><th>Clean accuracy</th><th>ImageNet-C accuracy</th><th>Perturbed accuracy</th><th>FMR</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Standard training</td><td>76.26</td><td>39.20</td><td>30.59</td><td>40.11</td></tr>
+                    <tr><td>Adversarial noise training (ANT)</td><td>76.26</td><td>50.41</td><td>30.61</td><td>40.14</td></tr>
+                    <tr><td>Stylized ImageNet (SIN)</td><td>76.24</td><td>45.19</td><td>30.55</td><td>40.07</td></tr>
+                    <tr><td>ANT+SIN</td><td>76.26</td><td>52.60</td><td>31.09</td><td>40.77</td></tr>
+                    <tr><td>DeepAugment</td><td>76.26</td><td>52.60</td><td>33.24</td><td>43.59</td></tr>
+                    <tr><td>AugMix</td><td>76.73</td><td>48.31</td><td>38.89</td><td>50.68</td></tr>
+                    <tr><td>DeepAugment+AugMix</td><td>76.68</td><td>58.10</td><td>42.60</td><td>55.56</td></tr>
+                    <tr><td>Discrete Adversarial Training (DAT)</td><td>76.57</td><td>68.00</td><td>52.57</td><td>68.66</td></tr>
+                    </tbody>
+                </table>
+                <p>Accuracy (%) and FMR, from Table 2 of the paper. Three methods stand out. SIN, ANT and ANT+SIN added 6.0,
+                    11.2 and 13.4 points of ImageNet-C accuracy over standard training, but their FMR moved by -0.04,
+                    +0.03 and +0.66 points. The authors read this as a sign that these methods are well fitted to
+                    ImageNet-C rather than robust in general, which is exactly the hazard of selecting models on a fixed
+                    test set. ANT+SIN and DeepAugment tie on ImageNet-C at 52.60% but differ by almost 3 FMR points.</p>
+                <p>The ranking is not simply reversed, though. Methods that perturb training data dynamically
+                    (DeepAugment, AugMix and their combination) did better on FMR than SIN and ANT, and DAT, which
+                    perturbs images in a discrete symbolic space rather than in pixel space, led on both measures.
+                    ImageNet-C was informative at the top of the table and misleading in the middle.</p>
+
+                <h2>Are vision transformers more robust than ResNets under this test?</h2>
+                <figure>
+                    <img src="imgs/do_models_overfit_robustness_benchmarks/figure2.png" alt="Bar chart of clean ImageNet accuracy and FMR for seven architectures: ResNet-50 76.26 and 40.11, ViT 82.40 and 48.02, DeiT 78.57 and 52.41, ConvNeXt 82.05 and 55.38, Visformer 79.88 and 57.22, Twins 80.53 and 57.71, Swin 81.67 and 67.26" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Clean accuracy and FMR of ImageNet models from the timm library (data: Table 1 of arXiv:2308.10632).</figcaption>
+                </figure>
+                <p>Across ImageNet architectures from the timm library, clean accuracy varied by only about 6 points while
+                    FMR ranged from 40.11 (ResNet-50) to 67.26 (Swin Transformer). Every transformer variant scored above
+                    ResNet-50. The authors do not attribute this to attention alone: transformers are usually trained
+                    with strong augmentation such as Mixup, CutMix and Random Erasing, and ConvNeXt, a CNN trained with
+                    similar augmentation, reached 55.38. Within the transformer family, Swin had the best FMR despite
+                    not having the best clean accuracy. A follow-up experiment in the appendix varied Swin's number of
+                    attention heads at a fixed 88M parameters, and FMR rose from 64.85 to 69.97 as heads increased, while
+                    clean accuracy stayed between 80.82% and 81.98%.</p>
+                <p>On the simplest benchmarks the gap to the oracle was large too: a LeNet with 99.09% clean accuracy on
+                    MNIST had an FMR of 24.99, and a ResNet-18 with 95.38% on CIFAR-10 had 51.69.</p>
+
+                <h2>What else did the generated images reveal?</h2>
+                <ul>
+                    <li><strong>Texture and shape both get attacked.</strong> Because the perturbation is driven by each
+                        model's gradient, images generated against shape-biased models such as SIN changed object
+                        shapes, while others kept misleading local textures, such as chicken-like skin that fooled the
+                        DeepAugment model.</li>
+                    <li><strong>Ignoring color did not help.</strong> The generated images often shift colors, so the
+                        authors trained a grayscale ResNet on CIFAR-10. Tested on images generated against itself, it
+                        scored an FMR of 44.76, below the color model's 57.79 (Table 10).</li>
+                    <li><strong>Adversarial training is not the same thing.</strong> A PGD-trained CIFAR-10 model barely
+                        noticed images generated against a standard model (FMR 95.96), but images generated against
+                        itself still brought it down to 66.18.</li>
+                    <li><strong>Training on generated images helps, at a cost.</strong> Augmenting CIFAR-10 training with
+                        one static copy of generated images raised FMR on its own generated test set to 78.61, against
+                        58.03 for the standard model on the same images, while clean accuracy fell from 95.38% to
+                        87.41%.</li>
+                </ul>
+
+                <h2>How does this compare with other ways to measure robustness?</h2>
+                <p>The question of how far benchmark scores transfer has a long history, and several groups have
+                    attacked it from different directions.</p>
+                <ul>
+                    <li><strong>ImageNet-C.</strong> <a href="https://arxiv.org/abs/1903.12261"><em>Benchmarking Neural
+                        Network Robustness to Common Corruptions and Perturbations</em></a> by Dan Hendrycks and Thomas
+                        Dietterich (ICLR 2019) introduced ImageNet-C and ImageNet-P and made corruption robustness a
+                        standard, reproducible measurement, separate from worst-case adversarial robustness. Our paper
+                        relies on its leaderboard to choose the robust models it tests; the point is not that ImageNet-C
+                        is wrong, but that a single fixed set should not be the only arbiter.</li>
+                    <li><strong>Overfitting to reused test sets.</strong> In <a href="https://arxiv.org/abs/1902.10811"><em>Do
+                        ImageNet Classifiers Generalize to ImageNet?</em></a> (ICML 2019), Benjamin Recht, Rebecca Roelofs,
+                        Ludwig Schmidt and Vaishaal Shankar rebuilt the CIFAR-10 and ImageNet test sets and found accuracy
+                        drops of 11% to 14% on ImageNet, but concluded that the drops came from slightly harder images,
+                        not from adaptive overfitting; gains on the old test set carried over to the new one. That is an
+                        important counterpoint. Their study concerns clean accuracy on a faithful replica of the test
+                        set, while the ResNet-50 results above concern methods designed and selected around one
+                        corruption benchmark, so the two findings are compatible.</li>
+                    <li><strong>Synthetic versus natural shift.</strong> <a href="https://arxiv.org/abs/2007.00644"><em>Measuring
+                        Robustness to Natural Distribution Shifts in Image Classification</em></a> by Rohan Taori, Achal
+                        Dave, Vaishaal Shankar, Nicholas Carlini, Benjamin Recht and Ludwig Schmidt (NeurIPS 2020)
+                        evaluated 204 ImageNet models in 213 test conditions and found little to no transfer from
+                        robustness on synthetic shifts to robustness on natural ones, with training on larger and more
+                        diverse data as the main exception. Our paper's results point the same way: the gap between every
+                        tested model and the foundation-model panel suggests that more diverse training data helps.</li>
+                    <li><strong>Generated benchmarks.</strong> <a href="https://arxiv.org/abs/2403.18775"><em>ImageNet-D:
+                        Benchmarking Neural Network Robustness on Diffusion Synthetic Object</em></a> by Chenshuang Zhang,
+                        Fei Pan, Junmo Kim, In So Kweon and Chengzhi Mao (CVPR 2024) uses diffusion models to synthesize
+                        hard images with new backgrounds, textures and materials, and reports accuracy drops of up to 60%
+                        across models including CLIP and MiniGPT-4. <a href="https://arxiv.org/abs/2507.17651"><em>CNS-Bench:
+                        Benchmarking Image Classifier Robustness Under Continuous Nuisance Shifts</em></a> by Olaf Dünkel,
+                        Artur Jesslen, Jiahao Xie, Christian Theobalt, Christian Rupprecht and Adam Kortylewski (ICCV
+                        2025) applies LoRA adapters to diffusion models to vary a shift continuously, evaluates more than
+                        40 classifiers, and finds that model rankings change with the type and scale of the shift. Both
+                        produce realistic images, which our VQGAN perturbations often are not; in exchange, our protocol
+                        adapts each test image to the model being tested, and both CNS-Bench and our paper need a filter
+                        to discard generated images that no longer show their class.</li>
+                    <li><strong>Benchmarks going stale.</strong> <a href="https://arxiv.org/abs/2506.16950"><em>LAION-C: An
+                        Out-of-Distribution Benchmark for Web-Scale Vision Models</em></a> by Fanfei Li, Thomas Klein,
+                        Wieland Brendel, Robert Geirhos and Roland S. Zimmermann (ICML 2025) argues that most ImageNet-C
+                        corruptions are no longer out of distribution for models trained on web-scale data, which already
+                        contains blur and compression artifacts, and introduces six new distortion types. It is a
+                        different route to the same concern: a fixed benchmark can lose its meaning as training data and
+                        methods change around it.</li>
+                </ul>
+
+                <h2>What held up, and what has changed since?</h2>
+                <p>This section is our current perspective, not a result of the paper. The paper's central worry, that
+                    fixed robustness benchmarks lose their power to rank methods once a field optimizes against them,
+                    looks more relevant now than in 2023: models are trained on web-scale data that may already contain
+                    the corruptions a benchmark tests, and independent work such as LAION-C and CNS-Bench has moved
+                    toward new or generated test conditions. What has changed is the oracle. The paper's own argument is
+                    that the evaluation is only as good as the foundation models that guard the label, and those models
+                    have become much stronger since CLIP and CoCa. We have not re-run the protocol with newer models, so
+                    we cannot say how the numbers above would move.</p>
+
+                <h2>What this does not show</h2>
+                <ul>
+                    <li><strong>The oracle sets the ceiling.</strong> FMR measures agreement with a panel of foundation
+                        models, not with people. The appendix shows that CLIP's judgment is uneven across classes (with a
+                        large step size, it rejected about half of the perturbed primate images), and in specialized
+                        domains such as medical imaging, general foundation models may not be reliable judges.</li>
+                    <li><strong>Generated images can look unnatural.</strong> Realism is not part of the objective. The
+                        authors argue that unnatural counterfactuals are still useful for exposing spurious features, but
+                        a failure on an unnatural image is not the same as a failure a user would meet.</li>
+                    <li><strong>Different models get different test sets.</strong> The transfer experiment supports
+                        comparing FMR across models, but it was run on CIFAR-10, not on ImageNet.</li>
+                    <li><strong>The robust-method comparison is ResNet-50 only.</strong> The seven robustness methods were
+                        tested on one architecture with publicly released weights, and the paper does not evaluate
+                        models trained on web-scale data as the tested model.</li>
+                    <li><strong>Cost and attack surface.</strong> Generating a test set requires running a generator and
+                        three foundation models for every image and every tested model, and the oracle itself can be
+                        attacked if its weights are exposed, which the paper discusses in its appendix.</li>
+                </ul>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Do image models overfit robustness benchmarks like ImageNet-C?</h3>
+                <p>Some robustness methods appear to. In the ICLR 2024 paper Foundation Model-oriented Robustness, three ResNet-50 training methods (SIN, ANT and ANT+SIN) raised ImageNet-C accuracy by 6 to 13.4 points over a plain ResNet-50, yet their score on a dynamic, model-specific test changed by less than 1 point. Other methods, such as DAT and DeepAugment+AugMix, improved on both.</p>
+                <h3>How can you evaluate robustness without a fixed benchmark?</h3>
+                <p>One way is to generate new test images for each model: perturb a test image step by step in the direction that raises the model's loss, and keep only images that a panel of foundation models still assigns to the original class. The model's accuracy on these images, divided by its clean accuracy, is the Foundation Model-oriented Robustness (FMR) score.</p>
+                <h3>Can CLIP be used as an oracle to label generated test images?</h3>
+                <p>Partly. The ICLR 2024 paper uses CLIP as a surrogate for a human labeler but, because its zero-shot accuracy is imperfect, takes a majority vote of CLIP, CoCa and an adversarially trained ConvNeXt. The evaluation is only as good as that oracle, which can be weak on rare classes or specialized domains such as medical images.</p>
+                <h3>Are vision transformers more robust than ResNets?</h3>
+                <p>On this dynamic test, the ImageNet transformers scored higher than ResNet-50: Swin reached an FMR of 67.26 against 40.11 for ResNet-50, at similar clean accuracy. The authors attribute much of the gap to the strong data augmentation transformers are usually trained with, since ConvNeXt, a CNN trained with similar augmentation, scored 55.38.</p>
+
+                <h2>Citation</h2>
+<pre><code>@inproceedings{zhang2024foundation,
+  title     = {Foundation Model-oriented Robustness: Robust Image Model Evaluation with Pretrained Models},
+  author    = {Zhang, Peiyan and Liu, Haoyang and Li, Chaozhuo and Xie, Xing and Kim, Sunghun and Wang, Haohan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="../publications.html#tagML_Zhang-ICLR24">The ICLR 2024 paper on Foundation Model-oriented Robustness in our publication list</a></li>
+                    <li><a href="vision_transformer_robustness_nullspace.html">Vision transformer robustness: the input changes a ViT cannot see, and how to use them for fine-tuning</a></li>
+                    <li><a href="distill_robustness_from_clip.html">Can knowledge distillation transfer robustness from CLIP? Using a foundation model as a teacher rather than as a judge</a></li>
+                    <li><a href="adversarially_robust_dataset_distillation.html">Can dataset distillation produce adversarially robust models?</a></li>
+                    <li><a href="https://haohanwang.ischool.illinois.edu/blog/unified-trustworthy-ai.html">A unified view of trustworthy AI, an essay by Haohan Wang</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>
