@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Why Do LLM Agents Get Worse as You Add More Tools?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html</guid>
+    <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+    <category>LLM agents</category>
+    <description>Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART's ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).</description>
+  </item>
   <item>
     <title>Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?</title>
     <link>https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html</link>

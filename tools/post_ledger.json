@@ -4,6 +4,18 @@
   "_phase_doc": "1 = clearing the 2026 backlog (Mon+Wed new, Fri early). Set to 2 permanently the first time no unhandled 2026+ work remains; never set back to 1 (Wed newest, Mon+Fri early).",
   "entries": [
     {
+      "title": "Harness Engineering in LLM Tool Use via Agent-Native Reusable Tool Primitives",
+      "arxiv": "2609.01736",
+      "year": 2026,
+      "status": "published",
+      "slug": "llm_agents_worse_with_more_tools",
+      "draft_date": "2026-12-07",
+      "kind": "new",
+      "primary_query": "why do LLM agents get worse with more tools",
+      "published": false,
+      "publish_date": "2026-12-07"
+    },
+    {
       "title": "Foundation Model-oriented Robustness: Robust Image Model Evaluation with Pretrained Models",
       "arxiv": "2308.10632",
       "year": 2024,

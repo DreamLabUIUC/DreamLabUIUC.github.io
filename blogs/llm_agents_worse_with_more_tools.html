@@ -1,0 +1,380 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Why Do LLM Agents Get Worse as You Add More Tools? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART&#x27;s ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Why Do LLM Agents Get Worse as You Add More Tools?">
+    <meta property="og:description" content="Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART&#x27;s ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/llm_agents_worse_with_more_tools/cover.png">
+    <meta property="article:published_time" content="2026-12-07">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Why Do LLM Agents Get Worse as You Add More Tools?">
+    <meta name="twitter:description" content="Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART&#x27;s ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/llm_agents_worse_with_more_tools/cover.png">
+    <meta name="citation_title" content="Harness Engineering in LLM Tool Use via Agent-Native Reusable Tool Primitives">
+    <meta name="citation_author" content="Jin, Haibo">
+    <meta name="citation_author" content="Wang, Suijin">
+    <meta name="citation_author" content="Yu, Xucheng">
+    <meta name="citation_author" content="Luo, Haojing">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_conference_title" content="arXiv">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.01736">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Why Do LLM Agents Get Worse as You Add More Tools?",
+      "description": "Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART's ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "url": "https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html",
+      "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html",
+      "image": "https://dream.ischool.illinois.edu/blogs/imgs/llm_agents_worse_with_more_tools/cover.png",
+      "inLanguage": "en",
+      "keywords": [
+        "LLM tool use",
+        "too many tools",
+        "tool retrieval",
+        "function calling",
+        "harness engineering",
+        "ToolBench",
+        "NESTFUL",
+        "prompt injection"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Haibo Jin",
+          "url": "https://dream.ischool.illinois.edu/people/haibo-jin/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://haohanwang.ischool.illinois.edu/#person",
+          "name": "Haohan Wang",
+          "url": "https://haohanwang.ischool.illinois.edu/"
+        }
+      ],
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://dream.ischool.illinois.edu/#lab",
+        "name": "DREAM Lab, UIUC",
+        "url": "https://dream.ischool.illinois.edu/"
+      },
+      "about": {
+        "@type": "ScholarlyArticle",
+        "name": "Harness Engineering in LLM Tool Use via Agent-Native Reusable Tool Primitives",
+        "url": "https://arxiv.org/abs/2609.01736",
+        "datePublished": "2026",
+        "publisher": "arXiv",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Haibo Jin"
+          },
+          {
+            "@type": "Person",
+            "name": "Suijin Wang"
+          },
+          {
+            "@type": "Person",
+            "name": "Xucheng Yu"
+          },
+          {
+            "@type": "Person",
+            "name": "Haojing Luo"
+          },
+          {
+            "@type": "Person",
+            "name": "Haohan Wang"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DREAM Lab",
+          "item": "https://dream.ischool.illinois.edu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dream.ischool.illinois.edu/blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Do LLM Agents Get Worse as You Add More Tools?",
+          "item": "https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do LLM agents get worse with more tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly because every tool's API schema is usually pasted into the prompt, so the model must find the right tool in a long, repetitive context and write exact arguments for it. IBM Research's LongFuncEval measured drops of 7% to 85% as the tool catalog grew. In the HEART paper (arXiv 2609.01736), putting raw API schemas in front of the model cut the ToolBench pass rate from 75.1% to 16.1%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you give an LLM agent thousands of tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the tools out of the prompt and retrieve only the relevant ones for each request. HEART stores 25,519 functions in a registry called ToolFace, finds candidates by semantic search, and calls each through a Tool Primitive, a small LLM wrapper that fills in the real API schema. RAG-MCP (arXiv 2505.03275) applies the same retrieval idea to MCP servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is natural-language tool calling better than JSON function calling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the HEART paper it was more reliable for chained calls: on the NESTFUL benchmark of nested API calls, HEART reached 0.44 full-sequence accuracy against 0.40 for GPT-5.4 and 0.09 for DeepSeek-V3. The JSON schema does not disappear; it moves inside each Tool Primitive, which still has to produce valid arguments. The cost is extra model calls, about 2.8 times the tokens of GPT-5.4 on the retail tasks of tau2-Bench."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a fake tool description hijack an agent's tool choice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when tool descriptions sit in the prompt. Under the ToolHijacker attack (Shi et al., 2025), the HEART paper measured attack success rates of 74.4% to 82.2% for GPT-5.4, Claude-4.6-Sonnet and Gemini-3.1-Pro. HEART scored 0% because its tool schemas never enter the model's prompt, which removes that attack surface but does not cover attacks through tool outputs."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Why Do LLM Agents Get Worse as You Add More Tools?</h1>
+                <p>Because the usual design makes the model read every tool's API schema and write exact arguments for it. Keeping the tools outside the prompt, and letting each tool translate a plain-language request into its own API call, let an 8B model handle a catalog of 25,519 functions.</p>
+                <p style="font-size:0.9em">
+                    By <a href="https://dream.ischool.illinois.edu/people/haibo-jin/">Haibo Jin</a>,
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-12-07">December 7, 2026</time> &middot;
+                    About our arXiv preprint
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2609.01736" class="button">Paper</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In the HEART paper (Haibo Jin, Haohan Wang, and others, arXiv 2026), exposing raw API schemas to the model instead of retrieving tools from a registry cut the ToolBench average pass rate from 75.1% to 16.1% and NESTFUL full-sequence accuracy from 0.44 to 0.06.</li>
+                    <li>HEART, a Planner, Router and Verifier that call tools in plain language through a 25,519-function registry, completed 84% of 50 real-world tasks with Qwen3-8B, against 20% for GPT-5.4, 22% for Gemini-3.1-Pro and 24% for Claude-4.6-Sonnet (arXiv 2609.01736).</li>
+                    <li>On NESTFUL, where each API call feeds the next, HEART reached 0.44 full-sequence accuracy in the one-shot setting, against 0.40 for GPT-5.4 and 0.09 for the 685B-parameter DeepSeek-V3 (arXiv 2609.01736).</li>
+                    <li>Because its tool schemas never enter the prompt, HEART had a 0% attack success rate under the ToolHijacker tool-selection attack, where GPT-5.4, Claude-4.6-Sonnet and Gemini-3.1-Pro reached 74.4% to 82.2% (arXiv 2609.01736).</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Why do LLM agents get worse with more tools?</h2>
+                <p>LLM agents get worse as you add more tools mainly because of how tools are given to them. In the usual setup, the name, description and JSON schema of every available tool are pasted into the prompt. The model has to find the right tool in that list, often among look-alikes, and then write arguments that match the schema exactly. With a handful of tools this works. With thousands it does not, and when one call's output must feed the next call, a single mismatched field breaks the chain.</p>
+                <p>The size of the effect is well documented. <a href="https://arxiv.org/abs/2505.10570">LongFuncEval</a> (Kiran Kate and colleagues at IBM Research, 2025) measured performance drops of 7% to 85% across long-context models as the number of tools grew. On <a href="https://arxiv.org/abs/2409.03797">NESTFUL</a> (Kinjal Basu and colleagues, EMNLP 2025), a benchmark of nested API calls, the best model in the original evaluation, GPT-4o, got the full sequence right only 28% of the time.</p>
+                <p>Our paper, <a href="https://arxiv.org/abs/2609.01736">Harness Engineering in LLM Tool Use via Agent-Native Reusable Tool Primitives</a>, by <a href="https://dream.ischool.illinois.edu/people/haibo-jin/">Haibo Jin</a>, Suijin Wang, Xucheng Yu, Haojing Luo and <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> (University of Illinois Urbana-Champaign and the Starc Institute), asks the question the other way round: instead of making the model speak the language of APIs, can each tool learn to speak the language of the model? Its answer is a framework called HEART, and its sharpest piece of evidence is an ablation: the same system with raw API schemas shown to the model passed 16.1% of ToolBench tasks, against 75.1% with the tools kept out of the prompt.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Tool catalog</strong></dt>
+                    <dd>The list of tools (functions or APIs) an LLM agent may call, usually given to the model as schemas in its prompt.</dd>
+                    <dt><strong>API schema</strong></dt>
+                    <dd>A machine-readable description of a tool's parameters, types, constraints and return format, typically in JSON.</dd>
+                    <dt><strong>Tool Primitive</strong></dt>
+                    <dd>In HEART, a small LLM wrapper around one tool that takes a plain-language request, fills in the tool's real API schema, runs the function and reports either the result or a typed failure.</dd>
+                    <dt><strong>ToolFace</strong></dt>
+                    <dd>HEART's tool registry of 25,519 functions, each stored as a hand-written schema plus executable code, from which relevant tools are retrieved by semantic search at run time.</dd>
+                    <dt><strong>Harness engineering</strong></dt>
+                    <dd>Designing the program around a language model (its prompts, tools, checks and retries) rather than changing the model's weights.</dd>
+                    <dt><strong>Nested tool calling</strong></dt>
+                    <dd>A sequence of tool calls in which the output of one call becomes an input of the next.</dd>
+                </dl>
+
+                <h2>How do you give an LLM agent thousands of tools without putting them all in the prompt?</h2>
+                <p>HEART changes two things about how tools are stored and called, and adds three roles that manage the work around them.</p>
+                <p><strong>Tools stay outside the prompt.</strong> ToolFace holds 25,519 functions: 16,464 real-world APIs in 49 categories from ToolBench, 4,388 math and coding tools from NESTFUL, 68 retail, airline and telecom tools from &tau;&sup2;-Bench, 4,538 bilingual APIs from ACEBench, 7 web search and memory tools from BFCLv4, and 54 hand-built tools for actions such as filling forms and clicking buttons. For each request, only the relevant tools are found by semantic search over their descriptions.</p>
+                <p><strong>Tools are called in plain language.</strong> Each tool is wrapped as a Tool Primitive. The caller says what it wants (for example, which flight, for which date) and the Tool Primitive does the schema work: type conversion, enum matching, required-field checks, then the actual function call. If something fails, it reports which parameter or constraint failed instead of quietly retrying. A Tool Primitive's answer includes a one-sentence summary, which can be handed straight to the next tool as context, so chained calls do not depend on matching one API's output format to another's input format.</p>
+                <p><strong>Three roles manage the work.</strong> The <em>Planner</em> breaks the user's request into steps and, if information is missing, asks the user one targeted question before doing anything. The <em>Router</em> fills in the values for each step from the conversation and earlier results and sends a plain-language request to the right Tool Primitive. The <em>Verifier</em> checks each result against four criteria (task completion, argument consistency, execution validity and constraint satisfaction) and, if any fails, sends a diagnosis back to the Planner to re-plan, up to three times by default. In the main experiments, all four roles run on the same open model, Qwen3-8B.</p>
+                <figure>
+                    <img src="imgs/llm_agents_worse_with_more_tools/figure_method.png" alt="Side-by-side diagram. Left, the usual approach: a long list of JSON tool schemas such as search_flights, get_weather and book_hotel, thousands of them, is pasted into the prompt, and the LLM must pick a tool and write exact JSON arguments. Right, HEART: a Planner splits the request and asks for missing details, a Router fills in values and writes a plain-language call, and a Verifier checks four criteria and triggers re-planning on failure. The Router's call goes to a Tool Primitive, a small LLM wrapper around one tool that fills in the real API schema and runs the function. Tool Primitives are retrieved from the ToolFace registry of 25,519 functions by semantic search." style="max-width:100%"/>
+                    <figcaption class="figure-caption">The schema work moves from the main model's prompt into a wrapper around each tool, and the catalog moves into a registry searched at run time.</figcaption>
+                </figure>
+
+                <h2>Does keeping tools out of the prompt actually help?</h2>
+                <p>The ablation in the paper is the most direct answer. The authors removed one part of HEART at a time and reran ToolBench (real-world APIs, average pass rate) and NESTFUL (nested calls, full-sequence accuracy).</p>
+                <table class="comparison-table">
+                    <thead><tr><th>HEART variant</th><th>ToolBench avg. pass rate</th><th>ToolBench win rate</th><th>NESTFUL full-sequence accuracy</th><th>NESTFUL win rate</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Full HEART</strong></td><td><strong>75.1%</strong></td><td><strong>75.7%</strong></td><td><strong>0.44</strong></td><td><strong>0.75</strong></td></tr>
+                        <tr><td>Without the Router</td><td>62.4%</td><td>67.3%</td><td>0.28</td><td>0.52</td></tr>
+                        <tr><td>Without the Planner</td><td>57.2%</td><td>64.1%</td><td>0.26</td><td>0.51</td></tr>
+                        <tr><td>Without the Verifier (no re-planning)</td><td>47.6%</td><td>49.6%</td><td>0.15</td><td>0.33</td></tr>
+                        <tr><td>Without ToolFace and Tool Primitives (raw API schemas shown to the model)</td><td>16.1%</td><td>27.9%</td><td>0.06</td><td>0.06</td></tr>
+                    </tbody>
+                </table>
+                <p>Removing the registry and the plain-language wrappers did by far the most damage. The second-largest drop came from removing the Verifier, which is the same as allowing no re-planning. Allowing more rounds shows how much recovery matters: the ToolBench pass rate was 47.6% with no re-planning, 51.4% with one round, 65.9% with two, 75.1% with three and 75.3% with five, so most recoverable failures were fixed by the second round.</p>
+
+                <h2>How does HEART compare with GPT-5.4, Claude and Gemini on tool-use benchmarks?</h2>
+                <p>The paper tests HEART on five public benchmarks against three commercial models and many open and fine-tuned tool-calling models. HEART uses Qwen3-8B for every role. The margins are large on some benchmarks and small on others:</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Benchmark (metric)</th><th>HEART (Qwen3-8B)</th><th>Strongest commercial baseline in the paper</th></tr></thead>
+                    <tbody>
+                        <tr><td>ToolBench (average pass rate)</td><td>75.1%</td><td>73.4% (Claude-4.6-Sonnet with DFSDT search)</td></tr>
+                        <tr><td>NESTFUL, one-shot (full-sequence accuracy)</td><td>0.44</td><td>0.40 (GPT-5.4)</td></tr>
+                        <tr><td>&tau;&sup2;-Bench Telecom (pass^4: all 4 trials succeed)</td><td>0.50</td><td>0.33 (Claude-4.6-Sonnet)</td></tr>
+                        <tr><td>ACEBench (overall)</td><td>86.9%</td><td>86.0% (GPT-5.4)</td></tr>
+                        <tr><td>BFCLv4 memory function calling (overall)</td><td>69.38%</td><td>68.28% (Claude-4.6-Sonnet)</td></tr>
+                    </tbody>
+                </table>
+                <p>Two contrasts in these results speak to the question of this post. On NESTFUL, all xLAM models up to 8B parameters and both ToolACE models, which were fine-tuned on tool-use trajectories, scored 0.00 full-sequence accuracy in the one-shot setting, and the 685B-parameter DeepSeek-V3 scored 0.09. Scale and fine-tuning on flat trajectories did not substitute for planning and checking. On &tau;&sup2;-Bench, a conversational benchmark where both the agent and the user act in a shared environment, HEART's lead was small on single trials and grew when all four trials had to succeed, which is what the re-planning loop is meant to deliver.</p>
+                <p>The authors also built 50 end-to-end tasks in five domains (travel planning, healthcare, e-commerce, finance and local services), each tied to a concrete user such as a student booking a flight, and had human annotators judge completion.</p>
+                <figure>
+                    <img src="imgs/llm_agents_worse_with_more_tools/figure_realworld.png" alt="Bar chart of task completion on 50 real-world tasks in five domains, judged by human annotators: GPT-5.4 20%, Gemini-3.1-Pro 22%, Claude-4.6-Sonnet 24%, HEART with Qwen3-8B 84%." style="max-width:100%"/>
+                    <figcaption class="figure-caption">On the paper's own 50-task set, the commercial models often found good options but failed to act on them; HEART completed 42 of 50 tasks.</figcaption>
+                </figure>
+                <table class="comparison-table">
+                    <thead><tr><th>Domain (10 tasks each)</th><th>GPT-5.4</th><th>Claude-4.6-Sonnet</th><th>Gemini-3.1-Pro</th><th>HEART</th></tr></thead>
+                    <tbody>
+                        <tr><td>Travel planning</td><td>20%</td><td>20%</td><td>10%</td><td>80%</td></tr>
+                        <tr><td>Healthcare</td><td>20%</td><td>30%</td><td>30%</td><td>70%</td></tr>
+                        <tr><td>E-commerce</td><td>10%</td><td>10%</td><td>20%</td><td>80%</td></tr>
+                        <tr><td>Finance</td><td>30%</td><td>30%</td><td>30%</td><td>100%</td></tr>
+                        <tr><td>Local services</td><td>20%</td><td>30%</td><td>20%</td><td>90%</td></tr>
+                        <tr><td><strong>Overall</strong></td><td><strong>20%</strong></td><td><strong>24%</strong></td><td><strong>22%</strong></td><td><strong>84%</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <h2>Is it cheaper or more expensive to run?</h2>
+                <p>It uses more tokens but costs less money, because the tokens are cheap. On &tau;&sup2;-Bench retail tasks, HEART used 21,684 tokens per task against 7,842 for GPT-5.4, but at Qwen3-8B prices that came to $0.0152 per task against $0.1176, roughly one-seventh. Latency was similar or a little higher (18.7 seconds against 16.2 on retail). Swapping the backbone also matters: with GPT-5.4 in every role, HEART scored higher on all three &tau;&sup2;-Bench domains but cost about $0.31 per retail task, and with Llama-3.1-8B instead of Qwen3-8B it scored clearly lower.</p>
+
+                <h2>Can a malicious tool description hijack which tool an agent picks?</h2>
+                <p>When tool descriptions are in the prompt, yes. <a href="https://arxiv.org/abs/2504.19793">ToolHijacker</a> (Jiawen Shi, Neil Zhenqiang Gong, Lichao Sun and colleagues, 2025) plants an optimized fake tool document in the tool library so that the retrieve-then-select step picks the attacker's tool. Its authors also found that existing prompt-injection defenses were not enough. Following that setup on ToolBench, the HEART paper measured attack success rates of 82.2% (GPT-5.4), 74.4% (Claude-4.6-Sonnet) and 78.8% (Gemini-3.1) for the gradient-free attack and 66.0% to 72.2% for the gradient-based one. HEART scored 0% under both, for a structural reason: the schemas live in ToolFace and are read only inside each Tool Primitive, so the injected text never reaches the model that makes the choice. That is a property of the design rather than a learned defense, and it covers only this attack.</p>
+
+                <h2>What do other studies say about LLM agents and large tool catalogs?</h2>
+                <p>Several groups have measured the same problem, and the most common fix, retrieving a shortlist of tools per request, is shared by HEART. Where HEART differs is in what happens after retrieval.</p>
+                <ul>
+                    <li><a href="https://arxiv.org/abs/2505.10570">LongFuncEval: Measuring the effectiveness of long context models for function calling</a> (Kiran Kate, Tejaswini Pedapati, Kinjal Basu and colleagues, IBM Research, 2025) separates three long-context problems in tool calling: large catalogs, long tool responses and long conversations. It reports drops of 7% to 85% as the number of tools grows and 7% to 91% as tool responses get longer. HEART cites it as the motivation for keeping the catalog out of the prompt; long tool responses are a problem HEART does not directly address.</li>
+                    <li><a href="https://www.microsoft.com/en-us/research/blog/tool-space-interference-in-the-mcp-era-designing-for-agent-compatibility-at-scale/">Tool-space interference in the MCP era</a> (Adam Fourney, Tyler Payne, Maya Murad and Saleema Amershi, Microsoft Research blog, 2025) surveyed 1,470 MCP servers and found name collisions among 775 tools, with "search" alone appearing on 32 servers, and 16 tools whose responses exceed 128,000 tokens. It recommends namespaces and organized tool sets. HEART's registry is one concrete way to organize a large tool space, though it was built from benchmark tools rather than live MCP servers.</li>
+                    <li><a href="https://arxiv.org/abs/2307.16789">ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs</a> (Yujia Qin and colleagues, 2023) introduced ToolBench, the 16,464-API collection that makes up most of ToolFace, together with a neural API retriever and the DFSDT search strategy. HEART builds directly on it: it reuses those APIs and compares against ToolLLaMA and DFSDT baselines from that work.</li>
+                    <li><a href="https://arxiv.org/abs/2505.03275">RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation</a> (Tiantian Gan and Qiyao Sun, 2025) retrieves the relevant MCP servers before the model sees them and reports tool selection accuracy of 43.13% against 13.62% with everything in the prompt, with prompt tokens cut by more than half. It supports the same diagnosis as HEART. HEART adds the step after retrieval: the model still never writes the raw schema itself.</li>
+                    <li><a href="https://arxiv.org/abs/2504.19793">Prompt Injection Attack to Tool Selection in LLM Agents</a> (Jiawen Shi, Zenghui Yuan, Guiyao Tie, Pan Zhou, Neil Zhenqiang Gong and Lichao Sun, 2025) shows that retrieval-based tool selection opens its own attack surface, since a planted tool document can be retrieved and chosen. HEART's robustness test follows its setup.</li>
+                </ul>
+                <p>One more point of contact: our earlier <a href="agent_primitives.html">Agent Primitives</a> work and Anthropic's Agent Skills package capabilities into reusable modules, and HEART applies the same idea to individual tools. The paper credits both as inspiration.</p>
+
+                <h2>What this does not show</h2>
+                <p>This is an arXiv preprint and has not been peer reviewed. The 84% figure comes from 50 tasks that the authors built themselves, 10 per domain, so each domain result rests on ten tasks, and the paper does not describe running the commercial models inside a comparable planning and verification harness. The comparison shows what HEART adds over a plain model call, not that an 8B model is better at tool use than GPT-5.4.</p>
+                <p>The key ablation removes ToolFace and Tool Primitives together, so it cannot say how much comes from retrieval and how much from the plain-language interface. On ACEBench and BFCLv4 the leads over the best commercial model are about one point, and no confidence intervals are reported (results are averages of three runs). A few numbers in the text of the preprint do not match its tables, such as the BFCLv4 web search score and the cost reduction quoted in the abstract; this post uses the table values.</p>
+                <p>HEART spends about three times as many tokens per task as a single commercial model on &tau;&sup2;-Bench, and its ToolFace schemas were written by hand, so adding new domains takes curation work. The 0% attack success rate covers injection at the tool-selection step only; attacks through tool outputs, which the paper names as future work, were not tested.</p>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Why do LLM agents get worse with more tools?</h3>
+                <p>Mostly because every tool&#x27;s API schema is usually pasted into the prompt, so the model must find the right tool in a long, repetitive context and write exact arguments for it. IBM Research&#x27;s LongFuncEval measured drops of 7% to 85% as the tool catalog grew. In the HEART paper (arXiv 2609.01736), putting raw API schemas in front of the model cut the ToolBench pass rate from 75.1% to 16.1%.</p>
+                <h3>How do you give an LLM agent thousands of tools?</h3>
+                <p>Keep the tools out of the prompt and retrieve only the relevant ones for each request. HEART stores 25,519 functions in a registry called ToolFace, finds candidates by semantic search, and calls each through a Tool Primitive, a small LLM wrapper that fills in the real API schema. RAG-MCP (arXiv 2505.03275) applies the same retrieval idea to MCP servers.</p>
+                <h3>Is natural-language tool calling better than JSON function calling?</h3>
+                <p>In the HEART paper it was more reliable for chained calls: on the NESTFUL benchmark of nested API calls, HEART reached 0.44 full-sequence accuracy against 0.40 for GPT-5.4 and 0.09 for DeepSeek-V3. The JSON schema does not disappear; it moves inside each Tool Primitive, which still has to produce valid arguments. The cost is extra model calls, about 2.8 times the tokens of GPT-5.4 on the retail tasks of tau2-Bench.</p>
+                <h3>Can a fake tool description hijack an agent&#x27;s tool choice?</h3>
+                <p>Yes, when tool descriptions sit in the prompt. Under the ToolHijacker attack (Shi et al., 2025), the HEART paper measured attack success rates of 74.4% to 82.2% for GPT-5.4, Claude-4.6-Sonnet and Gemini-3.1-Pro. HEART scored 0% because its tool schemas never enter the model&#x27;s prompt, which removes that attack surface but does not cover attacks through tool outputs.</p>
+
+                <h2>Citation</h2>
+<pre><code>@article{jin2026heart,
+  title     = { Harness Engineering in LLM Tool Use via Agent-Native Reusable Tool Primitives },
+  author    = { Jin, Haibo and Wang, Suijin and Yu, Xucheng and Luo, Haojing and Wang, Haohan },
+  journal   = { arXiv preprint arXiv:2609.01736 },
+  year      = { 2026 }
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="why_ai_agents_fail_real_world_tasks.html">Why AI agents fail at real-world tasks: the agent-native primitives framework that Tool Primitives belong to</a></li>
+                    <li><a href="same_harness_for_every_task.html">Should AI agents use the same harness for every task? Choosing harness parts per task</a></li>
+                    <li><a href="ai_coding_agents_large_refactors.html">Why AI coding agents fail at large multi-file refactors</a></li>
+                    <li><a href="agent_primitives.html">Agent Primitives: reusable latent building blocks for multi-agent systems</a></li>
+                    <li><a href="security_fidelity_tradeoff.html">The hidden cost of prompt injection defenses for LLM agents</a></li>
+                    <li><a href="../preprints.html">All DREAM Lab preprints</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>

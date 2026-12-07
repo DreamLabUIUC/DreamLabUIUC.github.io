@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/llm_agents_worse_with_more_tools.html",
+    "title": "Why Do LLM Agents Get Worse as You Add More Tools?",
+    "date": "2026-12-07",
+    "description": "Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART's ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).",
+    "topic": "LLM agents",
+    "paper": "https://arxiv.org/abs/2609.01736"
+  },
+  {
     "path": "blogs/do_models_overfit_robustness_benchmarks.html",
     "title": "Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?",
     "date": "2026-12-04",

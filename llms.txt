@@ -23,6 +23,7 @@ Haohan Wang is an Assistant Professor in the School of Information Sciences, aff
 - [SecFid](https://dream.ischool.illinois.edu/secfid/): benchmark for security and fidelity of prompt injection defenses (ICML 2026 Spotlight)
 
 ## Blog posts
+- [Why Do LLM Agents Get Worse as You Add More Tools?](https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html) (2026-12-07): Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART's ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).
 - [Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?](https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html) (2026-12-04): Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.
 - [Can a 2D Model Diagnose Alzheimer's From 3D Brain MRI?](https://dream.ischool.illinois.edu/blogs/can_2d_model_diagnose_alzheimers_mri.html) (2026-12-02): Can a 2D model diagnose Alzheimer's from 3D brain MRI? ADAPT (MICCAI 2026) reached 92.4% ADNI test accuracy with 9.7M parameters and 46.3 GFLOPs.
 - [Do Long-Context Multi-Agent Systems Need More Agents?](https://dream.ischool.illinois.edu/blogs/do_multi_agent_systems_need_more_agents.html) (2026-11-30): Do long-context multi-agent systems need more agents? With 16x more context, ANTMAN's active agents grew 1.23x, against over 15x for LongAgent and CoA.
