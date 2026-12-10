@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Do Different Organs Share the Same Protein Networks?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html</guid>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Agentic AI</category>
+    <description>Do different organs share the same protein networks? Across all 231 pairs of 22 human tissues, 176 pairs (76.2%) shared protein co-abundance beyond chance.</description>
+  </item>
   <item>
     <title>Why Do LLM Agents Get Worse as You Add More Tools?</title>
     <link>https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html</link>

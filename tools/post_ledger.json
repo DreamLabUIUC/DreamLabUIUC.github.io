@@ -450,6 +450,18 @@
       "venue": "MICCAI 2026",
       "doi": "10.1007/978-3-032-38098-2_6",
       "publish_date": "2026-12-02"
+    },
+    {
+      "title": "Agentic AI uncovers conserved cross-tissue protein co-abundance programs inaccessible to single-dataset analysis",
+      "arxiv": "2608.28990",
+      "year": 2026,
+      "status": "published",
+      "slug": "do_organs_share_protein_networks",
+      "draft_date": "2026-12-09",
+      "kind": "new",
+      "primary_query": "do different organs share the same protein networks",
+      "published": false,
+      "publish_date": "2026-12-09"
     }
   ]
 }

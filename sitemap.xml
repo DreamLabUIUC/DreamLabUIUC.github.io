@@ -17,12 +17,12 @@
   </url>
   <url>
     <loc>https://dream.ischool.illinois.edu/preprints.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dream.ischool.illinois.edu/blogs.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -64,6 +64,11 @@
     <loc>https://dream.ischool.illinois.edu/contact.html</loc>
     <lastmod>2026-10-26</lastmod>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html</loc>

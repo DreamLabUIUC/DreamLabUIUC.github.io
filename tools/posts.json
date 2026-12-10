@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/do_organs_share_protein_networks.html",
+    "title": "Do Different Organs Share the Same Protein Networks?",
+    "date": "2026-12-09",
+    "description": "Do different organs share the same protein networks? Across all 231 pairs of 22 human tissues, 176 pairs (76.2%) shared protein co-abundance beyond chance.",
+    "topic": "Agentic AI",
+    "paper": "https://arxiv.org/abs/2608.28990"
+  },
+  {
     "path": "blogs/llm_agents_worse_with_more_tools.html",
     "title": "Why Do LLM Agents Get Worse as You Add More Tools?",
     "date": "2026-12-07",

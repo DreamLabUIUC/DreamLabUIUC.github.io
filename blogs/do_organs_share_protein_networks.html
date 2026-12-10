@@ -1,0 +1,613 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Do Different Organs Share the Same Protein Networks? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Do different organs share the same protein networks? Across all 231 pairs of 22 human tissues, 176 pairs (76.2%) shared protein co-abundance beyond chance.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Do Different Organs Share the Same Protein Networks?">
+    <meta property="og:description" content="Do different organs share the same protein networks? Across all 231 pairs of 22 human tissues, 176 pairs (76.2%) shared protein co-abundance beyond chance.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/do_organs_share_protein_networks/cover.png">
+    <meta property="article:published_time" content="2026-12-09">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Do Different Organs Share the Same Protein Networks?">
+    <meta name="twitter:description" content="Do different organs share the same protein networks? Across all 231 pairs of 22 human tissues, 176 pairs (76.2%) shared protein co-abundance beyond chance.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/do_organs_share_protein_networks/cover.png">
+    <meta name="citation_title" content="Agentic AI uncovers conserved cross-tissue protein co-abundance programs inaccessible to single-dataset analysis">
+    <meta name="citation_author" content="Wu, Dehao">
+    <meta name="citation_author" content="Guan, Runyu">
+    <meta name="citation_author" content="Xie, Qiqi">
+    <meta name="citation_author" content="Li, Yang">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026/11/05">
+    <meta name="citation_journal_title" content="arXiv">
+    <meta name="citation_arxiv_id" content="2608.28990">
+    <meta name="citation_technical_report_number" content="arXiv:2608.28990">
+    <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2608.28990">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.28990">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Do Different Organs Share the Same Protein Networks?",
+          "description": "Do different organs share the same protein networks? Across all 231 pairs of 22 human tissues, 176 pairs (76.2%) shared protein co-abundance beyond chance.",
+          "datePublished": "2026-12-09",
+          "dateModified": "2026-12-09",
+          "url": "https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html",
+          "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html",
+          "image": "https://dream.ischool.illinois.edu/blogs/imgs/do_organs_share_protein_networks/cover.png",
+          "inLanguage": "en",
+          "keywords": ["protein co-abundance network", "cross-tissue proteomics", "conserved co-abundance cluster", "LLM agents for biology", "agentic AI for scientific discovery", "ProteomicsDB", "CPTAC replication", "protein complexes", "branched-chain amino acid degradation", "vanishing white matter disease"],
+          "author": [
+            {"@type": "Person", "name": "Dehao Wu", "url": "https://orcid.org/0009-0008-8209-267X", "identifier": "https://orcid.org/0009-0008-8209-267X", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}},
+            {"@type": "Person", "name": "Runyu Guan", "url": "https://orcid.org/0009-0006-1890-3349", "identifier": "https://orcid.org/0009-0006-1890-3349", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}},
+            {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang", "url": "https://haohanwang.ischool.illinois.edu/", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}}
+          ],
+          "publisher": {"@type": "ResearchOrganization", "@id": "https://dream.ischool.illinois.edu/#lab", "name": "DREAM Lab, UIUC", "url": "https://dream.ischool.illinois.edu/"},
+          "about": [
+            {
+              "@type": "ScholarlyArticle",
+              "name": "Agentic AI uncovers conserved cross-tissue protein co-abundance programs inaccessible to single-dataset analysis",
+              "url": "https://arxiv.org/abs/2608.28990",
+              "identifier": {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2608.28990"},
+              "datePublished": "2026",
+              "publisher": "arXiv",
+              "author": [
+                {"@type": "Person", "name": "Dehao Wu", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}},
+                {"@type": "Person", "name": "Runyu Guan", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}},
+                {"@type": "Person", "name": "Qiqi Xie", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}},
+                {"@type": "Person", "name": "Yang Li", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Michigan"}},
+                {"@type": "Person", "name": "Haohan Wang", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}}
+              ]
+            },
+            {"@type": "Thing", "name": "Protein co-abundance network", "description": "A graph whose nodes are proteins and whose edges join protein pairs whose measured amounts rise and fall together across samples of one tissue."}
+          ],
+          "mentions": [
+            {"@type": "MedicalCondition", "name": "Vanishing white matter disease", "alternateName": "VWM", "sameAs": "https://en.wikipedia.org/wiki/Vanishing_white_matter_disease"},
+            {"@type": "MedicalCondition", "name": "Pelizaeus-Merzbacher-like disease", "sameAs": "https://en.wikipedia.org/wiki/Pelizaeus%E2%80%93Merzbacher_disease"},
+            {"@type": "MedicalCondition", "name": "Hereditary spastic paraplegia", "sameAs": "https://en.wikipedia.org/wiki/Hereditary_spastic_paraplegia"},
+            {"@type": "MedicalCondition", "name": "Maple syrup urine disease", "code": {"@type": "MedicalCode", "code": "E71.0", "codingSystem": "ICD-10"}, "sameAs": "https://en.wikipedia.org/wiki/Maple_syrup_urine_disease"},
+            {"@type": "MedicalCondition", "name": "Isovaleric acidemia", "sameAs": "https://en.wikipedia.org/wiki/Isovaleric_acidemia"},
+            {"@type": "Thing", "name": "EIF2B5", "description": "Gene encoding a subunit of eIF2B; mutations cause vanishing white matter disease"},
+            {"@type": "Thing", "name": "AIMP1", "description": "Gene encoding a component of the multi-aminoacyl-tRNA synthetase complex; mutations cause Pelizaeus-Merzbacher-like disease"},
+            {"@type": "Thing", "name": "CAPN1", "description": "Gene encoding calpain-1; mutations cause hereditary spastic paraplegia type 76"},
+            {"@type": "Dataset", "name": "ProteomicsDB", "url": "https://www.proteomicsdb.org/"},
+            {"@type": "Dataset", "name": "Clinical Proteomic Tumor Analysis Consortium (CPTAC)", "url": "https://proteomics.cancer.gov/programs/cptac"},
+            {"@type": "Dataset", "name": "Human Protein Atlas", "url": "https://www.proteinatlas.org/"},
+            {"@type": "Dataset", "name": "STRING", "url": "https://string-db.org/"},
+            {"@type": "SoftwareSourceCode", "name": "Protein Co-Abundance Agent", "codeRepository": "https://github.com/jacob20030316-crypto/Protein_Co_Abundance_Agent"}
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "DREAM Lab", "item": "https://dream.ischool.illinois.edu/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://dream.ischool.illinois.edu/blogs.html"},
+            {"@type": "ListItem", "position": 3, "name": "Do Different Organs Share the Same Protein Networks?", "item": "https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {"@type": "Question", "name": "Do different organs share the same protein networks?", "acceptedAnswer": {"@type": "Answer", "text": "Largely yes, at the level of groups of co-abundant proteins. In our 2026 preprint, an LLM-agent framework compared all 231 pairs of 22 human tissues and sample groups from ProteomicsDB and found that 176 pairs (76.2%) shared significantly more co-abundance edges than degree-preserving random networks. Community detection recovered 1,825 conserved co-abundance clusters in 216 of the 231 pairs, with a median of 7 clusters per pair."}},
+            {"@type": "Question", "name": "What is a protein co-abundance network?", "acceptedAnswer": {"@type": "Answer", "text": "It is a graph in which nodes are proteins and an edge joins two proteins whose measured amounts rise and fall together across samples of the same tissue. In this study an edge required at least 10 samples measuring both proteins, a Pearson correlation of at least 0.8 in absolute value, and a Benjamini-Hochberg adjusted q value below 0.05. Co-abundance is a statistical relationship, not evidence that two proteins physically touch."}},
+            {"@type": "Question", "name": "Do anatomically unrelated organs share protein co-abundance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Colon and lung, which have no direct anatomical or functional connection, shared 8.2 times more co-abundance edges than expected by chance, close to the 8.6-fold sharing of the adjacent colon and rectum. Brain and ovary shared 6.7-fold and kidney and myometrium 4.0-fold. Which clusters two tissues share was only weakly associated with how similar their mean protein abundances are (Spearman rho = 0.27 across the 231 pairs)."}},
+            {"@type": "Question", "name": "Can a disease be studied outside the affected organ?", "acceptedAnswer": {"@type": "Answer", "text": "This work suggests where to look, not that it works. A conserved 23-protein cluster shared by liver and bone marrow contained AIMP1, CAPN1 and EIF2B5, three genes that independently cause inherited white matter disorders of the brain. The paper proposes that their convergence may reflect the GCN2-eIF2-alpha-eIF2B integrated stress response, a hypothesis that still needs experimental testing; co-abundance alone does not establish physical interaction, causal regulation or communication between tissues."}},
+            {"@type": "Question", "name": "Did the shared clusters replicate in independent data?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Cluster membership was held fixed and tested in 571 tumour-adjacent normal tissue samples from CPTAC covering kidney, lung, ovary, colon and liver. Of 793 testable clusters, 379 replicated in at least one tissue, and of the 88 clusters testable in both of their tissues, 44 replicated in both. Replication tracked discovery strength: 66% of clusters in the strongest quartile replicated against 38% in the weakest."}}
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Do Different Organs Share the Same Protein Networks?</h1>
+                <p>An LLM-agent framework compared every pair of 22 human tissues and found 1,825 conserved
+                    protein co-abundance clusters &mdash; most pairs shared more than chance, including organs
+                    with no anatomical connection.</p>
+                <p style="font-size:0.9em">
+                    By <a href="https://orcid.org/0009-0008-8209-267X">Dehao Wu</a>,
+                    <a href="https://orcid.org/0009-0006-1890-3349">Runyu Guan</a>,
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-12-09">December 9, 2026</time> &middot;
+                    About our arXiv preprint
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2608.28990" class="button">Paper</a></li>
+                    <li><a href="https://github.com/jacob20030316-crypto/Protein_Co_Abundance_Agent" class="button alt">Code</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In &ldquo;Agentic AI uncovers conserved cross-tissue protein co-abundance programs
+                        inaccessible to single-dataset analysis&rdquo; (Dehao Wu, Runyu Guan, Qiqi Xie, Yang Li and
+                        Haohan Wang; University of Illinois Urbana-Champaign and University of Michigan; arXiv
+                        preprint 2608.28990, 2026), an LLM-agent framework compared all 231 pairs of 22 human
+                        tissues and sample groups from ProteomicsDB and found 1,825 conserved protein co-abundance
+                        clusters in 216 of those pairs (93.5%), a median of 7 per pair.</li>
+                    <li>176 of the 231 tissue pairs (76.2%) shared significantly more co-abundance edges than
+                        degree-preserving random networks (Benjamini-Hochberg q &lt; 0.05, 10,000 randomizations).
+                        Colon and lung, organs with no direct anatomical or functional connection, shared 8.2 times
+                        more edges than expected, close to the 8.6-fold sharing of adjacent colon and rectum.</li>
+                    <li>Which clusters two tissues share is only weakly associated with how similar their protein
+                        levels are (Spearman rho = 0.27 across the 231 pairs): brain&ndash;lung and autonomic nervous
+                        system&ndash;bone had nearly identical mean-abundance correlations (0.794 and 0.806) yet
+                        shared 20 and 2 conserved clusters.</li>
+                    <li>Protein pairs inside the clusters were 5.0 times more often high-confidence STRING
+                        interactions and 3.7 and 6.9 times more often co-complex members in hu.MAP 3.0 and CORUM than
+                        degree-matched random sets, and 379 of 793 testable clusters replicated in 571
+                        tumour-adjacent normal samples from CPTAC.</li>
+                </ul>
+            </div>
+
+            <p style="font-size:0.9em"><strong>Note for patients and families:</strong> this is early computational
+                research on tissue samples, not a test, a diagnosis or a treatment. The disease genes discussed below
+                appear here because their protein levels move together in two tissues, which is a starting point for
+                laboratory work and nothing more. Anyone with questions about an inherited white matter disorder or a
+                metabolic disorder should ask a clinical geneticist or neurologist.</p>
+
+            <section>
+                <h2>Why ask whether different organs share the same protein networks?</h2>
+                <p>Proteins do not work alone. Inside a tissue, the ones that take part in the same process tend to
+                    rise and fall together across people, and that pattern &mdash; co-abundance &mdash; is a reliable
+                    hint that they belong to the same complex or pathway. The open question is whether those groups
+                    are a property of each organ or something organs have in common. Our answer, from an exhaustive
+                    comparison, is that different organs share the same protein networks far more often than not:
+                    across all 231 pairs of 22 human tissues and sample groups, 176 pairs (76.2%) shared more
+                    co-abundance than chance, and 216 pairs shared at least one conserved cluster.</p>
+                <p>That matters because disease-relevant protein changes are not always confined to the organ where
+                    the disease begins. If a group of proteins implicated in a brain disorder also moves together in
+                    an accessible tissue such as blood or bone marrow, that tissue becomes a place to study the same
+                    program. Until now, cross-tissue proteomic studies chose their tissue pair from prior biological
+                    knowledge, so most of the 231 possible comparisons had never been made. The obstacle was
+                    practical: hundreds of pairs, thousands of candidate clusters, and each cluster needing to be read
+                    against expression atlases, interaction and complex databases, pathway annotations, disease
+                    catalogues and the primary literature.</p>
+                <figure>
+                    <img src="imgs/do_organs_share_protein_networks/cover.png" alt="Bar chart of how many times more co-abundance edges four tissue pairs share than expected by chance: colon and rectum 8.6-fold, colon and lung 8.2-fold, brain and ovary 6.7-fold, kidney and myometrium 4.0-fold, with the headline that 176 of 231 tissue pairs share protein co-abundance beyond chance" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Shared co-abundance relative to degree-preserving random
+                        networks. Colon and lung, with no direct anatomical connection, share almost as much as
+                        adjacent colon and rectum. Numbers from Section 3.1 of the paper.</figcaption>
+                </figure>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Protein co-abundance</strong></dt>
+                    <dd>Two proteins are co-abundant in a tissue when their measured amounts rise and fall together
+                        across samples of that tissue.</dd>
+                    <dt><strong>Protein co-abundance network</strong></dt>
+                    <dd>A graph whose nodes are proteins and whose edges join co-abundant pairs; here an edge needed
+                        at least 10 samples measuring both proteins, a Pearson correlation of at least 0.8 in absolute
+                        value, and a Benjamini-Hochberg adjusted q value below 0.05.</dd>
+                    <dt><strong>Consensus network of a tissue pair</strong></dt>
+                    <dd>The network keeping only edges present and positive in both tissues, each weighted by the
+                        weaker of the two correlations, with housekeeping genes and unannotated proteins removed.</dd>
+                    <dt><strong>Conserved co-abundance cluster</strong></dt>
+                    <dd>A group of 5 to 50 proteins that forms a dense community of a pair's consensus network
+                        (Leiden algorithm, resolution 1) and whose shared within-cluster edges exceed a
+                        degree-matched label permutation distribution (10,000 permutations, q &lt; 0.05).</dd>
+                    <dt><strong>iBAQ</strong></dt>
+                    <dd>Intensity-based absolute quantification, the mass-spectrometry measure of protein amount used
+                        in the input data.</dd>
+                    <dt><strong>ProteomicsDB</strong></dt>
+                    <dd>A public resource of sample-level human proteomic measurements; it holds 45 tissues and body
+                        fluids, of which 22 had enough samples here to build a co-abundance network.</dd>
+                    <dt><strong>CPTAC</strong></dt>
+                    <dd>The Clinical Proteomic Tumor Analysis Consortium, whose tumour studies also profile
+                        tumour-adjacent normal tissue; those normal proteomes served as the independent replication
+                        data.</dd>
+                </dl>
+
+                <h2>How can AI agents compare every pair of tissues?</h2>
+                <p>The framework assigns four agent roles, each owning one stage and the tools that stage needs. The
+                    Code Agent reads each tissue's sample-by-protein abundance matrix, builds its co-abundance network
+                    and checks the network's quality. The Analysis Agent builds the consensus network of each tissue
+                    pair and finds its conserved clusters. The Knowledge Agent retrieves the evidence for each
+                    cluster: Human Protein Atlas annotations including immunohistochemistry in the matching normal
+                    tissues, hu.MAP 3.0 complexes containing at least two cluster members, STRING interactions with a
+                    combined score of at least 700, STRING functional enrichment, Gene Ontology and KEGG enrichment,
+                    and web search results. The Research Agent then reads all of that, together with each member
+                    gene's function from MyGene.info, its disease associations in Open Targets and its publication
+                    count in Europe PMC, infers what the cluster does, weighs alternative explanations such as cell
+                    composition or blood-derived proteins, judges novelty and proposes mechanistic hypotheses.</p>
+                <p>Two design choices keep the output checkable at this scale. All evidence is retrieved through
+                    tools rather than recalled by the model, and every conclusion cites the evidence entries behind
+                    it; when a report lacks required content or cites evidence that was not retrieved, the specific
+                    problem is returned to the agent, which revises and resubmits. The Code and Analysis Agents run on
+                    gpt-4.1; the Knowledge and Research Agents run on gpt-5.6-sol.</p>
+                <figure>
+                    <img src="imgs/do_organs_share_protein_networks/figure1.png" alt="Four-stage diagram of the LLM-agent framework: Code Agent builds a co-abundance network per tissue from ProteomicsDB, Analysis Agent builds each pair's consensus network and finds conserved clusters, Knowledge Agent retrieves atlas, interaction, complex, pathway and literature evidence, Research Agent infers function and proposes cited hypotheses" style="max-width:100%"/>
+                    <figcaption class="figure-caption">The four agent roles and the stage each one owns, from
+                        sample-level proteomes to evidence-cited hypotheses.</figcaption>
+                </figure>
+
+                <h2>Which organ pairs share protein co-abundance?</h2>
+                <p>For every pair, the framework counted the positive co-abundance edges present in both networks and
+                    compared that count with degree-preserving rewired networks, in which every protein keeps its
+                    number of connections. Over 10,000 randomizations, 176 of 231 pairs (76.2%) shared significantly
+                    more edges than chance, and 66 pairs exceeded twice their expected overlap.</p>
+                <table>
+                    <thead>
+                        <tr><th>Tissue pair</th><th>Shared edges vs expected</th><th>Anatomically connected?</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Colon &ndash; rectum</td><td>163 vs 19 (8.6&times;)</td><td>Yes, adjacent intestinal segments</td></tr>
+                        <tr><td>Colon &ndash; lung</td><td>8.2&times;</td><td>No direct anatomical or functional connection</td></tr>
+                        <tr><td>Brain &ndash; ovary</td><td>6.7&times;</td><td>No</td></tr>
+                        <tr><td>Kidney &ndash; myometrium</td><td>4.0&times;</td><td>No</td></tr>
+                    </tbody>
+                </table>
+                <p>Sharing was also broad rather than concentrated in a few hubs. Counting, for each tissue, how many
+                    of the other 21 share at least one conserved cluster with it, eight tissues or sample groups
+                    &mdash; bone, bone marrow, brain, kidney, lung, rectum, testis and uterine cervix &mdash; shared
+                    clusters with all 21 others, and breast, the least connected, still shared with 16.</p>
+                <p>The more striking result is what cluster sharing is <em>not</em> explained by. Mean-abundance
+                    similarity &mdash; the Pearson correlation of average protein levels between two tissues &mdash;
+                    was high for most pairs (median r = 0.75), but across the 231 pairs it was only weakly correlated
+                    with the number of shared clusters (Spearman rho = 0.27). Brain&ndash;lung and autonomic nervous
+                    system&ndash;bone illustrate the gap: their mean-abundance correlations are nearly identical,
+                    0.794 and 0.806, yet the first pair shares 20 conserved clusters and the second only 2. Picking
+                    tissue pairs in advance by how similar they look would therefore miss much of this structure.</p>
+                <figure>
+                    <img src="imgs/do_organs_share_protein_networks/figure2.png" alt="Comparison of two tissue pairs with nearly identical mean-abundance similarity: brain and lung at correlation 0.794 share 20 conserved co-abundance clusters while autonomic nervous system and bone at correlation 0.806 share only 2" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Similar average protein levels, very different shared
+                        structure. Across all 231 pairs the two measures correlate only weakly (Spearman rho =
+                        0.27).</figcaption>
+                </figure>
+
+                <h2>Do the shared clusters hold up in independent data?</h2>
+                <p>Two checks addressed the obvious worry that clusters found in one resource reflect that resource's
+                    batches, laboratories or processing. First, against degree-matched random protein sets, pairs
+                    inside the clusters were 5.0 times more often high-confidence STRING interactions and 3.7 and 6.9
+                    times more often co-complex members in hu.MAP 3.0 and CORUM (P &le; 10<sup>-4</sup> for all three,
+                    10,000 draws). This was not the work of a few large complexes: the 10% of clusters holding the most
+                    known pairs accounted for 55%, 53% and 70% of them, and the remaining clusters were still enriched
+                    3.0-, 2.4- and 2.8-fold.</p>
+                <p>Second, cluster membership was held fixed and tested in tumour-adjacent normal tissue proteomes
+                    from CPTAC &mdash; kidney, lung, ovary, colon and liver, 571 samples from different individuals
+                    and laboratories, generated with different quantification workflows. No clusters were searched for
+                    in the new data.</p>
+                <table>
+                    <thead>
+                        <tr><th>Replication test in CPTAC</th><th>Result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Testable clusters (&ge;5 members quantified in &ge;80% of samples)</td><td>793</td></tr>
+                        <tr><td>Replicated in at least one tissue (permutation q &lt; 0.05)</td><td>379</td></tr>
+                        <tr><td>Clusters testable in both of their tissues</td><td>88</td></tr>
+                        <tr><td>Of those, replicated in both tissues</td><td>44</td></tr>
+                        <tr><td>Replication rate, weakest discovery quartile (1.7&ndash;4.8&times; expected edges)</td><td>38%</td></tr>
+                        <tr><td>Replication rate, strongest discovery quartile (13&ndash;185&times;)</td><td>66%</td></tr>
+                    </tbody>
+                </table>
+                <p>The gradient is the useful part: how strongly a cluster beat its permutation expectation at
+                    discovery predicts whether it reappears elsewhere, which gives a practical rule for choosing
+                    candidates to follow up. The liver cohort, which replicated least overall, shows it sharply: 69 of
+                    its 166 tested clusters fell in the weakest quartile and only 10% of those replicated, against 78%
+                    of those in the strongest.</p>
+                <figure>
+                    <img src="imgs/do_organs_share_protein_networks/figure3.png" alt="Two panels: left, 379 of 793 testable clusters replicated in at least one CPTAC tissue and 44 of 88 clusters testable in both tissues replicated in both; right, replication rate rises from 38 percent in the weakest discovery quartile to 66 percent in the strongest" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Replication in independent CPTAC normal tissue proteomes, and
+                        how it rises with the strength of the evidence at discovery.</figcaption>
+                </figure>
+
+                <h2>What is inside a conserved co-abundance cluster?</h2>
+                <p>Two LLM agents, Claude Code and Codex, independently assigned each of the 1,825 clusters a
+                    principal biological theme from its member proteins and their annotations and grouped the themes
+                    into 12 functional categories; disagreements were resolved by manual review. Four categories
+                    account for 63% of all clusters: gene expression and RNA processing (18.2%), protein synthesis and
+                    proteostasis (18.0%), membrane trafficking and secretion (14.7%), and cytoskeleton, adhesion and
+                    contractility (12.4%). Metabolism and energy production accounts for 8.6%, and each remaining
+                    category for less than 5%.</p>
+                <p>The mix a tissue shares tracks its physiology. DNA maintenance and cell proliferation make up
+                    12.3% of the clusters colon shares, against 4.9% across all clusters. Cerebrospinal fluid has the
+                    highest shares of extracellular matrix (18.6%) and plasma proteins (17.6%), categories that are
+                    only 3.0% and 2.8% overall. Metabolism accounts for 22.5% of the clusters heart shares and 17.1%
+                    of prostate's, the two highest.</p>
+                <p>One of those metabolic clusters is a good test of whether the method recovers real biology.
+                    Prostate and kidney share a conserved 34-protein cluster spanning the branched-chain amino acid
+                    degradation pathway. It contains BCKDHA and DBT, subunits of the branched-chain
+                    &alpha;-keto acid dehydrogenase complex that performs the irreversible oxidative decarboxylation
+                    shared by all three branched-chain amino acids, together with the downstream enzymes of each
+                    branch: IVD for leucine, ACADSB and ACAT1 for isoleucine, ECHS1 and ALDH6A1 for valine.
+                    Immunohistochemistry in the Human Protein Atlas detected 32 of the 34 members in kidney and 29 in
+                    prostate, and the Research Agent ruled out blood-derived proteins as the source, since only one
+                    member is annotated as secreted. In the independent CPTAC kidney cohort, the cluster's 31 measured
+                    members had a mean Spearman correlation of 0.56, against a mean of 0.02 and a maximum of 0.25
+                    across its 10,000 matched random sets.</p>
+                <table>
+                    <thead>
+                        <tr><th>Source</th><th>Term</th><th>Members</th><th>Fold enrichment</th><th>q</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>GO:BP</td><td>Organic acid catabolic process</td><td>12</td><td>9.8</td><td>7.2&times;10<sup>-6</sup></td></tr>
+                        <tr><td>GO:BP</td><td>Branched-chain amino acid catabolic process</td><td>7</td><td>25.5</td><td>2.0&times;10<sup>-5</sup></td></tr>
+                        <tr><td>GO:BP</td><td>Small molecule catabolic process</td><td>13</td><td>7.1</td><td>5.0&times;10<sup>-5</sup></td></tr>
+                        <tr><td>KEGG</td><td>Valine, leucine and isoleucine degradation</td><td>8</td><td>14.6</td><td>1.5&times;10<sup>-4</sup></td></tr>
+                        <tr><td>GO:BP</td><td>Amino acid catabolic process</td><td>8</td><td>12.6</td><td>4.0&times;10<sup>-4</sup></td></tr>
+                    </tbody>
+                </table>
+                <p>Enrichment of the 34-protein prostate&ndash;kidney cluster, with the pair's consensus network as
+                    background. Inherited defects in several of these enzymes cause disorders of branched-chain amino
+                    acid metabolism, including maple syrup urine disease (BCKDHA, DBT), isovaleric acidemia (IVD) and
+                    &beta;-ketothiolase deficiency (ACAT1), so the cluster brings a set of disease genes together on
+                    co-abundance alone.</p>
+
+                <h2>Can a disease be studied outside the affected organ?</h2>
+                <p>The clearest example of a hypothesis this comparison can generate comes from a conserved
+                    23-protein cluster shared by liver and bone marrow. It has two coherent halves: a
+                    thioredoxin-mediated redox group (protein-disulfide reductase activity was the most distinctive
+                    molecular-function signal, q = 2.6&times;10<sup>-3</sup>, driven by TXN, TXNDC17 and TMX1) and a
+                    methionine salvage and polyamine group, which STRING picks up as a methionine de novo and salvage
+                    annotation (FDR = 0.0022) linking TXN with spermine synthase (SMS) and methylthioadenosine
+                    phosphorylase (MTAP) &mdash; the highest-confidence pair in the cluster, STRING combined score
+                    986.</p>
+                <p>What makes it interesting is that current databases do not record this group as a unit. STRING
+                    has only three high-confidence interactions among the 253 possible protein pairs, and no
+                    hu.MAP 3.0 complex covers the cluster, yet 21 of the 23 members were detected in liver or bone
+                    marrow in the Human Protein Atlas. And three members &mdash; AIMP1, CAPN1 and EIF2B5 &mdash; each
+                    independently cause an inherited white matter disease: Pelizaeus-Merzbacher-like disease,
+                    hereditary spastic paraplegia type 76 and vanishing white matter disease respectively. All three
+                    sit in the 383-gene ataxia and ataxia-overlap panel compiled by the Ataxia Global Initiative,
+                    without a shared molecular basis for their convergence on white matter pathology.</p>
+                <p>From that evidence the Research Agent proposed a candidate mechanism. AIMP1 and EIF2B5 both act in
+                    the GCN2&ndash;eIF2&alpha;&ndash;eIF2B integrated stress response axis; EIF2B5 dysfunction in
+                    vanishing white matter deregulates that response in white matter astrocytes, a phenotype
+                    reversible by eIF2B restoration, and AIMP1 connects upstream to the same axis through GCN2, a
+                    nutrient-sensing kinase whose eIF2&alpha; phosphorylation activity is needed for central nervous
+                    system remyelination. The same axis regulates proteostasis in bone marrow hematopoietic stem
+                    cells, which offers a reason why this checkpoint surfaces as a liver&ndash;bone marrow signal. The
+                    co-abundance of CAPN1 with the other two suggests calpain-1 may take part in the same process.
+                    None of this is demonstrated here; the point is that an exhaustive comparison produced a specific,
+                    testable hypothesis about brain pathology from two tissues that are not the brain.</p>
+
+                <h2>How does this compare with other cross-tissue network studies?</h2>
+                <p>Co-abundance as a signal of function is well established, and several groups have mapped it. Our
+                    contribution is the exhaustive, per-pair comparison and the agent layer that interprets every
+                    cluster against retrieved evidence; the work below sets the context and, in places, reaches
+                    conclusions worth reading alongside ours.</p>
+                <ul>
+                    <li><strong>&ldquo;A tissue-specific atlas of protein-protein associations enables prioritization
+                        of candidate disease genes&rdquo;</strong> (Dennis Laman Trip, Marc van Oostrum and
+                        colleagues, with Pedro Beltrao;
+                        <em>Nature Biotechnology</em> 44, 2026;
+                        <a href="https://doi.org/10.1038/s41587-025-02659-z">doi:10.1038/s41587-025-02659-z</a>) is the
+                        closest protein-level work. From 7,811 proteomic samples across 11 human tissues it builds an
+                        atlas of tissue-specific protein associations, recovers known complexes and cellular
+                        organisation, and reports that interactions of stable complexes are well preserved across
+                        tissues while over 25% of associations are tissue specific &mdash; of which fewer than 7% are
+                        explained by differences in gene expression. That conclusion and ours agree on the central
+                        point, that shared and tissue-specific protein associations are not reducible to expression
+                        levels. The two differ in scope: their atlas characterises associations per tissue and
+                        prioritises disease genes (they build a brain network for schizophrenia-related genes), while
+                        ours asks, for every one of 231 pairs, which clusters the two tissues have in common.</li>
+                    <li><strong>&ldquo;Co-regulation map of the human proteome enables identification of protein
+                        functions&rdquo;</strong> (Georg Kustatscher, Piotr Grabowski, Juri Rappsilber and colleagues;
+                        <em>Nature Biotechnology</em> 37, 2019;
+                        <a href="https://doi.org/10.1038/s41587-019-0298-5">doi:10.1038/s41587-019-0298-5</a>) is the
+                        reason this whole approach is credible. Measuring 10,323 human proteins across 294 biological
+                        perturbations and applying treeClust to ProteomeHD, it showed that co-regulation captures
+                        relationships between proteins that neither physically interact nor colocalise &mdash; the
+                        co-regulation of PEX11&beta; with mitochondrial respiration factors led the authors to an
+                        organelle interface between peroxisomes and mitochondria. It pools samples from many
+                        conditions into one map, which is exactly what leaves open which relationships each pair of
+                        tissues shares.</li>
+                    <li><strong>&ldquo;Sharing and Specificity of Co-expression Networks across 35 Human
+                        Tissues&rdquo;</strong> (Emma Pierson, Daphne Koller, Alexis Battle, Sara Mostafavi and the
+                        GTEx Consortium; <em>PLoS Computational Biology</em> 11(5):e1004220, 2015;
+                        <a href="https://doi.org/10.1371/journal.pcbi.1004220">doi:10.1371/journal.pcbi.1004220</a>)
+                        asked our question a decade earlier at the transcript level. Facing few samples per tissue,
+                        their GNAT algorithm shares data between related tissues using a tissue hierarchy, and finds
+                        that tissue-specific transcription factors act as hubs connecting to tissue-specific genes.
+                        The design difference is instructive: GNAT borrows strength across related tissues by
+                        construction, whereas our networks are built independently per tissue, so sharing is an
+                        outcome rather than a modelling assumption.</li>
+                    <li><strong>&ldquo;Gene communities in co-expression networks across different tissues&rdquo;</strong>
+                        (Madison Russell, Alber Aqil, Marie Saitou, Omer Gokcumen and Naoki Masuda;
+                        <em>PLoS Computational Biology</em> 19(11):e1011616, 2023;
+                        <a href="https://doi.org/10.1371/journal.pcbi.1011616">doi:10.1371/journal.pcbi.1011616</a>)
+                        treats tissues as layers of a multilayer network and develops community detection with a
+                        correlation-matrix input and an appropriate null model, recovering five groups of similarly
+                        co-expressed genes across four exocrine gland tissues. It is the methodological cousin of our
+                        clustering step, at transcript level and on a handful of tissues rather than every pair.</li>
+                    <li><strong>&ldquo;A plasma proteomics-based candidate biomarker panel predictive of amyotrophic
+                        lateral sclerosis&rdquo;</strong> (Ruth Chia, Ruin Moaddel and colleagues;
+                        <em>Nature Medicine</em> 31, 3440&ndash;3450, 2025;
+                        <a href="https://doi.org/10.1038/s41591-025-03890-6">doi:10.1038/s41591-025-03890-6</a>) shows
+                        why cross-tissue structure is worth mapping. Using the Olink Explore 3072 platform, 33
+                        proteins were differentially abundant in plasma from 183 patients with ALS versus 309
+                        controls, replicated in an independent cohort of 48 patients and 75 controls. The disease
+                        starts in motor neurons, yet a usable protein signal is measurable in blood &mdash; the kind
+                        of relationship an exhaustive cross-tissue map is meant to help find in advance.</li>
+                    <li><strong>&ldquo;BioDisco: Multi-agent hypothesis generation with dual-mode evidence, iterative
+                        feedback and temporal evaluation&rdquo;</strong> (Yujing Ke, Kevin George, Kathan Pandya,
+                        David Blumenthal, Maximilian Sprang, Gerrit Gro&szlig;mann, Sebastian Vollmer and
+                        David Antony Selby; <em>IJCAI 2026</em>, pages 6761&ndash;6769;
+                        <a href="https://arxiv.org/abs/2508.01285">arXiv:2508.01285</a>) is the closest agentic
+                        comparison. It grounds LLM hypothesis generation in biomedical knowledge graphs and automated
+                        literature retrieval, adds an internal scoring and feedback loop, and evaluates the results
+                        with temporal and human studies and a Bradley-Terry paired comparison model, reporting better
+                        novelty and significance than ablated configurations and generalist biomedical agents. The
+                        division of labour differs from ours: BioDisco generates and scores hypotheses from existing
+                        knowledge, while our agents run the primary data analysis first &mdash; building networks,
+                        detecting clusters, testing them &mdash; and hypothesise about structure they computed
+                        themselves.</li>
+                </ul>
+
+                <h2>What this does not show</h2>
+                <p>Co-abundance is a correlation. As the paper states plainly, it does not establish physical
+                    interaction, causal regulation or direct communication between tissues, and the mechanistic
+                    hypotheses &mdash; including the liver&ndash;bone marrow integrated stress response story &mdash;
+                    are candidates for experiments, not results.</p>
+                <p>The inputs bound the conclusions. Only 22 of the 45 tissues and body fluids in ProteomicsDB had
+                    enough samples to build a network, so tissues of real interest are missing. Samples of the same
+                    tissue come from different studies and measure different protein sets, so each correlation rests
+                    on the subset of samples measuring both proteins. Housekeeping genes and unannotated proteins were
+                    removed, and the thresholds &mdash; at least 10 shared samples, |r| &ge; 0.8, communities of 5 to
+                    50 proteins &mdash; decide what counts as a cluster at all.</p>
+                <p>Replication is partial rather than complete. Only 793 of the 1,825 clusters were testable in
+                    CPTAC, and 379 of those replicated in at least one tissue, so for most clusters the question is
+                    either open or unanswered; the replication cohorts are also tumour-adjacent normal tissue, not
+                    healthy donors. Finally, the interpretation layer depends on the databases queried and on the
+                    models used (gpt-4.1, gpt-5.6-sol, with Claude Code and Codex for the thematic grouping), and the
+                    paper reports no benchmark of agent annotation accuracy against expert curation. This is an arXiv
+                    preprint and has not yet been peer reviewed.</p>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Do different organs share the same protein networks?</h3>
+                <p>Largely yes, at the level of groups of co-abundant proteins. In our 2026 preprint, an LLM-agent
+                    framework compared all 231 pairs of 22 human tissues and sample groups from ProteomicsDB and found
+                    that 176 pairs (76.2%) shared significantly more co-abundance edges than degree-preserving random
+                    networks. Community detection recovered 1,825 conserved co-abundance clusters in 216 of the 231
+                    pairs, with a median of 7 clusters per pair.</p>
+                <h3>What is a protein co-abundance network?</h3>
+                <p>It is a graph in which nodes are proteins and an edge joins two proteins whose measured amounts
+                    rise and fall together across samples of the same tissue. In this study an edge required at least
+                    10 samples measuring both proteins, a Pearson correlation of at least 0.8 in absolute value, and a
+                    Benjamini-Hochberg adjusted q value below 0.05. Co-abundance is a statistical relationship, not
+                    evidence that two proteins physically touch.</p>
+                <h3>Do anatomically unrelated organs share protein co-abundance?</h3>
+                <p>Yes. Colon and lung, which have no direct anatomical or functional connection, shared 8.2 times
+                    more co-abundance edges than expected by chance, close to the 8.6-fold sharing of the adjacent
+                    colon and rectum. Brain and ovary shared 6.7-fold and kidney and myometrium 4.0-fold. Which
+                    clusters two tissues share was only weakly associated with how similar their mean protein
+                    abundances are (Spearman rho = 0.27 across the 231 pairs).</p>
+                <h3>Can a disease be studied outside the affected organ?</h3>
+                <p>This work suggests where to look, not that it works. A conserved 23-protein cluster shared by
+                    liver and bone marrow contained AIMP1, CAPN1 and EIF2B5, three genes that independently cause
+                    inherited white matter disorders of the brain. The paper proposes that their convergence may
+                    reflect the GCN2&ndash;eIF2&alpha;&ndash;eIF2B integrated stress response, a hypothesis that still
+                    needs experimental testing; co-abundance alone does not establish physical interaction, causal
+                    regulation or communication between tissues.</p>
+                <h3>Did the shared clusters replicate in independent data?</h3>
+                <p>Partly. Cluster membership was held fixed and tested in 571 tumour-adjacent normal tissue samples
+                    from CPTAC covering kidney, lung, ovary, colon and liver. Of 793 testable clusters, 379 replicated
+                    in at least one tissue, and of the 88 clusters testable in both of their tissues, 44 replicated in
+                    both. Replication tracked discovery strength: 66% of clusters in the strongest quartile replicated
+                    against 38% in the weakest.</p>
+
+                <h2>References</h2>
+                <ol style="font-size:0.9em">
+                    <li>Wu D, Guan R, Xie Q, Li Y, Wang H. Agentic AI uncovers conserved cross-tissue protein
+                        co-abundance programs inaccessible to single-dataset analysis. <em>arXiv</em> preprint
+                        arXiv:2608.28990 (2026). <a href="https://arxiv.org/abs/2608.28990">arXiv:2608.28990</a></li>
+                    <li>Laman Trip DS, van Oostrum M, Memon D, et al. A tissue-specific atlas of protein-protein
+                        associations enables prioritization of candidate disease genes. <em>Nature Biotechnology</em>
+                        44 (2026). <a href="https://doi.org/10.1038/s41587-025-02659-z">doi:10.1038/s41587-025-02659-z</a></li>
+                    <li>Kustatscher G, Grabowski P, Schrader TA, Passmore JB, Schrader M, Rappsilber J. Co-regulation
+                        map of the human proteome enables identification of protein functions. <em>Nature
+                        Biotechnology</em> 37, 1361&ndash;1371 (2019).
+                        <a href="https://doi.org/10.1038/s41587-019-0298-5">doi:10.1038/s41587-019-0298-5</a></li>
+                    <li>Pierson E, GTEx Consortium, Koller D, Battle A, Mostafavi S. Sharing and specificity of
+                        co-expression networks across 35 human tissues. <em>PLoS Computational Biology</em>
+                        11(5), e1004220 (2015).
+                        <a href="https://doi.org/10.1371/journal.pcbi.1004220">doi:10.1371/journal.pcbi.1004220</a></li>
+                    <li>Russell M, Aqil A, Saitou M, Gokcumen O, Masuda N. Gene communities in co-expression networks
+                        across different tissues. <em>PLoS Computational Biology</em> 19(11), e1011616 (2023).
+                        <a href="https://doi.org/10.1371/journal.pcbi.1011616">doi:10.1371/journal.pcbi.1011616</a></li>
+                    <li>Chia R, Moaddel R, Kwan JY, et al. A plasma proteomics-based candidate biomarker panel
+                        predictive of amyotrophic lateral sclerosis. <em>Nature Medicine</em> 31, 3440&ndash;3450
+                        (2025). <a href="https://doi.org/10.1038/s41591-025-03890-6">doi:10.1038/s41591-025-03890-6</a></li>
+                    <li>Ke Y, George K, Pandya K, Blumenthal D, Sprang M, Gro&szlig;mann G, Vollmer S, Selby DA.
+                        BioDisco: Multi-agent hypothesis generation with dual-mode evidence, iterative feedback and
+                        temporal evaluation. <em>Proceedings of IJCAI 2026</em>, 6761&ndash;6769.
+                        <a href="https://arxiv.org/abs/2508.01285">arXiv:2508.01285</a></li>
+                </ol>
+
+                <h2>Citation</h2>
+<pre><code>@article{wu2026crosstissue,
+  title   = { Agentic AI uncovers conserved cross-tissue protein co-abundance programs inaccessible to single-dataset analysis },
+  author  = { Wu, Dehao and Guan, Runyu and Xie, Qiqi and Li, Yang and Wang, Haohan },
+  journal = { arXiv preprint arXiv:2608.28990 },
+  year    = { 2026 }
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="ai_agents_gene_expression_analysis.html">Can AI agents analyze gene expression data
+                        like experts? GenoMAS, GenoTEX and SCTA on transcriptomic pipelines</a></li>
+                    <li><a href="what_is_personalized_regression.html">What is personalized regression? Estimating
+                        patient-specific genetic effects</a></li>
+                    <li><a href="alzheimers_epilepsy_genetic_link.html">Is there a genetic link between Alzheimer's
+                        and epilepsy? Disease programs that cross diagnostic boundaries</a></li>
+                    <li><a href="https://haohanwang.ischool.illinois.edu/research/agentic-ai-genomics.html">Agentic AI
+                        for genomics: research overview by Haohan Wang</a></li>
+                    <li><a href="https://haohanwang.ischool.illinois.edu/blog/will-ai-replace-scientists-human-ai-collaboration.html">Will
+                        AI replace scientists? An essay by Haohan Wang on where human&ndash;AI collaboration pays
+                        off</a></li>
+                    <li><a href="../preprints.html">All DREAM Lab preprints</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>
