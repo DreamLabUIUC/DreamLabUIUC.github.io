@@ -249,7 +249,7 @@
       "note": "Requested by the author on 2026-10-14 in place of the scheduled pick; framed around recursive self-improvement (RSI)."
     },
     {
-      "title": "GenoMAS: A Multi-Agent Framework for Scientific Discovery via Code-Driven Gene Expression Analysis",
+      "title": "GenoMAS: Guided Multi-Agent Programming for Scientific Discovery from Genomic Data",
       "arxiv": "2507.21035",
       "year": 2026,
       "status": "published",
@@ -259,7 +259,8 @@
       "slug": "ai_agents_gene_expression_analysis",
       "draft_date": "2026-10-16",
       "primary_query": "can AI agents analyze gene expression data",
-      "publish_date": "2026-10-16"
+      "publish_date": "2026-10-16",
+      "alt_title": "GenoMAS: A Multi-Agent Framework for Scientific Discovery via Code-Driven Gene Expression Analysis"
     },
     {
       "title": "SCTA: An Agentic Framework for Stable and Interpretable Target Gene Discovery from Single-Cell RNA Sequencing",
