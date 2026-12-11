@@ -1,0 +1,447 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>How Do You Distill a Self-Supervised Model Without Labels? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="How Do You Distill a Self-Supervised Model Without Labels?">
+    <meta property="og:description" content="To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/distill_self_supervised_model_without_labels/cover.png">
+    <meta property="article:published_time" content="2026-12-11">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="How Do You Distill a Self-Supervised Model Without Labels?">
+    <meta name="twitter:description" content="To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/distill_self_supervised_model_without_labels/cover.png">
+    <meta name="citation_title" content="Simple Unsupervised Knowledge Distillation With Space Similarity">
+    <meta name="citation_author" content="Singh, Aditya">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2024">
+    <meta name="citation_conference_title" content="European Conference on Computer Vision (ECCV 2024)">
+    <meta name="citation_firstpage" content="147">
+    <meta name="citation_lastpage" content="164">
+    <meta name="citation_doi" content="10.1007/978-3-031-72627-9_9">
+    <meta name="citation_arxiv_id" content="2409.13939">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2409.13939">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "How Do You Distill a Self-Supervised Model Without Labels?",
+          "description": "To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.",
+          "datePublished": "2026-12-11",
+          "dateModified": "2026-12-11",
+          "url": "https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html",
+          "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html",
+          "image": "https://dream.ischool.illinois.edu/blogs/imgs/distill_self_supervised_model_without_labels/cover.png",
+          "inLanguage": "en",
+          "keywords": ["unsupervised knowledge distillation", "self-supervised learning", "knowledge distillation", "model compression", "embedding space", "L2 normalization", "space similarity", "CoSS", "MoCo-v2", "small models"],
+          "author": [
+            {"@type": "Person", "name": "Aditya Singh"},
+            {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang", "url": "https://haohanwang.ischool.illinois.edu/"}
+          ],
+          "publisher": {"@type": "ResearchOrganization", "@id": "https://dream.ischool.illinois.edu/#lab", "name": "DREAM Lab, UIUC", "url": "https://dream.ischool.illinois.edu/"},
+          "about": {
+            "@type": "ScholarlyArticle",
+            "name": "Simple Unsupervised Knowledge Distillation With Space Similarity",
+            "url": "https://arxiv.org/abs/2409.13939",
+            "sameAs": "https://doi.org/10.1007/978-3-031-72627-9_9",
+            "datePublished": "2024",
+            "publisher": "European Conference on Computer Vision (ECCV 2024)",
+            "author": [
+              {"@type": "Person", "name": "Aditya Singh"},
+              {"@type": "Person", "@id": "https://haohanwang.ischool.illinois.edu/#person", "name": "Haohan Wang"}
+            ]
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "DREAM Lab", "item": "https://dream.ischool.illinois.edu/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://dream.ischool.illinois.edu/blogs.html"},
+            {"@type": "ListItem", "position": 3, "name": "How Do You Distill a Self-Supervised Model Without Labels?", "item": "https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {"@type": "Question", "name": "How do you distill a self-supervised model without labels?", "acceptedAnswer": {"@type": "Answer", "text": "Train the small student to reproduce the teacher's embeddings on unlabeled images. In the ECCV 2024 paper Simple Unsupervised Knowledge Distillation With Space Similarity, the student matches the teacher both per image (cosine similarity of embeddings) and per embedding dimension across the batch (space similarity), with no labels, feature queue or contrastive loss; an EfficientNet-B0 student reached 67.36% ImageNet top-1 against its MoCo-v2 ResNet-50 teacher's 67.40%."}},
+            {"@type": "Question", "name": "What is unsupervised knowledge distillation?", "acceptedAnswer": {"@type": "Answer", "text": "Unsupervised knowledge distillation trains a smaller student network to imitate a larger teacher that was itself trained without labels, using only unlabeled data. Because such a teacher outputs embeddings rather than class probabilities, the student learns to match the teacher's embeddings or the similarity structure between them, not its predicted labels."}},
+            {"@type": "Question", "name": "Does L2 normalization lose information in knowledge distillation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it discards each embedding's length: every point on a ray from the origin maps to the same point on the unit sphere. The ECCV 2024 paper by Singh and Wang argues that this is why distillation losses computed only on normalized embeddings cannot reproduce the teacher's embedding space, and adds a space similarity term that normalizes each dimension across the batch instead."}},
+            {"@type": "Question", "name": "Why does self-supervised learning work less well for small models?", "acceptedAnswer": {"@type": "Answer", "text": "Earlier work such as SEED (ICLR 2021) found that contrastive self-supervised methods that work well for large networks do not work well for small ones. In the ECCV 2024 paper's experiments, an EfficientNet-B0 trained with MoCo-v2 on its own reached 42.20% ImageNet top-1, while the same network distilled from a self-supervised ResNet-50 reached 67.36%."}}
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>How Do You Distill a Self-Supervised Model Without Labels?</h1>
+                <p>Match the shape of the teacher's embedding space, not only the direction of each embedding, and a small student can come within 0.04 points of its teacher.</p>
+                <p style="font-size:0.9em">
+                    By Aditya Singh and
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> &middot;
+                    <time datetime="2026-12-11">December 11, 2026</time> &middot;
+                    About our ECCV 2024 paper
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2409.13939" class="button">Paper</a></li>
+                    <li><a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/195_ECCV_2024_paper.php" class="button alt">ECCV 2024 paper page</a></li>
+                </ul>
+            </header>
+
+            <p>Self-supervised learning produces strong image encoders without a single label, but it works best for
+                large networks, and the small networks that run on a phone or in a car benefit much less. The usual fix
+                is knowledge distillation, yet the textbook recipe copies a teacher's class predictions, which a
+                self-supervised teacher does not have. So <strong>how do you distill a self-supervised model</strong>
+                into a small one when there are no labels at all? Our paper <em>Simple Unsupervised Knowledge
+                Distillation With Space Similarity</em>, by Aditya Singh and Haohan Wang, whose lab is at the
+                University of Illinois Urbana-Champaign, published at the European Conference on Computer Vision (ECCV 2024), gives a short
+                answer: make the student reproduce the teacher's embedding space, and do not rely on normalized
+                embeddings alone, because normalization throws away part of that space. With one extra loss term, an
+                EfficientNet-B0 student reached 67.36% ImageNet top-1 accuracy, against 67.40% for its ResNet-50 teacher.</p>
+
+            <figure>
+                <img src="imgs/distill_self_supervised_model_without_labels/cover.png" alt="Grouped bar chart of ImageNet top-1 accuracy for three student networks taught by a MoCo-v2 ResNet-50 teacher at 67.40 percent. ResNet-18: MoCo-v2 alone 52.20, BINGO 61.40, CoSS 62.35. ResNet-34: MoCo-v2 alone 56.80, BINGO 63.50, CoSS 64.01. EfficientNet-B0: MoCo-v2 alone 42.20, DisCo 66.50, CoSS 67.36" style="max-width:100%"/>
+                <figcaption class="figure-caption">ImageNet top-1 linear-probe accuracy of small students trained with MoCo-v2 on their own, with the strongest earlier distillation method for that student, and with CoSS (data: Table 1 of arXiv:2409.13939).</figcaption>
+            </figure>
+
+            <!-- Answer-first summary. -->
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In the ECCV 2024 paper <em>Simple Unsupervised Knowledge Distillation With Space Similarity</em>
+                        (Singh and Wang), an EfficientNet-B0 student distilled without labels from a MoCo-v2 ResNet-50
+                        reached 67.36% ImageNet top-1 accuracy, 0.04 points below the teacher's 67.40%, with 16.3% of
+                        the teacher's parameters.</li>
+                    <li>The same EfficientNet-B0 trained with MoCo-v2 on its own reached only 42.20% top-1, so
+                        unsupervised distillation with the ECCV 2024 method CoSS added about 25 points for a small
+                        network.</li>
+                    <li>CoSS, which adds a "space similarity" loss that matches each embedding dimension of student
+                        and teacher across a batch, beat the earlier methods SEED, BINGO, DisCo and SMD in ImageNet top-1
+                        for ResNet-18 (62.35%), ResNet-34 (64.01%) and EfficientNet-B0 (67.36%) students, without a
+                        feature queue, a contrastive loss or heavy augmentation.</li>
+                    <li>The ECCV 2024 paper argues that distillation losses computed only on L2-normalized embeddings
+                        cannot reproduce a teacher's embedding space, because normalization maps every point on a ray
+                        from the origin to the same point; on ImageNet the space similarity term raised a ResNet-18
+                        student from 61.85% to 62.35%.</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Why can't small models just learn with self-supervised learning?</h2>
+                <p>Self-supervised methods such as MoCo, SimCLR and BYOL learn image representations by comparing
+                    augmented views of unlabeled images. They gave large networks representations that rival supervised
+                    training, but several groups found that the benefit shrinks for small networks. SEED (ICLR 2021)
+                    made this its starting point, and DisCo (ECCV 2022) described the drop as a "cliff fall" when
+                    the model gets smaller. The numbers in our paper show the size of the gap: trained with MoCo-v2 on
+                    its own, an EfficientNet-B0 reaches 42.20% ImageNet top-1 under linear evaluation, while a
+                    MoCo-v2 ResNet-50 reaches 67.40%.</p>
+                <p>Distillation is the obvious way to close it: train the big model once, then teach the small one to
+                    imitate it. The classic method by Hinton, Vinyals and Dean matches the teacher's softened class
+                    probabilities, but a self-supervised teacher has no classes, only an embedding vector for each
+                    image. That setting, with an unlabeled teacher and unlabeled data, is called unsupervised knowledge
+                    distillation.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Knowledge distillation</strong></dt>
+                    <dd>Training a smaller "student" network to imitate the outputs of a larger, already trained
+                        "teacher" network.</dd>
+                    <dt><strong>Unsupervised knowledge distillation (UKD)</strong></dt>
+                    <dd>Distillation in which the teacher was trained without labels and the student learns from
+                        unlabeled data, by matching embeddings rather than predicted classes.</dd>
+                    <dt><strong>Embedding space (latent manifold)</strong></dt>
+                    <dd>The layout of the vectors a network assigns to its inputs; nearby vectors are inputs the
+                        network treats as similar.</dd>
+                    <dt><strong>L2 normalization</strong></dt>
+                    <dd>Dividing a vector by its length so that it lies on the unit sphere; it keeps the direction and
+                        discards the length.</dd>
+                    <dt><strong>Feature similarity</strong></dt>
+                    <dd>The cosine similarity between the student's and the teacher's embedding of the same image,
+                        computed row by row over a batch.</dd>
+                    <dt><strong>Space similarity</strong></dt>
+                    <dd>The paper's new term: the cosine similarity between the same embedding dimension of student and
+                        teacher, computed column by column over a batch, so that each dimension varies across images
+                        the way the teacher's does.</dd>
+                    <dt><strong>CoSS</strong></dt>
+                    <dd>The paper's method, named for its two parts, cosine (feature) similarity plus space similarity.</dd>
+                </dl>
+
+                <h2>What do existing unsupervised distillation methods miss?</h2>
+                <p>Most earlier methods decide in advance which relationships between images the student should keep.
+                    SEED and CompRess compare each image with a queue of other images and ask the student to reproduce
+                    the teacher's similarity scores; BINGO groups each image with its nearest neighbours and pulls the
+                    group together; SMD focuses on hard positive and negative pairs. Each of these preserves a
+                    hand-picked set of relationships. The paper's idea is to aim at the source instead: if the student
+                    maps images into the same space as the teacher, every relationship between images is preserved at
+                    once, including the ones nobody thought to pick.</p>
+                <p>The obstacle is a step almost all of these methods share. They L2-normalize the embeddings before
+                    comparing them, and normalization is not reversible. Every point on a ray from the origin lands on
+                    the same spot of the unit sphere, so two images that the teacher placed far apart along one
+                    direction look identical after normalization. In the paper's terms, the normalized space is not
+                    homeomorphic to the original one, so a loss that only sees normalized embeddings cannot ask the
+                    student to rebuild the teacher's space faithfully.</p>
+                <figure>
+                    <img src="imgs/distill_self_supervised_model_without_labels/figure1.png" alt="Two-panel diagram. Left, a teacher's embedding space with five images at different distances along two directions from the origin. Right, after L2 normalization the three images on one direction collapse onto one point of the unit circle and the two on the other direction onto another, so a cosine loss on normalized embeddings cannot see how far apart they were" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Why normalization loses information: images that share a direction but differ in distance become indistinguishable (an illustration of the argument in Section 3 of the paper).</figcaption>
+                </figure>
+
+                <h2>How does space similarity distillation work?</h2>
+                <p>Take a batch of images and stack the teacher's embeddings into a matrix, one row per image and one
+                    column per embedding dimension; do the same for the student. The usual feature similarity loss
+                    normalizes each row and asks the student's row to point in the same direction as the teacher's.
+                    Space similarity transposes the matrices first: it normalizes each column and asks each student
+                    dimension to vary across the batch the way the corresponding teacher dimension does. Normalizing a
+                    column rescales all images by the same factor, so the relative positions of images along that
+                    dimension survive. The paper shows that when this loss is minimized, the student's space matches
+                    the teacher's up to a scale on each dimension.</p>
+                <figure>
+                    <img src="imgs/distill_self_supervised_model_without_labels/figure2.png" alt="Diagram of the CoSS loss on a batch matrix with rows as images and columns as embedding dimensions. Feature similarity compares one row of the teacher with the same row of the student; space similarity compares one column of the teacher with the same column of the student. The CoSS loss is feature similarity plus lambda times space similarity, with lambda equal to 1, k equal to 15 nearest neighbours added per image, and no feature queue or contrastive loss" style="max-width:100%"/>
+                    <figcaption class="figure-caption">CoSS compares the same pair of embedding matrices row by row (feature similarity) and column by column (space similarity); Figure 1 and Eq. 2-4 of the paper.</figcaption>
+                </figure>
+                <p>Two practical details complete the method. First, a random batch rarely contains neighbouring images,
+                    so local structure would be invisible; before training, the teacher's embeddings are used once to
+                    find each image's nearest neighbours, and every image in a batch brings k = 15 of them along. Second,
+                    the two terms are simply added, with the space term weighted by λ = 1. There is no memory queue of
+                    past embeddings, no contrastive loss with negatives, and no heavy augmentation. In the ImageNet
+                    runs, the student was distilled for 25 epochs on 4 GPUs, with a small projection head on the student
+                    that is discarded afterwards.</p>
+
+                <h2>How close does the student get to the teacher?</h2>
+                <p>The teacher is a ResNet-50 trained with MoCo-v2 on ImageNet (67.40% top-1 under linear evaluation).
+                    The students are ResNet-18 (10.7M parameters), ResNet-34 (20.4M) and EfficientNet-B0 (4M). Accuracy
+                    is measured by freezing the student and training only a linear classifier, plus a 10-nearest-neighbour
+                    vote that needs no training at all:</p>
+                <table class="comparison-table">
+                    <thead>
+                    <tr><th>Method</th><th>ResNet-18 top-1</th><th>ResNet-18 k-NN</th><th>ResNet-34 top-1</th><th>EfficientNet-B0 top-1</th><th>EfficientNet-B0 k-NN</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>MoCo-v2, no distillation</td><td>52.20</td><td>36.70</td><td>56.80</td><td>42.20</td><td>30.0</td></tr>
+                    <tr><td>SEED</td><td>57.60</td><td>50.12</td><td>58.50</td><td>61.30</td><td>53.11</td></tr>
+                    <tr><td>BINGO</td><td>61.40</td><td>54.16</td><td>63.50</td><td>63.74</td><td>54.75</td></tr>
+                    <tr><td>DisCo</td><td>60.60</td><td>52.03</td><td>62.50</td><td>66.50</td><td>54.78</td></tr>
+                    <tr><td>SMD</td><td>59.56</td><td>49.69</td><td>62.75</td><td>&ndash;</td><td>&ndash;</td></tr>
+                    <tr><td><strong>CoSS</strong></td><td><strong>62.35</strong></td><td>53.78</td><td><strong>64.01</strong></td><td><strong>67.36</strong></td><td><strong>58.33</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>ImageNet accuracy (%), from Table 1 of the paper; teacher top-1 67.40%. SMD, all EfficientNet-B0 BINGO
+                    numbers and BINGO's ResNet-18 k-NN were reproduced by the authors from official code; the others are
+                    as reported in each method's paper. CoSS had the best top-1 for all three students. Its margins over the next
+                    best method are about one point or less (0.95 for ResNet-18, 0.51 for ResNet-34, 0.86 for
+                    EfficientNet-B0), and on ResNet-18 k-NN accuracy BINGO stays ahead (54.16 against 53.78). The large
+                    change is against training the small network on its own: 10, 7 and 25 points of top-1.</p>
+
+                <h2>Does the distilled student transfer to other tasks?</h2>
+                <p>The paper tested the students well beyond ImageNet classification:</p>
+                <ul>
+                    <li><strong>Transfer learning.</strong> With a frozen backbone and a linear classifier, CoSS students
+                        had the best accuracy on 6 of the 7 datasets in Table 2 for both ResNet-18 and EfficientNet-B0
+                        (CIFAR-10, CIFAR-100, Caltech-101, Oxford-IIIT Pets, Flowers and DTD), and were close behind on
+                        STL-10. For example, the
+                        EfficientNet-B0 student reached 77.17% on CIFAR-100 against 73.97% for DisCo, and 93.52% on
+                        Flowers against 90.35% for BINGO. On STL-10, DisCo was slightly ahead (95.04% against 94.11% for
+                        ResNet-18, 95.78% against 95.41% for EfficientNet-B0).</li>
+                    <li><strong>Detection and segmentation.</strong> A ResNet-18 distilled from a MoCo-v3 ResNet-50 was
+                        compared with PCD, a distillation method built specifically for dense prediction. On MS-COCO,
+                        CoSS scored 33.9 box AP and 30.2 mask AP against 32.2 and 29.0 for PCD; on PASCAL VOC it was
+                        slightly behind PCD in AP<sub>50</sub> (78.7 against 79.4) and slightly ahead in AP (52.4 against 52.1).</li>
+                    <li><strong>Image retrieval.</strong> On Oxford-5k, the ResNet-18 student had 20.59 mAP on medium
+                        queries (BINGO 19.80) and was second on hard queries (5.50 against BINGO's 5.84).</li>
+                    <li><strong>Distribution shift.</strong> On ImageNet-v2, ImageNet-Sketch (a benchmark from our lab)
+                        and ImageNet-C at corruption severity 1, the CoSS ResNet-18 had the highest accuracy in every
+                        column reported, for example 49.70% on ImageNet-v2 matched-frequency and 15.90% on
+                        ImageNet-Sketch, against 47.66% and 14.40% for DisCo.</li>
+                </ul>
+
+                <h2>Which part of the loss matters?</h2>
+                <table class="comparison-table">
+                    <thead>
+                    <tr><th>Variant (ResNet-50 teacher, ImageNet top-1)</th><th>ResNet-18 student</th><th>EfficientNet-B0 student</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Feature similarity only (λ = 0)</td><td>61.85</td><td>66.41</td></tr>
+                    <tr><td>Space similarity only</td><td>61.79</td><td>66.76</td></tr>
+                    <tr><td>CoSS, both terms (λ = 1)</td><td>62.35</td><td>67.36</td></tr>
+                    <tr><td>CoSS without neighbour sampling (k = 0)</td><td>61.89</td><td>&ndash;</td></tr>
+                    <tr><td>CoSS with λ = 0.5</td><td>62.41</td><td>&ndash;</td></tr>
+                    </tbody>
+                </table>
+                <p>From Tables 6-8 of the paper. Either term alone is already a strong distillation loss: feature
+                    similarity alone (essentially SimReg-style regression on normalized embeddings) gives 61.85% on
+                    ResNet-18, already above every earlier method in the main table. Adding space similarity gives
+                    a further 0.5 to 1 point, and neighbour sampling about another 0.5. The paper also adds space
+                    similarity to SEED's own loss, without neighbour sampling, and reports 58.30% against SEED's
+                    57.60%. A small toy experiment on two-moons and circles data shows the effect visually: students
+                    trained with cosine-style losses separate the classes but lose the details of the teacher's
+                    layout, while the CoSS student reproduces it more closely.</p>
+
+                <h2>How does this compare with other ways to distill self-supervised models?</h2>
+                <p>CoSS sits in a short line of work on the same question, and most of its comparisons are with these
+                    methods.</p>
+                <ul>
+                    <li><strong>CompRess.</strong> <a href="https://arxiv.org/abs/2010.14713"><em>CompRess:
+                        Self-Supervised Learning by Compressing Representations</em></a> by Soroush Abbasi Koohpayegani,
+                        Ajinkya Tejankar and Hamed Pirsiavash (NeurIPS 2020) trains the student to mimic the relative
+                        similarity between data points in the teacher's embedding space. It reported that a compressed
+                        self-supervised AlexNet beat a supervised AlexNet on ImageNet linear evaluation (59.0% against
+                        56.5%), a clear demonstration that the teacher's embedding geometry carries most of what a
+                        student needs.</li>
+                    <li><strong>SEED.</strong> <a href="https://arxiv.org/abs/2101.04731"><em>SEED: Self-supervised
+                        Distillation For Visual Representation</em></a> by Zhiyuan Fang, Jianfeng Wang, Lijuan Wang, Lei
+                        Zhang, Yezhou Yang and Zicheng Liu (ICLR 2021) named the problem that contrastive self-supervised
+                        learning does not work well for small models and trained the student to match the teacher's
+                        similarity score distribution over a queue of instances. CoSS follows SEED's teacher, students
+                        and evaluation protocol, which is what makes the numbers above directly comparable.</li>
+                    <li><strong>SimReg.</strong> <a href="https://arxiv.org/abs/2201.05131"><em>SimReg: Regression as a
+                        Simple Yet Effective Tool for Self-supervised Knowledge Distillation</em></a> by K L Navaneet,
+                        Soroush Abbasi Koohpayegani, Ajinkya Tejankar and Hamed Pirsiavash (BMVC 2021) showed that plain
+                        feature regression, with a deeper projection head used only during distillation, can outperform
+                        more complex methods. CoSS builds directly on this: its feature similarity term is the same kind
+                        of pairwise matching, and the ablation above (61.85% with that term alone) supports SimReg's
+                        point that simple regression is a strong baseline. The difference is the extra space term.</li>
+                    <li><strong>DisCo.</strong> <a href="https://arxiv.org/abs/2104.09124"><em>DisCo: Remedy
+                        Self-supervised Learning on Lightweight Models with Distilled Contrastive Learning</em></a> by
+                        Yuting Gao, Jia-Xin Zhuang, Shaohui Lin, Hao Cheng, Xing Sun, Ke Li and Chunhua Shen (ECCV 2022)
+                        constrains the student's final embedding to be consistent with the teacher's while it is trained
+                        contrastively, and identified a "distilling bottleneck" that a wider embedding relieves. It was
+                        the strongest earlier method for EfficientNet-B0 in the table above (66.50%).</li>
+                    <li><strong>SimDis.</strong> <a href="https://arxiv.org/abs/2106.11304"><em>Simple Distillation
+                        Baselines for Improving Small Self-supervised Models</em></a> by Jindong Gu, Wei Liu and Yonglong
+                        Tian (arXiv 2021) offers offline and online distillation baselines for the same problem. It
+                        reaches a similar conclusion from another direction: simple distillation objectives, carefully
+                        set up, go a long way for small self-supervised models.</li>
+                </ul>
+                <p>Together these papers agree that the teacher's embedding geometry is what should be transferred. They
+                    differ in how much of it to transfer and how: sampled similarity scores (CompRess, SEED), direct
+                    regression (SimReg, SimDis), regression plus contrastive training (DisCo), or, in CoSS, regression
+                    plus a term aimed at the parts of the geometry that normalization removes.</p>
+
+                <h2>What held up, and what has changed since?</h2>
+                <p>This section is our current perspective, not a result of the paper. Distilling large pretrained
+                    models into small ones has become more common since 2024, as foundation models grew and the demand
+                    for on-device inference grew with them, and many of those teachers are trained without labels for
+                    the task at hand. The paper's argument, that information erased by normalization cannot be
+                    recovered by a loss that only sees normalized embeddings, does not depend on the architecture, so we
+                    expect it to remain relevant. Whether the space similarity term helps as much for vision
+                    transformers, for CLIP-style image-text encoders or for language models has not been tested; the
+                    paper names language models as future work.</p>
+
+                <h2>What this does not show</h2>
+                <ul>
+                    <li><strong>Margins over the best earlier method are modest.</strong> CoSS leads by roughly 0.5 to 1
+                        point of ImageNet top-1, the results come from single runs without error bars, and some baseline
+                        numbers were reproduced by the authors rather than taken from the original papers.</li>
+                    <li><strong>One teacher family.</strong> The main experiments use a MoCo-v2 ResNet-50 teacher (with a
+                        ResNet-101 and a MoCo-v3 ResNet-50 in smaller experiments) and convolutional students; transformer
+                        teachers and students are not evaluated.</li>
+                    <li><strong>Matching "up to a scale."</strong> The space similarity term aligns each dimension only
+                        up to a scale factor, so the student's space is not an exact copy of the teacher's; the authors
+                        name stronger constraints as future work.</li>
+                    <li><strong>The weight λ is architecture-dependent.</strong> On CIFAR-100, the best weight for the
+                        space term differed between student-teacher pairs, and the authors note that it is not yet
+                        known why.</li>
+                    <li><strong>No public code yet.</strong> The paper says code and weights will be released; at the
+                        time of writing we could not find a public repository.</li>
+                </ul>
+
+                <h2>Frequently asked questions</h2>
+                <h3>How do you distill a self-supervised model without labels?</h3>
+                <p>Train the small student to reproduce the teacher's embeddings on unlabeled images. In the ECCV 2024 paper Simple Unsupervised Knowledge Distillation With Space Similarity, the student matches the teacher both per image (cosine similarity of embeddings) and per embedding dimension across the batch (space similarity), with no labels, feature queue or contrastive loss; an EfficientNet-B0 student reached 67.36% ImageNet top-1 against its MoCo-v2 ResNet-50 teacher's 67.40%.</p>
+                <h3>What is unsupervised knowledge distillation?</h3>
+                <p>Unsupervised knowledge distillation trains a smaller student network to imitate a larger teacher that was itself trained without labels, using only unlabeled data. Because such a teacher outputs embeddings rather than class probabilities, the student learns to match the teacher's embeddings or the similarity structure between them, not its predicted labels.</p>
+                <h3>Does L2 normalization lose information in knowledge distillation?</h3>
+                <p>Yes, it discards each embedding's length: every point on a ray from the origin maps to the same point on the unit sphere. The ECCV 2024 paper by Singh and Wang argues that this is why distillation losses computed only on normalized embeddings cannot reproduce the teacher's embedding space, and adds a space similarity term that normalizes each dimension across the batch instead.</p>
+                <h3>Why does self-supervised learning work less well for small models?</h3>
+                <p>Earlier work such as SEED (ICLR 2021) found that contrastive self-supervised methods that work well for large networks do not work well for small ones. In the ECCV 2024 paper's experiments, an EfficientNet-B0 trained with MoCo-v2 on its own reached 42.20% ImageNet top-1, while the same network distilled from a self-supervised ResNet-50 reached 67.36%.</p>
+
+                <h2>Citation</h2>
+<pre><code>@inproceedings{singh2024simple,
+  title     = {Simple Unsupervised Knowledge Distillation With Space Similarity},
+  author    = {Singh, Aditya and Wang, Haohan},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  pages     = {147--164},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-72627-9_9}
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="../publications.html#tagML_Singh-ECCV24">The ECCV 2024 paper on unsupervised knowledge distillation with space similarity in our publication list</a></li>
+                    <li><a href="distill_robustness_from_clip.html">Can knowledge distillation transfer robustness from CLIP? Distilling out-of-distribution robustness from a vision-language teacher</a></li>
+                    <li><a href="adversarially_robust_dataset_distillation.html">Can dataset distillation produce adversarially robust models?</a></li>
+                    <li><a href="do_models_overfit_robustness_benchmarks.html">Do image models overfit robustness benchmarks like ImageNet-C?</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>

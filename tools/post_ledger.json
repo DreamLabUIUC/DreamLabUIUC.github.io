@@ -4,6 +4,18 @@
   "_phase_doc": "1 = clearing the 2026 backlog (Mon+Wed new, Fri early). Set to 2 permanently the first time no unhandled 2026+ work remains; never set back to 1 (Wed newest, Mon+Fri early).",
   "entries": [
     {
+      "title": "Simple Unsupervised Knowledge Distillation With Space Similarity",
+      "arxiv": "2409.13939",
+      "year": 2024,
+      "status": "published",
+      "slug": "distill_self_supervised_model_without_labels",
+      "draft_date": "2026-12-11",
+      "kind": "early",
+      "primary_query": "how to distill a self-supervised model without labels",
+      "published": true,
+      "publish_date": "2026-12-11"
+    },
+    {
       "title": "Harness Engineering in LLM Tool Use via Agent-Native Reusable Tool Primitives",
       "arxiv": "2609.01736",
       "year": 2026,

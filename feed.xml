@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>How Do You Distill a Self-Supervised Model Without Labels?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Computer vision</category>
+    <description>To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.</description>
+  </item>
   <item>
     <title>Do Different Organs Share the Same Protein Networks?</title>
     <link>https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html</link>

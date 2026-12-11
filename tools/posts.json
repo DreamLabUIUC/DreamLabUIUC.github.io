@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/distill_self_supervised_model_without_labels.html",
+    "title": "How Do You Distill a Self-Supervised Model Without Labels?",
+    "date": "2026-12-11",
+    "description": "To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.",
+    "topic": "Computer vision",
+    "paper": "https://arxiv.org/abs/2409.13939"
+  },
+  {
     "path": "blogs/do_organs_share_protein_networks.html",
     "title": "Do Different Organs Share the Same Protein Networks?",
     "date": "2026-12-09",

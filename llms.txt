@@ -23,6 +23,7 @@ Haohan Wang is an Assistant Professor in the School of Information Sciences, aff
 - [SecFid](https://dream.ischool.illinois.edu/secfid/): benchmark for security and fidelity of prompt injection defenses (ICML 2026 Spotlight)
 
 ## Blog posts
+- [How Do You Distill a Self-Supervised Model Without Labels?](https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html) (2026-12-11): To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.
 - [Do Different Organs Share the Same Protein Networks?](https://dream.ischool.illinois.edu/blogs/do_organs_share_protein_networks.html) (2026-12-09): Do different organs share the same protein networks? Across all 231 pairs of 22 human tissues, 176 pairs (76.2%) shared protein co-abundance beyond chance.
 - [Why Do LLM Agents Get Worse as You Add More Tools?](https://dream.ischool.illinois.edu/blogs/llm_agents_worse_with_more_tools.html) (2026-12-07): Why do LLM agents get worse with more tools? With raw API schemas in the prompt, HEART's ToolBench pass rate fell from 75.1% to 16.1% (arXiv 2026).
 - [Do Image Models Overfit Robustness Benchmarks Like ImageNet-C?](https://dream.ischool.illinois.edu/blogs/do_models_overfit_robustness_benchmarks.html) (2026-12-04): Robust ResNet-50s gained up to 13.4 points on ImageNet-C but under 1 point on a dynamic test (ICLR 2024): image models can overfit robustness benchmarks.
