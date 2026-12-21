@@ -1,0 +1,372 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Can AI Infer a Player&#x27;s Play Style From Gameplay Data? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Can AI infer play style from gameplay data? An LLM recovered four known traits of synthetic players at 0.70 mean rank correlation (arXiv 2026).">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/ai_infer_play_style_from_gameplay.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Can AI Infer a Player&#x27;s Play Style From Gameplay Data?">
+    <meta property="og:description" content="Can AI infer play style from gameplay data? An LLM recovered four known traits of synthetic players at 0.70 mean rank correlation (arXiv 2026).">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/ai_infer_play_style_from_gameplay.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/ai_infer_play_style_from_gameplay/cover.png">
+    <meta property="article:published_time" content="2026-12-21">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Can AI Infer a Player&#x27;s Play Style From Gameplay Data?">
+    <meta name="twitter:description" content="Can AI infer play style from gameplay data? An LLM recovered four known traits of synthetic players at 0.70 mean rank correlation (arXiv 2026).">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/ai_infer_play_style_from_gameplay/cover.png">
+    <meta name="citation_title" content="Beyond Asking: A Pipeline for Personalized Game Generation that Reads Players from Behavior">
+    <meta name="citation_author" content="Lu, Yifan">
+    <meta name="citation_author" content="Yuan, Xiaopeng">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_conference_title" content="arXiv">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.16196">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Can AI Infer a Player's Play Style From Gameplay Data?",
+      "description": "Can AI infer play style from gameplay data? An LLM recovered four known traits of synthetic players at 0.70 mean rank correlation (arXiv 2026).",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "url": "https://dream.ischool.illinois.edu/blogs/ai_infer_play_style_from_gameplay.html",
+      "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/ai_infer_play_style_from_gameplay.html",
+      "image": "https://dream.ischool.illinois.edu/blogs/imgs/ai_infer_play_style_from_gameplay/cover.png",
+      "inLanguage": "en",
+      "keywords": [
+        "player modeling",
+        "play style",
+        "gameplay data",
+        "large language models",
+        "personalized game generation",
+        "dynamic difficulty adjustment",
+        "synthetic players"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Yifan Lu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiaopeng Yuan",
+          "url": "https://dream.ischool.illinois.edu/people/xiaopeng-yuan/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://haohanwang.ischool.illinois.edu/#person",
+          "name": "Haohan Wang",
+          "url": "https://haohanwang.ischool.illinois.edu/"
+        }
+      ],
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://dream.ischool.illinois.edu/#lab",
+        "name": "DREAM Lab, UIUC",
+        "url": "https://dream.ischool.illinois.edu/"
+      },
+      "about": {
+        "@type": "ScholarlyArticle",
+        "name": "Beyond Asking: A Pipeline for Personalized Game Generation that Reads Players from Behavior",
+        "url": "https://arxiv.org/abs/2608.16196",
+        "datePublished": "2026",
+        "publisher": "arXiv",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Yifan Lu"
+          },
+          {
+            "@type": "Person",
+            "name": "Xiaopeng Yuan"
+          },
+          {
+            "@type": "Person",
+            "name": "Haohan Wang"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DREAM Lab",
+          "item": "https://dream.ischool.illinois.edu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dream.ischool.illinois.edu/blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Can AI Infer a Player's Play Style From Gameplay Data?",
+          "item": "https://dream.ischool.illinois.edu/blogs/ai_infer_play_style_from_gameplay.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can AI infer a player's play style from gameplay data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, to a useful degree, in a controlled test. In Beyond Asking (Lu, Yuan and Wang, arXiv 2608.16196), GPT-5.6-sol read text records of a shooter game and recovered four known traits of synthetic players at a mean rank correlation of 0.70. How accurate such readings are for real people is unknown, because a real player's true traits cannot be observed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an LLM better than machine learning on gameplay features?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in this benchmark. A regression model trained on 210 labeled sessions scored 0.77 against 0.70 for the best LLM reader. The LLM's advantage is that it needs no training labels from the new level or player, only a fixed library of example sessions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can a player model be wrong even with good data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often because the level never gave the player a chance to show the trait. In Beyond Asking, the tendency to collect rewards was recovered at 0.43 on a standard level, where rewards drop only from defeated enemies, and at 0.92 on a level built to offer rewards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is behavior better than a questionnaire for personalizing a game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The evidence is promising but small. In a 12-person pilot, levels built from play behavior gave higher LLM ability readings than the baseline level for every participant, while levels built from questionnaires gave mixed readings. The study did not test statistical significance, and its measure was the LLM's own reading, not enjoyment."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Can AI Infer a Player&#x27;s Play Style From Gameplay Data?</h1>
+                <p>Partly, and we can now check. A language model recovered most traits of artificial players whose settings were known. Where it did worst, the cause was a level that never gave the player a chance to show the trait.</p>
+                <p style="font-size:0.9em">
+                    By Yifan Lu,
+                    <a href="https://dream.ischool.illinois.edu/people/xiaopeng-yuan/">Xiaopeng Yuan</a>, and
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> &middot;
+                    <time datetime="2026-12-21">December 21, 2026</time> &middot;
+                    About our arXiv preprint
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2608.16196" class="button">Paper</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In Beyond Asking (Yifan Lu, Xiaopeng Yuan and Haohan Wang, arXiv 2026), GPT-5.6-sol read text records of a shooter game and recovered four known traits of synthetic players at a mean rank correlation of 0.70 on 90 held-out sessions.</li>
+                    <li>A regression model trained on 210 labeled sessions was more accurate than the LLM reader (0.77 against 0.70), but it needs true trait labels, which real players cannot provide (arXiv 2608.16196).</li>
+                    <li>The tendency to collect rewards was recovered at only 0.43 on a standard level and at 0.92 on a level built to offer rewards: the game, not the AI, had hidden the trait (arXiv 2608.16196).</li>
+                    <li>Bots given levels matched to an LLM-inferred profile survived 4 of 5 runs, the same as with their true profile, while bots given a mismatched profile survived none (arXiv 2608.16196, one run per condition).</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Can AI infer a player's play style from gameplay data?</h2>
+                <p>Games that adapt to you first have to work out who you are: careful or reckless, a hoarder or a spender. The obvious way is to ask, but people are not accurate reporters of their own play. The other way is to infer play style from gameplay data. A large language model (LLM) can now read a log of a session and write a confident description of the player. The hard question is whether that description is right, since nobody can look up a real player's true traits.</p>
+                <p>Our paper, <a href="https://arxiv.org/abs/2608.16196">Beyond Asking: A Pipeline for Personalized Game Generation that Reads Players from Behavior</a>, by Yifan Lu, <a href="https://dream.ischool.illinois.edu/people/xiaopeng-yuan/">Xiaopeng Yuan</a> and <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> (Imperial College London and the University of Illinois Urbana-Champaign), makes the question testable. It builds artificial players whose traits are known because the authors set them, lets those players play a vertically scrolling shooter, and asks an LLM to recover the traits from the record of play. The best LLM reader reached a mean rank correlation of 0.70, where 1 would be a perfect ordering of players. Its most useful lesson came from the trait it read worst.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Player modeling</strong></dt>
+                    <dd>Estimating a player's abilities, preferences or habits from data such as gameplay logs or questionnaires.</dd>
+                    <dt><strong>Synthetic player</strong></dt>
+                    <dd>A scripted bot whose traits are explicit settings in its code, so an estimate of those traits can be checked against the truth.</dd>
+                    <dt><strong>Ground-truth admission test</strong></dt>
+                    <dd>A check that changing one trait setting changes the matching behavior, steadily and without disturbing the others, before that trait is used to score anything.</dd>
+                    <dt><strong>Opportunity-aware record</strong></dt>
+                    <dd>A gameplay log that keeps the choices a player had and turned down, along with the ones they took.</dd>
+                    <dt><strong>Rank correlation (Spearman &rho;)</strong></dt>
+                    <dd>A score of how well estimated and true values put players in the same order: 1 is a perfect match and 0 is no relation.</dd>
+                </dl>
+
+                <h2>How can you check whether an AI has read a player correctly?</h2>
+                <p>Questionnaires are the usual answer key, and they are a shaky one. If the reason for reading behavior is that self-reports are unreliable, then grading the reading against self-reports goes in a circle. The paper replaces the answer key with synthetic players. Each has four settings between 0 and 1:</p>
+                <ul>
+                    <li><strong>Dodge:</strong> how well it avoids fire, mainly through a reaction interval that runs from 420 ms down to 80 ms.</li>
+                    <li><strong>Collector:</strong> how often it goes after rewards.</li>
+                    <li><strong>Aggression:</strong> how often it goes after enemies, and how far forward it presses.</li>
+                    <li><strong>Skill:</strong> how likely it is to use a limited ability when an opportunity comes up.</li>
+                </ul>
+                <p>A setting in the code is not automatically a trait that shows up in play. So each one had to pass an admission test: it was swept over six levels with five random seeds each, and accepted only if a behavior not used to define it changed steadily, separately from the other traits, and by more than chance variation. All four passed. The rules were frozen before any LLM response was seen.</p>
+                <p>The LLM then received each session as plain text, with no trait names or internal statistics in it, along with a fixed library of labeled example sessions. It was not fine-tuned.</p>
+
+                <h2>How accurately can an LLM read play style, compared with other methods?</h2>
+                <p>On 90 held-out sessions, GPT-5.6-sol came second overall. A regression model over 17 numeric gameplay features, trained on 210 labeled sessions, was stronger.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Method</th><th>Dodge</th><th>Collector</th><th>Aggression</th><th>Skill</th><th>Mean</th></tr></thead>
+                    <tbody>
+                        <tr><td>Feature regression (trained on 210 labeled sessions)</td><td>0.77</td><td>0.56</td><td>0.83</td><td>0.91</td><td>0.77</td></tr>
+                        <tr><td><strong>LLM reader, GPT-5.6-sol</strong></td><td><strong>0.69</strong></td><td><strong>0.43</strong></td><td><strong>0.79</strong></td><td><strong>0.90</strong></td><td><strong>0.70</strong></td></tr>
+                        <tr><td>LLM reader, Qwen3.5-122B</td><td>0.62</td><td>0.49</td><td>0.69</td><td>0.82</td><td>0.65</td></tr>
+                        <tr><td>Handcrafted rules</td><td>0.67</td><td>0.50</td><td>0.45</td><td>0.89</td><td>0.63</td></tr>
+                        <tr><td>Nearest labeled player</td><td>0.53</td><td>0.32</td><td>0.58</td><td>0.84</td><td>0.56</td></tr>
+                        <tr><td>Clustering into 8 groups (soft)</td><td>0.36</td><td>0.38</td><td>0.62</td><td>0.76</td><td>0.53</td></tr>
+                        <tr><td>Clustering into 8 groups (hard)</td><td>0.32</td><td>0.38</td><td>0.56</td><td>0.75</td><td>0.50</td></tr>
+                        <tr><td>Regression on text embeddings</td><td>0.65</td><td>-0.04</td><td>0.23</td><td>0.67</td><td>0.38</td></tr>
+                    </tbody>
+                </table>
+                <p><small>Spearman rank correlation with the true settings; higher is better. Source: Beyond Asking, Table 1.</small></p>
+                <figure>
+                    <img src="imgs/ai_infer_play_style_from_gameplay/figure_methods.png" alt="Bar chart of mean rank correlation with four known player traits on 90 held-out sessions: feature regression 0.77, LLM reader GPT-5.6-sol 0.70, LLM reader Qwen3.5-122B 0.65, handcrafted rules 0.63, nearest labeled player 0.56, soft clustering 0.53, text-embedding regression 0.38." style="max-width:100%"/>
+                    <figcaption class="figure-caption">The LLM readers (blue) beat every baseline except the regression trained on labeled sessions.</figcaption>
+                </figure>
+                <p>The paper treats the regression score as a measure of how much trait information the records contain, not as a practical option for real players. It needs true labels from the same kind of level, and real people do not come with true labels. An adaptive game also creates new levels all the time, so a model fitted to one level would need refitting for the next.</p>
+                <p>The weakest method is informative too. Text-embedding regression read the same transcripts as the LLM but compressed each into a single vector, and it lost the Collector trait completely (-0.04). The evidence for that trait lies in the relation between specific lines, such as a reward that appeared and was left behind.</p>
+
+                <h2>Why did the AI miss whether players like collecting rewards?</h2>
+                <p>Because the level rarely asked the question. On the standard level, rewards drop only from defeated enemies. A bot that fights little almost never meets a reward, so an eager collector and an indifferent one behave nearly alike. No method got above 0.56 on this trait.</p>
+                <p>The authors then built a diagnostic level that supplies rewards directly. On 30 sessions there, the same GPT-5.6-sol reader recovered the Collector trait at 0.92 instead of 0.43, Qwen3.5-122B reached 0.89, and every other method tested scored at least 0.84. The information had been missing from the game, not from the reader.</p>
+                <figure>
+                    <img src="imgs/ai_infer_play_style_from_gameplay/figure_record.png" alt="Illustration comparing two players who both picked up zero rewards. Player A was offered six rewards and declined all of them, which is evidence of low interest. Player B was offered none, which is no evidence either way. A log of actions alone reads zero rewards for both." style="max-width:100%"/>
+                    <figcaption class="figure-caption">Why a gameplay log should keep the choices a player turned down. The counts are an illustration, not data from the paper.</figcaption>
+                </figure>
+                <p>The same idea shapes the records. Each decision point stores what the player could have done as well as what they did, so &ldquo;did not&rdquo; can be told apart from &ldquo;could not&rdquo;. When the authors removed those opportunities from 300 paired sessions, recovery of Skill fell from 0.74 to 0.59 and Collector slipped from 0.39 to 0.35. Dodge stayed at 0.61, and Aggression rose slightly, from 0.50 to 0.55. (These runs used a different configuration, so they are not comparable with the table above.)</p>
+                <p>For anyone building player analytics, the practical reading is simple: before concluding that a player does not care about something, count how often the game offered it.</p>
+
+                <h2>Can an inferred player profile personalize game difficulty?</h2>
+                <p>In a small synthetic test, yes, provided the profile is the right one. The authors generated levels for bots at five ability levels under five conditions and scored whether each bot survived and stayed inside a target band of hits per minute.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>How the level was set</th><th>Bots that survived (of 5)</th></tr></thead>
+                    <tbody>
+                        <tr><td>True profile</td><td>4</td></tr>
+                        <tr><td><strong>Profile inferred by the LLM</strong></td><td><strong>4</strong></td></tr>
+                        <tr><td>Simply made easier</td><td>3</td></tr>
+                        <tr><td>Same difficulty for everyone</td><td>2</td></tr>
+                        <tr><td>Someone else's profile (mismatched)</td><td>0</td></tr>
+                    </tbody>
+                </table>
+                <p><small>Source: Beyond Asking, Table 4. One run per bot and condition.</small></p>
+                <p>The mismatched row is the important control. If personalization worked only by making games easier, a wrong profile would not have failed for all five bots. The inferred profile was still slightly worse than the true one: it missed the target band for the mid-level and expert bots, where the true profile hit it. The novice bot died under every condition, because the generator could not build a level easy enough for it.</p>
+
+                <h2>Is reading behavior better than asking players directly?</h2>
+                <p>The paper ends with a pilot of 12 people. Each played a baseline level and filled in a questionnaire about their play style. Each then played two generated levels without being told which was which: one built from the LLM&rsquo;s reading of their play, and one built from their own answers.</p>
+                <p>The LLM&rsquo;s ability reading, averaged over the four traits, was higher than baseline on the behavior-based level for every participant. On the questionnaire-based level it moved in both directions. That is encouraging, but the measure is the LLM&rsquo;s own reading of how people played. It is not a rating of fun, and the authors describe the result as directional and do not test it for significance.</p>
+
+                <h2>What else do we know about inferring play style from gameplay?</h2>
+                <p>Player modeling has a long history before LLMs. These studies approach the same problem from different sides:</p>
+                <ul>
+                    <li><a href="https://doi.org/10.1609/aiide.v17i1.18908">Can We Infer Player Behavior Tendencies from a Player&rsquo;s Decision-Making Data? Integrating Theory of Mind to Player Modeling</a> (Murtuza Shergadwala, Zhaoqing Teng and Magy Seif El-Nasr, AIIDE 2021) is the closest earlier work. It also generates synthetic play from known tendencies and recovers them, using inverse Bayesian inference in a game called BoomTown. Its inference works through a model of how the player decides, which gives interpretable parameters. In Beyond Asking the reader never sees how the bot decides.</li>
+                    <li><a href="https://arxiv.org/abs/2402.10133">Zero-Shot Reasoning: Personalized Content Generation Without the Cold Start Problem</a> (Davor Hafnar and Jure Dem&scaron;ar, accepted to IEEE Transactions on Games) tested LLM personalization on real players of a published mobile puzzle game. Players finished 55% of the levels GPT-4 proposed from their gameplay data, against 35% of levels from a traditional random generator, although the players who finished rated the LLM levels lower (3.87 against 4.22 out of 5). It measures real outcomes, which our paper mostly does not; it does not check whether the inferred player type was correct, which is our paper&rsquo;s focus.</li>
+                    <li><a href="https://arxiv.org/abs/2507.10172">Play Style Identification Using Low-Level Representations of Play Traces in MicroRTS</a> (Ruizhe Yu Xia, Jeremy Gow and Simon Lucas, IEEE CoG 2025 short paper) finds styles without predefined traits, by clustering what a neural network learns from raw play traces of game-playing agents. That avoids handcrafted features; the price is that the groups still have to be interpreted.</li>
+                    <li><a href="https://arxiv.org/abs/2408.06818">Personalized Dynamic Difficulty Adjustment: Imitation Learning Meets Reinforcement Learning</a> (Ronja Fuchs, Robin Gieseke and Alexander Dockhorn, 2024) skips the profile altogether. One agent learns to imitate the player of a fighting game, and a second learns to beat the imitator, which gives the player a suitable opponent.</li>
+                    <li><a href="https://arxiv.org/abs/2610.19213">PREFER: From Player Experience to Personalized Game Refinement</a> (Qi Chai and colleagues, arXiv 2026) uses questionnaire-based experience dimensions and simulated personas to guide how an LLM revises a game. It asks what a given kind of player would enjoy, while Beyond Asking asks which kind of player you are.</li>
+                </ul>
+
+                <h2>What this does not show</h2>
+                <p>This is an arXiv preprint and has not been peer reviewed. The accuracy numbers come from scripted bots in one shooter game. They show that an LLM can recover traits from these records when the truth is known, not that it can do so for people. The authors expect the approach to carry over to other games whose play can be written in the same format, but they did not test that.</p>
+                <p>The probe-level result (0.92) comes from 30 sessions on a specially designed level, and the 0.43 comes from 90 sessions on the standard one, so the two differ in more than one respect. The difficulty experiment has a single run per cell, which supports the survival pattern but not fine comparisons. The opportunity ablation clearly affects Skill; the change for Collector is small.</p>
+                <p>In the human pilot, the same kind of LLM reader both supplied the profile and scored the outcome, so it is not an independent measure. The paper also reads each profile once and holds it fixed, although real players change as they learn. Finally, the regression model saw exact numbers where the LLM saw some of them only in coarse bands, so part of the gap between them may come from the record format.</p>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Can AI infer a player&#x27;s play style from gameplay data?</h3>
+                <p>Yes, to a useful degree, in a controlled test. In Beyond Asking (Lu, Yuan and Wang, arXiv 2608.16196), GPT-5.6-sol read text records of a shooter game and recovered four known traits of synthetic players at a mean rank correlation of 0.70. How accurate such readings are for real people is unknown, because a real player&#x27;s true traits cannot be observed.</p>
+                <h3>Is an LLM better than machine learning on gameplay features?</h3>
+                <p>Not in this benchmark. A regression model trained on 210 labeled sessions scored 0.77 against 0.70 for the best LLM reader. The LLM&#x27;s advantage is that it needs no training labels from the new level or player, only a fixed library of example sessions.</p>
+                <h3>Why can a player model be wrong even with good data?</h3>
+                <p>Often because the level never gave the player a chance to show the trait. In Beyond Asking, the tendency to collect rewards was recovered at 0.43 on a standard level, where rewards drop only from defeated enemies, and at 0.92 on a level built to offer rewards.</p>
+                <h3>Is behavior better than a questionnaire for personalizing a game?</h3>
+                <p>The evidence is promising but small. In a 12-person pilot, levels built from play behavior gave higher LLM ability readings than the baseline level for every participant, while levels built from questionnaires gave mixed readings. The study did not test statistical significance, and its measure was the LLM&#x27;s own reading, not enjoyment.</p>
+
+                <h2>Citation</h2>
+<pre><code>@article{lu2026beyond,
+  title     = { Beyond Asking: A Pipeline for Personalized Game Generation that Reads Players from Behavior },
+  author    = { Lu, Yifan and Yuan, Xiaopeng and Wang, Haohan },
+  journal   = { arXiv preprint arXiv:2608.16196 },
+  year      = { 2026 }
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="llms_simulate_real_online_discussions.html">Can LLMs simulate real online discussions? Testing synthetic people against real ones</a></li>
+                    <li><a href="ai_agents_gene_expression_analysis.html">Can AI agents analyze gene expression data like experts?</a></li>
+                    <li><a href="do_models_overfit_robustness_benchmarks.html">Do image models overfit robustness benchmarks? Another look at what a test really measures</a></li>
+                    <li><a href="rag_that_learns_over_time.html">Source learning for LLM agents: systems that improve with use</a></li>
+                    <li><a href="../preprints.html">All DREAM Lab preprints</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>
