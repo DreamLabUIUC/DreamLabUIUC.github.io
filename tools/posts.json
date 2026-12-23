@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/ai_chatbots_banned_books.html",
+    "title": "Do AI Chatbots Refuse to Talk About Banned Books?",
+    "date": "2026-12-23",
+    "description": "Do AI chatbots refuse to talk about banned books? Rarely: six models refused 0.13% of questions on challenged books, but warned more often (AIES 2026).",
+    "topic": "LLM content moderation",
+    "paper": "https://arxiv.org/abs/2608.11806"
+  },
+  {
     "path": "blogs/ai_infer_play_style_from_gameplay.html",
     "title": "Can AI Infer a Player's Play Style From Gameplay Data?",
     "date": "2026-12-21",

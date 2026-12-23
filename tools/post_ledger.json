@@ -4,6 +4,19 @@
   "_phase_doc": "1 = clearing the 2026 backlog (Mon+Wed new, Fri early). Set to 2 permanently the first time no unhandled 2026+ work remains; never set back to 1 (Wed newest, Mon+Fri early).",
   "entries": [
     {
+      "title": "Understanding Content Moderation in Large Language Models through Restricted Books: From Refusal to Warning",
+      "arxiv": "2608.11806",
+      "year": 2026,
+      "status": "published",
+      "slug": "ai_chatbots_banned_books",
+      "draft_date": "2026-12-23",
+      "kind": "new",
+      "primary_query": "do AI chatbots refuse to talk about banned books",
+      "published": true,
+      "venue": "AIES 2026",
+      "publish_date": "2026-12-23"
+    },
+    {
       "title": "Beyond Asking: A Pipeline for Personalized Game Generation that Reads Players from Behavior",
       "arxiv": "2608.16196",
       "year": 2026,
