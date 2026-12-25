@@ -23,6 +23,7 @@ Haohan Wang is an Assistant Professor in the School of Information Sciences, aff
 - [SecFid](https://dream.ischool.illinois.edu/secfid/): benchmark for security and fidelity of prompt injection defenses (ICML 2026 Spotlight)
 
 ## Blog posts
+- [Is Federated Learning Robust to Adversarial Attacks?](https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html) (2026-12-25): Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).
 - [Do AI Chatbots Refuse to Talk About Banned Books?](https://dream.ischool.illinois.edu/blogs/ai_chatbots_banned_books.html) (2026-12-23): Do AI chatbots refuse to talk about banned books? Rarely: six models refused 0.13% of questions on challenged books, but warned more often (AIES 2026).
 - [Can AI Infer a Player's Play Style From Gameplay Data?](https://dream.ischool.illinois.edu/blogs/ai_infer_play_style_from_gameplay.html) (2026-12-21): Can AI infer play style from gameplay data? An LLM recovered four known traits of synthetic players at 0.70 mean rank correlation (arXiv 2026).
 - [How Do You Distill a Self-Supervised Model Without Labels?](https://dream.ischool.illinois.edu/blogs/distill_self_supervised_model_without_labels.html) (2026-12-11): To distill a self-supervised model without labels, match its embedding space: an ECCV 2024 EfficientNet-B0 student hit 67.36% ImageNet top-1 vs 67.40%.

@@ -500,6 +500,18 @@
       "primary_query": "do different organs share the same protein networks",
       "published": false,
       "publish_date": "2026-12-09"
+    },
+    {
+      "title": "Towards Understanding Adversarial Transferability in Federated Learning",
+      "arxiv": "2310.00616",
+      "year": 2023,
+      "status": "published",
+      "slug": "federated_learning_adversarial_attacks",
+      "draft_date": "2026-12-25",
+      "kind": "early",
+      "primary_query": "is federated learning robust to adversarial attacks",
+      "published": true,
+      "publish_date": "2026-12-25"
     }
   ]
 }

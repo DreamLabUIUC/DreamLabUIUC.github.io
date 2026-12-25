@@ -1,0 +1,452 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Is Federated Learning Robust to Adversarial Attacks? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="Is Federated Learning Robust to Adversarial Attacks?">
+    <meta property="og:description" content="Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/federated_learning_adversarial_attacks/cover.png">
+    <meta property="article:published_time" content="2026-12-25">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="Is Federated Learning Robust to Adversarial Attacks?">
+    <meta name="twitter:description" content="Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/federated_learning_adversarial_attacks/cover.png">
+    <meta name="citation_title" content="Towards Understanding Adversarial Transferability in Federated Learning">
+    <meta name="citation_author" content="Li, Yijiang">
+    <meta name="citation_author" content="Gao, Ying">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2024/11">
+    <meta name="citation_journal_title" content="Transactions on Machine Learning Research">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2310.00616">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Is Federated Learning Robust to Adversarial Attacks?",
+      "description": "Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "url": "https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html",
+      "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html",
+      "image": "https://dream.ischool.illinois.edu/blogs/imgs/federated_learning_adversarial_attacks/cover.png",
+      "inLanguage": "en",
+      "keywords": [
+        "federated learning",
+        "adversarial attacks",
+        "adversarial transferability",
+        "malicious clients",
+        "adversarial robustness"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Yijiang Li",
+          "url": "https://williamium3000.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "Ying Gao"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://haohanwang.ischool.illinois.edu/#person",
+          "name": "Haohan Wang",
+          "url": "https://haohanwang.ischool.illinois.edu/"
+        }
+      ],
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://dream.ischool.illinois.edu/#lab",
+        "name": "DREAM Lab, UIUC",
+        "url": "https://dream.ischool.illinois.edu/"
+      },
+      "about": {
+        "@type": "ScholarlyArticle",
+        "name": "Towards Understanding Adversarial Transferability in Federated Learning",
+        "url": "https://arxiv.org/abs/2310.00616",
+        "sameAs": "https://openreview.net/forum?id=hafnY2PiTn",
+        "datePublished": "2024",
+        "publisher": "Transactions on Machine Learning Research",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Yijiang Li"
+          },
+          {
+            "@type": "Person",
+            "name": "Ying Gao"
+          },
+          {
+            "@type": "Person",
+            "name": "Haohan Wang"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DREAM Lab",
+          "item": "https://dream.ischool.illinois.edu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dream.ischool.illinois.edu/blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Is Federated Learning Robust to Adversarial Attacks?",
+          "item": "https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is federated learning more robust to adversarial attacks than centralized training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In some settings. In Li, Gao and Wang (TMLR 2024), attacks made on a centrally trained ResNet50 transferred to a federated CIFAR10 model 71.94% of the time and to a centralized one 91.48% of the time, when both had about 90% clean accuracy. Without adversarial training, both CIFAR10 models still fell to almost 0% accuracy when the attacker had full access to the model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a malicious client attack a federated model without poisoning it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A client can train honestly, keep its data, and later use that data to train its own surrogate model and craft adversarial examples. In the TMLR 2024 experiments with 100 clients on CIFAR10, pooling the data of 5 clients gave a transfer rate of 81% with AutoAttack, and 7 clients gave 85%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does averaging more clients per round make federated learning more robust?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In these experiments, yes. The transfer rate fell as more clients were averaged per round, with Spearman correlations between -0.71 and -0.83 across four tests on CIFAR10 (all p-values below .001). The same trend appeared with Krum, geometric mean and trimmed mean aggregation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do poisoning defenses such as Krum stop this attack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are not designed to. Krum and similar rules look for unusual updates during training, and in this attack the malicious clients send normal updates. Testing the finished model against adversarial examples built from a few clients' data is a more direct check."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>Is Federated Learning Robust to Adversarial Attacks?</h1>
+                <p>A model trained across many clients is harder to fool from the outside. A few clients who behave well during training can still turn their data against it.</p>
+                <p style="font-size:0.9em">
+                    By <a href="https://williamium3000.github.io/">Yijiang Li</a>, Ying Gao, and
+                    <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> &middot;
+                    <time datetime="2026-12-25">December 25, 2026</time> &middot;
+                    About our TMLR 2024 paper
+                </p>
+                <ul class="actions">
+                    <li><a href="https://arxiv.org/abs/2310.00616" class="button">Paper</a></li>
+                    <li><a href="https://openreview.net/forum?id=hafnY2PiTn" class="button alt">OpenReview</a></li>
+                </ul>
+            </header>
+
+            <p>Federated learning trains one model across many phones, hospitals or companies without collecting their data.
+                <strong>Is federated learning robust to adversarial attacks</strong>, the small input changes that make a
+                model give wrong answers? Our paper <em>Towards Understanding Adversarial Transferability in Federated Learning</em>, by Yijiang Li (University of California San Diego),
+                Ying Gao (South China University of Technology) and Haohan Wang (University of Illinois
+                Urbana-Champaign), published in Transactions on Machine Learning Research (TMLR) in 2024, gives a
+                two-part answer. Attacks built on a centrally trained model work less often on a federated one. But
+                clients who took part in training honestly can use their own data to build attacks that work most of the
+                time.</p>
+
+            <figure>
+                    <img src="imgs/federated_learning_adversarial_attacks/cover.png" alt="Grouped bar chart of transfer rates for attacks made on a centralized model. Centralized versus federated target: ResNet50 on CIFAR10 91.48 vs 71.94 percent, CNN on CIFAR10 68.19 vs 56.59, ResNet50 on ImageNet200 83.13 vs 54.00" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Attacks made on a centralized model, tested on a second centralized model and on a federated model of similar clean accuracy (data: Table 2 of arXiv:2310.00616).</figcaption>
+                </figure>
+
+            <!-- Answer-first summary. -->
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>In <em>Towards Understanding Adversarial Transferability in Federated Learning</em> (Li, Gao and Wang, TMLR 2024), adversarial images made on a centrally trained
+                        ResNet50 fooled a federated CIFAR10 model 71.94% of the time, against 91.48% for a centralized
+                        model of similar accuracy. On ImageNet200 the rates were 54.00% and 83.13%.</li>
+                    <li>Malicious clients do not need to poison training: in the TMLR 2024 study, data from 5 of 100
+                        clients was enough for an 81% transfer rate against a federated ResNet50 on CIFAR10 with
+                        AutoAttack, and data from 7 clients gave 85%.</li>
+                    <li>Averaging more clients per round lowered the attack's transfer rate in all four CIFAR10 tests in
+                        the TMLR 2024 paper, with Spearman correlations from -0.71 to -0.83 (p &lt; .001).</li>
+                    <li>Federated training is not a defense by itself: with full access to the model, a standard PGD
+                        attack left an undefended federated ResNet50 at 0.05% accuracy on CIFAR10 (Li, Gao and Wang, TMLR
+                        2024, Table 1).</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Can a client attack a federated model without poisoning it?</h2>
+                <p>Most security work on federated learning looks at what happens during training: a client sends bad
+                    updates to break the model or to plant a backdoor. Defenses therefore look for updates that stand
+                    out. Our paper asks about a client who never stands out.</p>
+                <p>These clients join, train honestly and send normal updates. Once the model is deployed, they pool the
+                    data they already hold, train their own copycat model on it, and use the copycat to craft images that
+                    are misclassified. Since they do nothing hostile during training, there is no odd update to detect.
+                    The attacker is assumed not to see the deployed model. The paper's example is a keyboard app such as
+                    Google's Gboard, where the provider can encrypt or encapsulate the local training.</p>
+                <figure>
+                    <img src="imgs/federated_learning_adversarial_attacks/figure1.png" alt="Diagram in two stages. During training, benign and malicious clients both train honestly, the server averages their updates and produces the federated model. After training, the malicious clients pool their data, train a surrogate model, make adversarial images on it, and use them to attack the federated model." style="max-width:100%"/>
+                    <figcaption class="figure-caption">The attack studied in the paper: honest during training, hostile only afterwards (Algorithm 1 of arXiv:2310.00616).</figcaption>
+                </figure>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Federated learning</strong></dt>
+                    <dd>Training a shared model by sending it to many clients, letting each train on its own data, and
+                        averaging their updates on a server, so raw data never leaves the client.</dd>
+                    <dt><strong>Adversarial example</strong></dt>
+                    <dd>An input with a small, deliberate change that makes a model give a wrong answer.</dd>
+                    <dt><strong>White-box attack</strong></dt>
+                    <dd>An attack by someone who can see the model's parameters.</dd>
+                    <dt><strong>Transfer attack</strong></dt>
+                    <dd>An attack made on one model, the surrogate, and then used against another model that the attacker
+                        cannot see.</dd>
+                    <dt><strong>Transfer rate</strong></dt>
+                    <dd>Among images that both models classify correctly and that fool the surrogate once attacked, the
+                        share that also fool the target.</dd>
+                    <dt><strong>PGD and AutoAttack</strong></dt>
+                    <dd>PGD (projected gradient descent) is a standard step-by-step attack; AutoAttack is a stronger
+                        combination of several attacks.</dd>
+                </dl>
+
+                <h2>Is federated learning more robust than centralized training?</h2>
+                <p>Against transferred attacks, yes, with one condition: the two models must be equally accurate on
+                    normal images. The paper stops training early so that both reach about the same clean accuracy (90%
+                    for ResNet50 and 75% for the CNN on CIFAR10, 55% on ImageNet200). It then crosses the two kinds of
+                    training as attacker and target:</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Setting</th><th>Surrogate</th><th>Federated target</th><th>Centralized target</th></tr></thead>
+                    <tbody>
+                    <tr><td>ResNet50, CIFAR10</td><td>Centralized</td><td><strong>71.94</strong></td><td>91.48</td></tr>
+                    <tr><td>ResNet50, CIFAR10</td><td>Federated</td><td>99.83</td><td>97.67</td></tr>
+                    <tr><td>CNN, CIFAR10</td><td>Centralized</td><td><strong>56.59</strong></td><td>68.19</td></tr>
+                    <tr><td>CNN, CIFAR10</td><td>Federated</td><td>76.32</td><td>71.84</td></tr>
+                    <tr><td>ResNet50, ImageNet200</td><td>Centralized</td><td><strong>54.00</strong></td><td>83.13</td></tr>
+                    <tr><td>ResNet50, ImageNet200</td><td>Federated</td><td>95.60</td><td>86.74</td></tr>
+                    </tbody>
+                </table>
+                <p>Transfer rate (%) of PGD attacks, from Table 2 of the paper; lower is safer. The advantage appears only
+                    when the attacker's surrogate was trained centrally. A surrogate that was itself trained in a
+                    federated way transferred to the federated target 99.83% of the time on CIFAR10. So part of the
+                    protection comes from a mismatch between the two kinds of training, which an informed attacker can
+                    remove.</p>
+                <p>With full access to the model, the picture depends on the setup. The table shows accuracy under a
+                    10-step PGD attack when clean accuracy is matched (Table 1):</p>
+                <table class="comparison-table">
+                    <thead><tr><th>ResNet50</th><th>Centralized</th><th>Federated</th></tr></thead>
+                    <tbody>
+                    <tr><td>CIFAR10, normal training</td><td>0.01</td><td>0.05</td></tr>
+                    <tr><td>CIFAR10, adversarial training</td><td>23.27</td><td>36.44</td></tr>
+                    <tr><td>ImageNet200, normal training</td><td>3.68</td><td>13.42</td></tr>
+                    <tr><td>ImageNet200, adversarial training</td><td>31.20</td><td>38.31</td></tr>
+                    </tbody>
+                </table>
+                <p>Matching matters. When both CIFAR10 models were adversarially trained to the end instead, the
+                    centralized one was more accurate on clean images (89.46% vs 81.05%) and also under attack (46.09% vs
+                    39.11%). On ImageNet200 the federated model stayed ahead under attack in both comparisons.</p>
+
+                <h2>How much client data does an attacker need?</h2>
+                <p>The CIFAR10 training set was split evenly across 100 clients. With one client's data and a plain PGD
+                    attack, almost nothing transferred: 2.49%. Common training tricks changed that. ImageNet pretraining
+                    plus automatic data augmentation raised the rate to 36% with one client and 48% with two. With
+                    augmentation and AutoAttack, 5 clients reached 81% and 7 clients 85%.</p>
+                <figure>
+                    <img src="imgs/federated_learning_adversarial_attacks/figure2.png" alt="Horizontal bar chart of transfer rate against a federated ResNet50 on CIFAR10 with 100 clients: 1 client with plain PGD 2.49 percent, 1 client with pretraining and augmentation 36, 2 clients with pretraining and augmentation 48, 5 clients with AutoAttack 81, 7 clients with AutoAttack 85" style="max-width:100%"/>
+                    <figcaption class="figure-caption">The rows use different attack recipes, so they show what an attacker could reach, not the effect of client count alone (data: Sections 1 and 4.3 and Table 4 of arXiv:2310.00616).</figcaption>
+                </figure>
+                <p>More data is not always better for the attacker. The centrally trained surrogate peaked at about 90%
+                    with 20 clients' data and then declined; the paper attributes this to the surrogate becoming a good
+                    centralized model, whose decision boundary differs from the federated one. Training the surrogate in
+                    a federated way removed the decline and reached 99%.</p>
+                <p>Having actual training data mattered. Surrogates trained on data from a similar distribution, or on the
+                    related CIFAR100 dataset, were less effective, which is why taking part in training helps the
+                    attacker.</p>
+
+                <h2>Why are federated models harder to fool?</h2>
+                <p>The paper points to two properties of federated training and tests each one:</p>
+                <ul>
+                    <li><strong>Data is spread out and uneven.</strong> Splitting the data across more clients lowered the
+                        transfer rate (Spearman correlation -0.63 for ResNet50 and -0.83 for the CNN). Making clients'
+                        data less alike also lowered it for ResNet50. For the CNN, two of the three ways of making data
+                        uneven showed no significant effect.</li>
+                    <li><strong>Updates are averaged.</strong> The more clients averaged in each round, the lower the
+                        transfer rate, for both architectures and for both a full-data and a 30-client surrogate.</li>
+                </ul>
+                <p>A theoretical analysis under simplifying assumptions points the same way: the lower bound on how well
+                    an attack transfers shrinks as client data becomes less alike, and the expected error on adversarial
+                    inputs falls as more models are averaged.</p>
+
+                <h2>What do other studies say about adversarial attacks in federated learning?</h2>
+                <ul>
+                    <li><strong>As fragile as centralized models when undefended.</strong> <a href="https://arxiv.org/abs/2302.09479">Delving into the Adversarial Robustness of Federated Learning</a>
+                        (Zhang, Li, Chen and colleagues, AAAI 2023) measured 0% accuracy under a 40-step PGD attack for
+                        both centralized and federated models on six image datasets. That agrees with our undefended
+                        CIFAR10 result. The authors also propose DBFAT, which improves both accuracy and robustness of
+                        federated adversarial training.</li>
+                    <li><strong>Adversarial training carries over, at a cost.</strong> <a href="https://arxiv.org/abs/2012.01791">FAT: Federated Adversarial Training</a>
+                        (Zizzo, Rawat, Sinn and Buesser, NeurIPS 2020 workshop) reached 35.59% adversarial accuracy on
+                        CIFAR10 in the federated setting against 38.58% centralized. The federated model was also less
+                        accurate on clean images (70.29% vs 75.20%), the kind of gap our matched comparison removes.</li>
+                    <li><strong>Clients who can see the model are a harder threat.</strong> <a href="https://arxiv.org/abs/2209.08412">Characterizing Internal Evasion Attacks in Federated Learning</a>
+                        (Kim, Singh, Madaan and Joe-Wong, AISTATS 2023) assumes, unlike us, that clients know the shared
+                        model. With standard federated averaging, robustness to such insiders was 0.00 on all three
+                        datasets tested. Combining personalized models with adversarial training raised relative
+                        robustness to insiders by 60% over federated adversarial training.</li>
+                    <li><strong>Client data shapes what transfers.</strong> <a href="https://arxiv.org/abs/2608.25133">Rethinking the Transferable Adversarial Attacks and Robust Defense in Federated Learning</a>
+                        (Xiong, Mukherjee, Cho and Li, ICCCN 2026) analyzes how the shift between clients' data affects
+                        transfer between client models, and proposes a defense based on adversarial training.</li>
+                    <li><strong>Transfer beyond federated learning.</strong> <a href="https://arxiv.org/abs/1809.02861">Why Do Adversarial Attacks Transfer?</a>
+                        (Demontis, Melis, Pintor and colleagues, USENIX Security 2019) highlights two factors: how
+                        vulnerable the target is and how complex the surrogate is. Our analysis builds on its measure of
+                        transferability.</li>
+                </ul>
+                <p>Read together, these studies disagree less than they seem to. The answer depends on whether the
+                    attacker sees the model, whether the model was adversarially trained, and whether the comparison
+                    matches clean accuracy.</p>
+
+                <h2>How can you make a federated model harder to attack?</h2>
+                <ul>
+                    <li><strong>Average more clients per round</strong> where communication allows it. The paper recommends
+                        this directly, and the trend also held with Krum, geometric mean and trimmed mean aggregation.</li>
+                    <li><strong>Test with an insider attack.</strong> Take a few clients' data, train a surrogate, and
+                        measure the transfer rate before deployment. Include a surrogate trained in a federated way.</li>
+                    <li><strong>Do not rely on update screening alone.</strong> It targets poisoning, and these clients send
+                        normal updates.</li>
+                    <li><strong>Consider adversarial training</strong>, and budget for the loss in clean accuracy.</li>
+                </ul>
+
+                <h2>What this does not show</h2>
+                <ul>
+                    <li>The experiments use image classifiers (a small CNN, ResNets and VGG16) on CIFAR10, CIFAR100, SVHN
+                        and ImageNet200. Language models and real deployed systems were not tested.</li>
+                    <li>The main setup has 100 equal clients, while real systems can have far more. With only 10 clients,
+                        2 malicious ones were enough for a transfer rate of about 90%.</li>
+                    <li>The attacker is assumed not to see the model. If clients can read the model they receive, stronger
+                        attacks apply: an attack using a saved checkpoint from epoch 60 of training transferred 94.66% of
+                        the time (Table 4).</li>
+                    <li>The robustness advantage was measured at matched clean accuracy, which means stopping models early.
+                        Fully trained models can rank differently, as on CIFAR10 with adversarial training.</li>
+                    <li>The theory covers simplified models with strongly convex losses, so it supports the experiments
+                        but does not prove the result for deep networks.</li>
+                </ul>
+
+                <h2>Frequently asked questions</h2>
+                <h3>Is federated learning more robust to adversarial attacks than centralized training?</h3>
+                <p>In some settings. In Li, Gao and Wang (TMLR 2024), attacks made on a centrally trained ResNet50 transferred to a federated CIFAR10 model 71.94% of the time and to a centralized one 91.48% of the time, when both had about 90% clean accuracy. Without adversarial training, both CIFAR10 models still fell to almost 0% accuracy when the attacker had full access to the model.</p>
+                <h3>Can a malicious client attack a federated model without poisoning it?</h3>
+                <p>Yes. A client can train honestly, keep its data, and later use that data to train its own surrogate model and craft adversarial examples. In the TMLR 2024 experiments with 100 clients on CIFAR10, pooling the data of 5 clients gave a transfer rate of 81% with AutoAttack, and 7 clients gave 85%.</p>
+                <h3>Does averaging more clients per round make federated learning more robust?</h3>
+                <p>In these experiments, yes. The transfer rate fell as more clients were averaged per round, with Spearman correlations between -0.71 and -0.83 across four tests on CIFAR10 (all p-values below .001). The same trend appeared with Krum, geometric mean and trimmed mean aggregation.</p>
+                <h3>Do poisoning defenses such as Krum stop this attack?</h3>
+                <p>They are not designed to. Krum and similar rules look for unusual updates during training, and in this attack the malicious clients send normal updates. Testing the finished model against adversarial examples built from a few clients' data is a more direct check.</p>
+
+                <h2>Citation</h2>
+<pre><code>@article{li2024transferability,
+  title   = {Towards Understanding Adversarial Transferability in Federated Learning},
+  author  = {Li, Yijiang and Gao, Ying and Wang, Haohan},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2024},
+  url     = {https://openreview.net/forum?id=hafnY2PiTn}
+}</code></pre>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="../publications.html#tagML_Li-TMLR24a">The TMLR 2024 paper on adversarial transferability in federated learning in our publication list</a></li>
+                    <li><a href="adversarially_robust_dataset_distillation.html">Can dataset distillation produce adversarially robust models? Another case where robustness depends on how training data is handled</a></li>
+                    <li><a href="vision_transformer_robustness_nullspace.html">Vision transformer robustness: the input changes a ViT cannot see</a></li>
+                    <li><a href="do_models_overfit_robustness_benchmarks.html">Do image models overfit robustness benchmarks like ImageNet-C?</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>

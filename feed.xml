@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Is Federated Learning Robust to Adversarial Attacks?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html</guid>
+    <pubDate>Fri, 25 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Trustworthy ML</category>
+    <description>Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).</description>
+  </item>
   <item>
     <title>Do AI Chatbots Refuse to Talk About Banned Books?</title>
     <link>https://dream.ischool.illinois.edu/blogs/ai_chatbots_banned_books.html</link>

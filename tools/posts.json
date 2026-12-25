@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/federated_learning_adversarial_attacks.html",
+    "title": "Is Federated Learning Robust to Adversarial Attacks?",
+    "date": "2026-12-25",
+    "description": "Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).",
+    "topic": "Trustworthy ML",
+    "paper": "https://arxiv.org/abs/2310.00616"
+  },
+  {
     "path": "blogs/ai_chatbots_banned_books.html",
     "title": "Do AI Chatbots Refuse to Talk About Banned Books?",
     "date": "2026-12-23",
