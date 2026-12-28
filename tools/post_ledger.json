@@ -512,6 +512,18 @@
       "primary_query": "is federated learning robust to adversarial attacks",
       "published": true,
       "publish_date": "2026-12-25"
+    },
+    {
+      "title": "CARD: Controlled Agentic Reddit Discussions for Credit Card Simulation",
+      "arxiv": "2608.09790",
+      "year": 2026,
+      "status": "published",
+      "slug": "ai_simulate_consumers_credit_cards",
+      "draft_date": "2026-12-28",
+      "kind": "new",
+      "primary_query": "can AI simulate how consumers talk about credit cards",
+      "published": false,
+      "publish_date": "2026-12-28"
     }
   ]
 }

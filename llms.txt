@@ -23,6 +23,7 @@ Haohan Wang is an Assistant Professor in the School of Information Sciences, aff
 - [SecFid](https://dream.ischool.illinois.edu/secfid/): benchmark for security and fidelity of prompt injection defenses (ICML 2026 Spotlight)
 
 ## Blog posts
+- [Can AI Simulate How Consumers Talk About Credit Cards?](https://dream.ischool.illinois.edu/blogs/ai_simulate_consumers_credit_cards.html) (2026-12-28): Can AI simulate how consumers talk about credit cards? CARD threads showed no detectable gap from real Reddit on up to 91.7% of tests (arXiv 2026).
 - [Is Federated Learning Robust to Adversarial Attacks?](https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html) (2026-12-25): Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).
 - [Do AI Chatbots Refuse to Talk About Banned Books?](https://dream.ischool.illinois.edu/blogs/ai_chatbots_banned_books.html) (2026-12-23): Do AI chatbots refuse to talk about banned books? Rarely: six models refused 0.13% of questions on challenged books, but warned more often (AIES 2026).
 - [Can AI Infer a Player's Play Style From Gameplay Data?](https://dream.ischool.illinois.edu/blogs/ai_infer_play_style_from_gameplay.html) (2026-12-21): Can AI infer play style from gameplay data? An LLM recovered four known traits of synthetic players at 0.70 mean rank correlation (arXiv 2026).

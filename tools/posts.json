@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/ai_simulate_consumers_credit_cards.html",
+    "title": "Can AI Simulate How Consumers Talk About Credit Cards?",
+    "date": "2026-12-28",
+    "description": "Can AI simulate how consumers talk about credit cards? CARD threads showed no detectable gap from real Reddit on up to 91.7% of tests (arXiv 2026).",
+    "topic": "LLM social simulation",
+    "paper": "https://arxiv.org/abs/2608.09790"
+  },
+  {
     "path": "blogs/federated_learning_adversarial_attacks.html",
     "title": "Is Federated Learning Robust to Adversarial Attacks?",
     "date": "2026-12-25",
