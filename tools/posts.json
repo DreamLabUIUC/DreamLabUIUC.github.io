@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/cell_communication_gene_regulation.html",
+    "title": "How Does Cell-Cell Communication Affect Gene Regulation?",
+    "date": "2026-12-30",
+    "description": "How does cell-cell communication affect gene regulation? HEISN infers both together; its top gene links beat chance 1.25 to 2.65-fold in simulated tissue.",
+    "topic": "Spatial transcriptomics",
+    "paper": "https://doi.org/10.64898/2026.12.11.773346"
+  },
+  {
     "path": "blogs/ai_simulate_consumers_credit_cards.html",
     "title": "Can AI Simulate How Consumers Talk About Credit Cards?",
     "date": "2026-12-28",

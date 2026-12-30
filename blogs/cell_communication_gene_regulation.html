@@ -1,0 +1,433 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>How Does Cell-Cell Communication Affect Gene Regulation? | DREAM Lab, UIUC</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="How does cell-cell communication affect gene regulation? HEISN infers both together; its top gene links beat chance 1.25 to 2.65-fold in simulated tissue.">
+    <link rel="canonical" href="https://dream.ischool.illinois.edu/blogs/cell_communication_gene_regulation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DREAM Lab, UIUC">
+    <meta property="og:title" content="How Does Cell-Cell Communication Affect Gene Regulation?">
+    <meta property="og:description" content="How does cell-cell communication affect gene regulation? HEISN infers both together; its top gene links beat chance 1.25 to 2.65-fold in simulated tissue.">
+    <meta property="og:url" content="https://dream.ischool.illinois.edu/blogs/cell_communication_gene_regulation.html">
+    <meta property="og:image" content="https://dream.ischool.illinois.edu/blogs/imgs/cell_communication_gene_regulation/cover.png">
+    <meta property="article:published_time" content="2026-12-30">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HaohanWang">
+    <meta name="twitter:title" content="How Does Cell-Cell Communication Affect Gene Regulation?">
+    <meta name="twitter:description" content="How does cell-cell communication affect gene regulation? HEISN infers both together; its top gene links beat chance 1.25 to 2.65-fold in simulated tissue.">
+    <meta name="twitter:image" content="https://dream.ischool.illinois.edu/blogs/imgs/cell_communication_gene_regulation/cover.png">
+    <meta name="citation_title" content="Inferring spatially varying intercellular and intracellular signaling via hierarchical graph neural networks">
+    <meta name="citation_author" content="Li, Yurui">
+    <meta name="citation_author" content="Yu, Ziyu">
+    <meta name="citation_author" content="Zhang, Xingcai">
+    <meta name="citation_author" content="Wang, Haohan">
+    <meta name="citation_publication_date" content="2026/12/14">
+    <meta name="citation_journal_title" content="bioRxiv">
+    <meta name="citation_doi" content="10.64898/2026.12.11.773346">
+    <meta name="citation_abstract_html_url" content="https://www.biorxiv.org/content/10.64898/2026.12.11.773346v1">
+    <meta name="citation_pdf_url" content="https://www.biorxiv.org/content/10.64898/2026.12.11.773346v1.full.pdf">
+    <link rel="alternate" type="application/rss+xml" title="DREAM Lab blog" href="https://dream.ischool.illinois.edu/feed.xml">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How Does Cell-Cell Communication Affect Gene Regulation?",
+      "description": "How does cell-cell communication affect gene regulation? HEISN infers both together; its top gene links beat chance 1.25 to 2.65-fold in simulated tissue.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://dream.ischool.illinois.edu/blogs/cell_communication_gene_regulation.html",
+      "mainEntityOfPage": "https://dream.ischool.illinois.edu/blogs/cell_communication_gene_regulation.html",
+      "image": "https://dream.ischool.illinois.edu/blogs/imgs/cell_communication_gene_regulation/cover.png",
+      "inLanguage": "en",
+      "keywords": [
+        "cell-cell communication",
+        "gene regulatory network",
+        "spatial transcriptomics",
+        "ligand-receptor signaling",
+        "graph neural network",
+        "oral squamous cell carcinoma",
+        "Alzheimer's disease"
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Yurui Li",
+          "url": "https://dream.ischool.illinois.edu/people/yurui-li/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://haohanwang.ischool.illinois.edu/#person",
+          "name": "Haohan Wang",
+          "url": "https://haohanwang.ischool.illinois.edu/"
+        }
+      ],
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://dream.ischool.illinois.edu/#lab",
+        "name": "DREAM Lab, UIUC",
+        "url": "https://dream.ischool.illinois.edu/"
+      },
+      "about": [
+        {
+          "@type": "ScholarlyArticle",
+          "name": "Inferring spatially varying intercellular and intracellular signaling via hierarchical graph neural networks",
+          "url": "https://doi.org/10.64898/2026.12.11.773346",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "DOI",
+            "value": "10.64898/2026.12.11.773346"
+          },
+          "datePublished": "2026-12-14",
+          "publisher": "bioRxiv",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Yurui Li",
+              "identifier": "https://orcid.org/0009-0000-8016-3958"
+            },
+            {
+              "@type": "Person",
+              "name": "Ziyu Yu",
+              "identifier": "https://orcid.org/0000-0001-7040-9563"
+            },
+            {
+              "@type": "Person",
+              "name": "Xingcai Zhang",
+              "identifier": "https://orcid.org/0000-0001-7114-1095"
+            },
+            {
+              "@type": "Person",
+              "name": "Haohan Wang",
+              "identifier": "https://orcid.org/0000-0002-1826-4069"
+            }
+          ]
+        },
+        {
+          "@type": "Thing",
+          "name": "Cell-cell communication",
+          "description": "Signaling between cells, often through a ligand from one cell binding a receptor on another."
+        },
+        {
+          "@type": "Thing",
+          "name": "Gene regulatory network",
+          "description": "A map of which genes, such as transcription factors, control the expression of which other genes."
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "MedicalCondition",
+          "name": "Oral squamous cell carcinoma",
+          "sameAs": "https://en.wikipedia.org/wiki/Oral_cancer"
+        },
+        {
+          "@type": "MedicalCondition",
+          "name": "Alzheimer's disease",
+          "sameAs": "https://en.wikipedia.org/wiki/Alzheimer%27s_disease"
+        },
+        {
+          "@type": "Dataset",
+          "name": "GSE208253: spatial transcriptomics of oral squamous cell carcinoma",
+          "description": "Visium spatial transcriptomics of oral squamous cell carcinoma, used for the HEISN tumor case study.",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE208253"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "HEISN",
+          "codeRepository": "https://github.com/lyrrrr/HEISN"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DREAM Lab",
+          "item": "https://dream.ischool.illinois.edu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://dream.ischool.illinois.edu/blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Does Cell-Cell Communication Affect Gene Regulation?",
+          "item": "https://dream.ischool.illinois.edu/blogs/cell_communication_gene_regulation.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does cell-cell communication affect gene regulation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A neighboring cell releases or displays a ligand, a matching receptor on the receiving cell picks it up, and signaling inside that cell changes the activity of transcription factors. Those transcription factors raise or lower the expression of their target genes. The genes that change can include new ligands, so the influence can run back to the neighbors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can spatial transcriptomics show that one cell changed another cell’s genes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by itself. Spatial transcriptomics records which genes are expressed and where, so a model can find signals and gene links that vary together. HEISN’s authors describe its output as candidate interactions and spatial associations, and say that establishing cause needs perturbation, longitudinal or other interventional data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What data does HEISN need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HEISN takes a gene expression matrix and the spatial coordinates of each cell or spot, and starts from known ligand-receptor and transcription factor-target pairs. The preprint applies it to Visium data (1,836 spots) and MERFISH data (4,013 cells). The code is public at github.com/lyrrrr/HEISN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is HEISN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In four simulated datasets it had the highest early precision ratio of six methods, for both communication (1.15 to 1.51) and gene regulation (1.25 to 2.65), where 1 means chance. On AUPRC ratio, a measure over the full ranking, it was first in two of four settings for each task. Its predictions in real tissue have not been validated experimentally."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../assets2/css/main.css"/>
+    <link rel="stylesheet" href="blog.css"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <noscript>
+        <link rel="stylesheet" href="../assets2/css/noscript.css"/>
+    </noscript>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <nav id="nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../overview.html">Overview</a></li>
+                <li><a href="../people.html">People</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blogs.html">Blogs</a></li>
+                <li><a href="../software.html">Software</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+        <div class="container">
+            <article>
+            <header class="major">
+                <h1>How Does Cell-Cell Communication Affect Gene Regulation?</h1>
+                <p>Signals from neighboring cells change which genes a cell uses. HEISN, a graph neural network, estimates the signals and the gene wiring together, at each spot or cell in a tissue.</p>
+                <p style="font-size:0.9em">
+                    By <a href="https://dream.ischool.illinois.edu/people/yurui-li/">Yurui Li</a>, <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a>, and others &middot;
+                    <time datetime="2026-12-30">December 30, 2026</time> &middot;
+                    About our bioRxiv preprint (not yet peer reviewed)
+                </p>
+                <ul class="actions">
+                    <li><a href="https://doi.org/10.64898/2026.12.11.773346" class="button">Paper</a></li>
+                    <li><a href="https://github.com/lyrrrr/HEISN" class="button alt">Code</a></li>
+                </ul>
+            </header>
+
+            <div class="intro-box">
+                <h2 style="margin-top:0">Key findings</h2>
+                <ul>
+                    <li>HEISN (Li, Yu, Zhang and Wang, bioRxiv 2026) infers cell-cell communication and gene regulatory networks in one model from spatial transcriptomics, so that each estimate informs the other at the level of single cells or spots.</li>
+                    <li>In four simulated datasets, HEISN had the highest early precision ratio of six methods for gene regulation, at 1.25 to 2.65 times chance, and of six methods for communication, at 1.15 to 1.51 times chance (bioRxiv 2026).</li>
+                    <li>HEISN did not win on every measure: on AUPRC ratio it ranked first in two of the four simulated settings for each task, with CellNEST or CeSpGRN ahead in the others (bioRxiv 2026).</li>
+                    <li>In one oral squamous cell carcinoma sample, 86 of 212 candidate transcription factor&ndash;target pairs differed significantly between every pair of four tissue regions, from noncancer tissue to tumor core (HEISN, bioRxiv 2026).</li>
+                </ul>
+            </div>
+
+            <p style="font-size:0.9em"><strong>Note for patients and families:</strong> this is early computational research on one tumor sample and one donated brain. It is not a test or a treatment, and it should not guide medical decisions. Questions about oral cancer or Alzheimer's disease belong with your clinician.</p>
+
+            <section>
+                <h2>What happens inside a cell when a neighbor sends a signal?</h2>
+                <p>How does cell-cell communication affect gene regulation? A neighboring cell releases or displays a molecule called a ligand. A matching receptor on the receiving cell picks it up. Signaling inside that cell then changes the activity of transcription factors, the proteins that turn genes up or down. Some of the genes that change make new signals, so the influence can run back the other way.</p>
+                <figure>
+                    <img src="imgs/cell_communication_gene_regulation/cover.png" alt="Diagram of how a neighbor cell sends a signal to a receptor on a receiving cell, which acts through a transcription factor on a target gene" style="max-width:100%"/>
+                    <figcaption class="figure-caption">The path from a neighbor&rsquo;s signal to a gene. HEISN scores the first step and the last step together.</figcaption>
+                </figure>
+                <p>Biologists know this chain well. Measuring it across a whole tissue is hard. Spatial transcriptomics reports which genes are active at each location, but it does not record who signaled to whom, or which transcription factor acted on which gene. Both have to be inferred.</p>
+                <p>They are usually inferred separately. A tool that looks only at signals cannot tell whether a signal had any effect on the receiving cell. A tool that looks only at gene wiring can mistake a response to a neighbor for something built into the cell. <a href="https://doi.org/10.64898/2026.12.11.773346">Inferring spatially varying intercellular and intracellular signaling via hierarchical graph neural networks</a>, a 2026 bioRxiv preprint by <a href="https://dream.ischool.illinois.edu/people/yurui-li/">Yurui Li</a>, Ziyu Yu, Xingcai Zhang and <a href="https://haohanwang.ischool.illinois.edu/">Haohan Wang</a> of the University of Illinois Urbana-Champaign and collaborators, estimates the two together. The method is called HEISN, for Hierarchical Extracellular&ndash;Intracellular Signaling Network.</p>
+
+                <h2>Key terms</h2>
+                <dl>
+                    <dt><strong>Cell-cell communication</strong></dt>
+                    <dd>Signaling between cells, here through a ligand made by one cell and a receptor on another.</dd>
+                    <dt><strong>Gene regulatory network</strong></dt>
+                    <dd>A map of which genes control the expression of which others.</dd>
+                    <dt><strong>Transcription factor</strong></dt>
+                    <dd>A protein that raises or lowers the expression of its target genes.</dd>
+                    <dt><strong>Spatial transcriptomics</strong></dt>
+                    <dd>Technology that measures gene expression while keeping track of where in the tissue it was measured. Visium measures small spots that can mix several cells; MERFISH measures single cells.</dd>
+                    <dt><strong>Early precision ratio (EPR)</strong></dt>
+                    <dd>How often a method&rsquo;s highest-ranked links are correct, divided by the rate expected from random ranking. A value of 1 is chance.</dd>
+                    <dt><strong>AUPRC ratio</strong></dt>
+                    <dd>The same comparison with chance, computed over the whole ranking instead of only the top.</dd>
+                </dl>
+
+                <h2>How can one model infer signals and gene regulation together?</h2>
+                <p>HEISN builds two connected graphs. In the lower one, each cell has its own network of genes. In the upper one, cells are linked to nearby cells wherever a known ligand and its receptor are both expressed.</p>
+                <figure>
+                    <img src="imgs/cell_communication_gene_regulation/figure_method.png" alt="Two-layer diagram of HEISN: the upper layer links neighboring cells by ligand-receptor signals, the lower layer holds a different gene network inside each cell, and arrows show each layer updating the other" style="max-width:100%"/>
+                    <figcaption class="figure-caption">The two layers of HEISN. Every cell starts from the same prior gene network, and training makes the networks differ from place to place.</figcaption>
+                </figure>
+                <ol>
+                    <li><strong>Summarize each cell.</strong> A variational graph autoencoder learns to compress a gene network and its expression values into one compact description, and to rebuild both from it. It is trained on simulated pairs of networks and expression.</li>
+                    <li><strong>Let neighbors talk.</strong> A graph attention network passes those descriptions between neighboring cells along the ligand&ndash;receptor links. The attention each link receives becomes its communication score.</li>
+                    <li><strong>Check against the data.</strong> Each updated description is decoded back into gene expression and compared with what was measured. That error trains the attention scores, and the same description also yields the cell&rsquo;s own gene network.</li>
+                </ol>
+                <p>HEISN scores pairs that are already in curated databases. It does not propose new ligand&ndash;receptor or transcription factor&ndash;target pairs.</p>
+
+                <h2>How well does it recover known signals and gene links?</h2>
+                <p>Nobody has a verified map of every signal and gene link in a real tissue, so the test used simulated tissue where the answer is known. The authors extended the simulator <a href="https://doi.org/10.1038/s41592-025-02651-0">scMultiSim</a> (Li et al., Nature Methods 2025) so that a signal from a neighbor changes gene regulation in the cell that receives it. Each dataset had 2,000 cells.</p>
+                <figure>
+                    <img src="imgs/cell_communication_gene_regulation/figure_benchmark.png" alt="Bar charts of early precision ratio in four simulated settings. HEISN scores 1.51, 1.18, 1.47 and 1.15 for communication and 1.26, 1.25, 1.30 and 2.65 for gene regulation, above the best competing method each time" style="max-width:100%"/>
+                    <figcaption class="figure-caption">Early precision ratio for HEISN and for the best competing method in each setting. The size of the lead varies a lot.</figcaption>
+                </figure>
+                <table class="comparison-table">
+                    <thead><tr><th>Simulated setting</th><th>Communication EPR: HEISN</th><th>Best other method</th><th>Gene regulation EPR: HEISN</th><th>Best other method</th></tr></thead>
+                    <tbody>
+                        <tr><td>100 genes, noise 0.1</td><td>1.51</td><td>1.42 (COMMOT)</td><td>1.26</td><td>1.06 (SVGRN)</td></tr>
+                        <tr><td>100 genes, noise 0.5</td><td>1.18</td><td>0.94 (SpaTalk)</td><td>1.25</td><td>1.22 (GRNBoost2)</td></tr>
+                        <tr><td>100 genes, noise 1.0</td><td>1.47</td><td>1.13 (Giotto)</td><td>1.30</td><td>1.05 (locaTE)</td></tr>
+                        <tr><td>200 genes, noise 0.1</td><td>1.15</td><td>1.13 (CellNEST)</td><td>2.65</td><td>1.53 (GRNBoost2)</td></tr>
+                    </tbody>
+                </table>
+                <p>HEISN led on early precision in all eight comparisons. Two of those leads were narrow: 1.15 against 1.13, and 1.25 against 1.22. Over the full ranking the result was mixed. For communication, CellNEST had the higher AUPRC ratio in both low-noise settings, including 1.08 against 1.01 with 200 genes. For gene regulation, CeSpGRN was ahead in two settings, including 2.21 against 2.02 with 200 genes.</p>
+                <p>So the case for HEISN is strongest when you want a short list to follow up. The scores also show how hard the problem is, because many methods land close to chance.</p>
+
+                <h2>Does the same signal act the same way across a tumor?</h2>
+                <p>HEISN was applied to one oral squamous cell carcinoma sample measured with Visium: 1,836 spots, 172 ligand&ndash;receptor pairs and 212 transcription factor&ndash;target pairs. The tissue came from <a href="https://doi.org/10.1038/s41467-023-40271-4">a study by Arora and colleagues</a> (Nature Communications 2023), which described distinct tumor core and leading edge regions.</p>
+                <p>Of the 212 candidate gene links, 86 differed significantly between every pair of the four regions: noncancer tissue, leading edge, transitory zone and tumor core. The average differences were small, so &ldquo;significant&rdquo; here should not be read as &ldquo;large&rdquo;. Several adhesion signals, including DSC2&ndash;DSG1, scored higher in the core and transitory zone than at the edge.</p>
+                <p>The most telling result joins the two layers. The THBS4&ndash;CD47 signal rose together with the JUN&ndash;NAMPT gene link in the tumor core. In the other three regions, the same signal and gene link moved in opposite directions. The paper picked out pairs like this because their correlation varied most between regions, so they are examples chosen for contrast. They do show what a model of signals alone would miss.</p>
+
+                <h2>What did it find in Alzheimer&rsquo;s brain tissue?</h2>
+                <p>The second case used MERFISH data from the middle temporal gyrus of one donor with Alzheimer&rsquo;s disease, from the SEA-AD atlas: 4,013 cells, 44 ligand&ndash;receptor pairs and 215 transcription factor&ndash;target pairs. The comparison was between cell subtypes whose abundance changes with the disease and subtypes whose abundance does not.</p>
+                <ul>
+                    <li>In oligodendrocytes, the RFX3&ndash;KCNIP4 gene link scored higher in the affected subtypes (adjusted p = 0.0086).</li>
+                    <li>In one group of deep-layer neurons, signals received through the integrin ITGA8, such as LAMA4&ndash;ITGA8, scored higher in affected cells. The authors read this as a shift toward remodeling of the material around cells.</li>
+                    <li>The LAMA4&ndash;ITGA8 signal also tracked the EBF1&ndash;PALMD gene link more closely in affected cells than in unaffected ones.</li>
+                </ul>
+                <p>Some other pairs in the paper passed only an uncorrected significance threshold, and the authors label those exploratory.</p>
+
+                <h2>What other methods connect cell signals to genes?</h2>
+                <p>Several groups have worked on this connection, and HEISN is not the first to join the two sides. The tools differ in what they link and how finely.</p>
+                <table class="comparison-table">
+                    <thead><tr><th>Method</th><th>What it links</th><th>How it relates to HEISN</th></tr></thead>
+                    <tbody>
+                        <tr><td><a href="https://doi.org/10.1038/s41592-019-0667-5">NicheNet</a> (Browaeys, Saelens and Saeys, Nature Methods 2020)</td><td>Ligands to the target genes they are likely to affect, using prior knowledge of signaling and regulation</td><td>An early and influential bridge from signal to gene. HEISN draws some of its ligand&ndash;receptor pairs from it.</td></tr>
+                        <tr><td><a href="https://doi.org/10.1093/bioinformatics/btad269">CLARIFY</a> (Bafna, Li and Zhang, Bioinformatics 2023)</td><td>Cell-cell interactions and cell-specific gene networks, with a multi-level graph autoencoder</td><td>The closest in design. It works at the level of cell pairs, while HEISN scores each ligand&ndash;receptor pair.</td></tr>
+                        <tr><td><a href="https://doi.org/10.1145/3627673.3679574">iMIRACLE</a> (Duan et al., CIKM 2024)</td><td>Ligands to genes in each cell, combining networks between and within cells</td><td>Shares the goal of cell-specific scores, and was tested on eight real datasets.</td></tr>
+                        <tr><td><a href="https://doi.org/10.1101/gr.279857.124">stMLnet</a> (Yan et al., Genome Research 2025)</td><td>Ligand&ndash;receptor activity to target genes, using models of diffusion</td><td>Finds feedback loops between cells, for example in COVID-19 lung tissue.</td></tr>
+                        <tr><td><a href="https://doi.org/10.1016/j.cels.2025.101243">SpaGRN</a> (Li et al., Cell Systems 2025)</td><td>Receptor signals to gene regulation within a cell type or tissue domain</td><td>Covers many platforms and 3D data. HEISN works at the level of single cells or spots.</td></tr>
+                        <tr><td><a href="https://doi.org/10.1038/s41592-025-02721-3">CellNEST</a> (Zohora et al., Nature Methods 2025)</td><td>Relays of signals passed from cell to cell</td><td>Also uses graph attention. It beat HEISN on AUPRC ratio in two simulated settings.</td></tr>
+                    </tbody>
+                </table>
+                <p>Of these six, only CellNEST was in HEISN&rsquo;s benchmark. How HEISN compares with CLARIFY, iMIRACLE, stMLnet and SpaGRN on the same data is an open question. HEISN also builds on our own <a href="https://doi.org/10.1093/bioadv/vbag230">SVGRN</a> (Bioinformatics Advances 2026), which infers location-specific gene networks without modeling the signals between cells.</p>
+
+                <h2>What this does not show</h2>
+                <ul>
+                    <li><strong>It does not show cause.</strong> HEISN finds patterns that vary together. Shared cell states, location and technical noise can produce the same patterns. The authors call the results candidates for experiments.</li>
+                    <li><strong>It does not learn direction.</strong> The model scores how strong a gene link is. Which gene regulates which comes from the databases it starts with.</li>
+                    <li><strong>The real-tissue results rest on one sample each.</strong> One tumor and one brain cannot tell us what is typical of either disease. Nearby cells are also not independent, which can make p-values look stronger than they are.</li>
+                    <li><strong>The benchmark is simulated.</strong> The simulator was extended by the same authors to include the kind of link HEISN looks for, and good scores there do not guarantee correct answers in real tissue.</li>
+                    <li><strong>It has not been peer reviewed.</strong> Details may change.</li>
+                </ul>
+
+                <h2>Frequently asked questions</h2>
+                <h3>How does cell-cell communication affect gene regulation?</h3>
+                <p>A neighboring cell releases or displays a ligand, a matching receptor on the receiving cell picks it up, and signaling inside that cell changes the activity of transcription factors. Those transcription factors raise or lower the expression of their target genes. The genes that change can include new ligands, so the influence can run back to the neighbors.</p>
+                <h3>Can spatial transcriptomics show that one cell changed another cell’s genes?</h3>
+                <p>Not by itself. Spatial transcriptomics records which genes are expressed and where, so a model can find signals and gene links that vary together. HEISN’s authors describe its output as candidate interactions and spatial associations, and say that establishing cause needs perturbation, longitudinal or other interventional data.</p>
+                <h3>What data does HEISN need?</h3>
+                <p>HEISN takes a gene expression matrix and the spatial coordinates of each cell or spot, and starts from known ligand-receptor and transcription factor-target pairs. The preprint applies it to Visium data (1,836 spots) and MERFISH data (4,013 cells). The code is public at github.com/lyrrrr/HEISN.</p>
+                <h3>How accurate is HEISN?</h3>
+                <p>In four simulated datasets it had the highest early precision ratio of six methods, for both communication (1.15 to 1.51) and gene regulation (1.25 to 2.65), where 1 means chance. On AUPRC ratio, a measure over the full ranking, it was first in two of four settings for each task. Its predictions in real tissue have not been validated experimentally.</p>
+
+                <h2>Citation</h2>
+<pre><code>@article{li2026heisn,
+  title   = {Inferring spatially varying intercellular and intracellular signaling via hierarchical graph neural networks},
+  author  = {Li, Yurui and Yu, Ziyu and Zhang, Xingcai and Wang, Haohan},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.12.11.773346}
+}</code></pre>
+
+                <h2>References</h2>
+                <ol>
+                    <li>Li Y, Yu Z, Zhang X, Wang H. Inferring spatially varying intercellular and intracellular signaling via hierarchical graph neural networks. bioRxiv, 2026. <a href="https://doi.org/10.64898/2026.12.11.773346">doi:10.64898/2026.12.11.773346</a></li>
+                    <li>Browaeys R, Saelens W, Saeys Y. NicheNet: modeling intercellular communication by linking ligands to target genes. Nature Methods, 2020. <a href="https://doi.org/10.1038/s41592-019-0667-5">doi:10.1038/s41592-019-0667-5</a></li>
+                    <li>Bafna M, Li H, Zhang X. CLARIFY: cell-cell interaction and gene regulatory network refinement from spatially resolved transcriptomics. Bioinformatics, 2023. <a href="https://doi.org/10.1093/bioinformatics/btad269">doi:10.1093/bioinformatics/btad269</a></li>
+                    <li>Duan Z, Xu S, Lee C, Riffle D, Zhang J. iMIRACLE: an iterative multi-view graph neural network to model intercellular gene regulation from spatial transcriptomic data. CIKM, 2024. <a href="https://doi.org/10.1145/3627673.3679574">doi:10.1145/3627673.3679574</a></li>
+                    <li>Yan L, Cheng J, Nie Q, Sun X. Dissecting multilayer cell-cell communications with signaling feedback loops from spatial transcriptomics data. Genome Research, 2025. <a href="https://doi.org/10.1101/gr.279857.124">doi:10.1101/gr.279857.124</a></li>
+                    <li>Li Y, Liu X, Guo L, et al. SpaGRN: investigating spatially informed regulatory paths for spatially resolved transcriptomics data. Cell Systems, 2025. <a href="https://doi.org/10.1016/j.cels.2025.101243">doi:10.1016/j.cels.2025.101243</a></li>
+                    <li>Zohora FT, Paliwal D, Flores-Figueroa E, et al. CellNEST reveals cell-cell relay networks using attention mechanisms on spatial transcriptomics. Nature Methods, 2025. <a href="https://doi.org/10.1038/s41592-025-02721-3">doi:10.1038/s41592-025-02721-3</a></li>
+                    <li>Li H, Zhang Z, Squires M, Chen X, Zhang X. scMultiSim: simulation of single-cell multi-omics and spatial data guided by gene regulatory networks and cell-cell interactions. Nature Methods, 2025. <a href="https://doi.org/10.1038/s41592-025-02651-0">doi:10.1038/s41592-025-02651-0</a></li>
+                    <li>Arora R, Cao C, Kumar M, et al. Spatial transcriptomics reveals distinct and conserved tumor core and edge architectures that predict survival and targeted therapy response. Nature Communications, 2023. <a href="https://doi.org/10.1038/s41467-023-40271-4">doi:10.1038/s41467-023-40271-4</a></li>
+                    <li>Li Y, Chen J, Lu T, Tsai N-P, Wang H. Spatially varying gene regulation network inference from spatial transcriptomics. Bioinformatics Advances, 2026. <a href="https://doi.org/10.1093/bioadv/vbag230">doi:10.1093/bioadv/vbag230</a></li>
+                </ol>
+
+                <h2>Related from our lab</h2>
+                <ul>
+                    <li><a href="do_organs_share_protein_networks.html">Do different organs share the same protein networks?</a></li>
+                    <li><a href="genetic_subtypes_alzheimers_disease.html">Are there genetic subtypes of Alzheimer&rsquo;s disease?</a></li>
+                    <li><a href="ai_agents_gene_expression_analysis.html">Can AI agents analyze gene expression data?</a></li>
+                    <li><a href="https://haohanwang.ischool.illinois.edu/research/gene-regulation-disease-genetics.html">Gene regulation and disease genetics: research overview by Haohan Wang</a></li>
+                    <li><a href="../preprints.html">All DREAM Lab preprints</a></li>
+                </ul>
+            </section>
+            </article>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li><a href="https://x.com/HaohanWang" class="icon brands alt fa-twitter"><span class="label">X</span></a></li>
+            <li><a href="https://www.linkedin.com/in/haohanwang/" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://github.com/DreamLabUIUC" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+            <li><a href="../feed.xml" class="icon solid alt fa-rss"><span class="label">RSS</span></a></li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; DREAM Lab, University of Illinois Urbana-Champaign</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets2/js/jquery.min.js"></script>
+<script src="../assets2/js/jquery.scrolly.min.js"></script>
+<script src="../assets2/js/jquery.dropotron.min.js"></script>
+<script src="../assets2/js/jquery.scrollex.min.js"></script>
+<script src="../assets2/js/browser.min.js"></script>
+<script src="../assets2/js/breakpoints.min.js"></script>
+<script src="../assets2/js/util.js"></script>
+<script src="../assets2/js/main.js"></script>
+
+</body>
+</html>

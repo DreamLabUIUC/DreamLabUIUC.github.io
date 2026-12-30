@@ -524,6 +524,18 @@
       "primary_query": "can AI simulate how consumers talk about credit cards",
       "published": false,
       "publish_date": "2026-12-28"
+    },
+    {
+      "title": "Inferring spatially varying intercellular and intracellular signaling via hierarchical graph neural networks",
+      "doi": "10.64898/2026.12.11.773346",
+      "year": 2026,
+      "status": "published",
+      "slug": "cell_communication_gene_regulation",
+      "draft_date": "2026-12-30",
+      "kind": "new",
+      "primary_query": "how does cell-cell communication affect gene regulation",
+      "published": false,
+      "publish_date": "2026-12-30"
     }
   ]
 }
