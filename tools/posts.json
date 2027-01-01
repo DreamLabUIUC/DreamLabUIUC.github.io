@@ -1,5 +1,13 @@
 [
   {
+    "path": "blogs/train_image_classifier_without_real_images.html",
+    "title": "Can You Train an Image Classifier Without Real Images?",
+    "date": "2027-01-01",
+    "description": "Can you train an image classifier without real images? With AI-generated images only, one scored 79.9% on VLCS against 78.8% for real training images.",
+    "topic": "Synthetic training data",
+    "paper": "https://arxiv.org/abs/2403.05523"
+  },
+  {
     "path": "blogs/cell_communication_gene_regulation.html",
     "title": "How Does Cell-Cell Communication Affect Gene Regulation?",
     "date": "2026-12-30",

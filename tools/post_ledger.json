@@ -536,6 +536,18 @@
       "primary_query": "how does cell-cell communication affect gene regulation",
       "published": false,
       "publish_date": "2026-12-30"
+    },
+    {
+      "title": "Beyond Finite Data: Towards Data-free Out-of-distribution Generalization via Extrapolation",
+      "arxiv": "2403.05523",
+      "year": 2024,
+      "status": "published",
+      "slug": "train_image_classifier_without_real_images",
+      "draft_date": "2027-01-01",
+      "kind": "early",
+      "primary_query": "can you train an image classifier without real images",
+      "published": false,
+      "publish_date": "2027-01-01"
     }
   ]
 }

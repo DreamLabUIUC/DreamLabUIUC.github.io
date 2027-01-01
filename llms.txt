@@ -23,6 +23,7 @@ Haohan Wang is an Assistant Professor in the School of Information Sciences, aff
 - [SecFid](https://dream.ischool.illinois.edu/secfid/): benchmark for security and fidelity of prompt injection defenses (ICML 2026 Spotlight)
 
 ## Blog posts
+- [Can You Train an Image Classifier Without Real Images?](https://dream.ischool.illinois.edu/blogs/train_image_classifier_without_real_images.html) (2027-01-01): Can you train an image classifier without real images? With AI-generated images only, one scored 79.9% on VLCS against 78.8% for real training images.
 - [How Does Cell-Cell Communication Affect Gene Regulation?](https://dream.ischool.illinois.edu/blogs/cell_communication_gene_regulation.html) (2026-12-30): How does cell-cell communication affect gene regulation? HEISN infers both together; its top gene links beat chance 1.25 to 2.65-fold in simulated tissue.
 - [Can AI Simulate How Consumers Talk About Credit Cards?](https://dream.ischool.illinois.edu/blogs/ai_simulate_consumers_credit_cards.html) (2026-12-28): Can AI simulate how consumers talk about credit cards? CARD threads showed no detectable gap from real Reddit on up to 91.7% of tests (arXiv 2026).
 - [Is Federated Learning Robust to Adversarial Attacks?](https://dream.ischool.illinois.edu/blogs/federated_learning_adversarial_attacks.html) (2026-12-25): Is federated learning robust to adversarial attacks? More than central training is, yet data from 5% of clients gave an 81% attack transfer rate (TMLR 2024).

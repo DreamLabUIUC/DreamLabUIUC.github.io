@@ -6,7 +6,15 @@
   <atom:link href="https://dream.ischool.illinois.edu/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Plain-language explainers of research from the DREAM Lab at the University of Illinois Urbana-Champaign.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Can You Train an Image Classifier Without Real Images?</title>
+    <link>https://dream.ischool.illinois.edu/blogs/train_image_classifier_without_real_images.html</link>
+    <guid>https://dream.ischool.illinois.edu/blogs/train_image_classifier_without_real_images.html</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+    <category>Synthetic training data</category>
+    <description>Can you train an image classifier without real images? With AI-generated images only, one scored 79.9% on VLCS against 78.8% for real training images.</description>
+  </item>
   <item>
     <title>How Does Cell-Cell Communication Affect Gene Regulation?</title>
     <link>https://dream.ischool.illinois.edu/blogs/cell_communication_gene_regulation.html</link>
